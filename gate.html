@@ -18,6 +18,10 @@ button:hover{background:#22140d}
 :focus-visible{outline:3px solid #005167;outline-offset:3px}
 #msg{min-height:1.5em;margin:12px 0 0;color:#a3244a;font-weight:600}
 .mail{margin-top:32px;font-size:16px}.mail a{color:#005167}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:88px}
+.pw-wrap .reveal{position:absolute;top:2px;right:2px;bottom:2px;margin:0;min-height:0;min-width:76px;padding:0 14px;background:transparent;color:#452f23;font:600 16px/1 "Afacad Flux",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.pw-wrap .reveal:hover{background:#f3e7d3;color:#22140d}
+.pw-wrap .reveal:focus-visible{outline-offset:-3px}
 </style>
 <script src="gate-config.js"></script>
 </head>
@@ -27,7 +31,10 @@ button:hover{background:#22140d}
   <p>Senior Product Designer · Portfolio</p>
   <form id="f" autocomplete="off">
     <label for="pw">Password</label>
-    <input id="pw" name="pw" type="password" required autofocus aria-describedby="msg" autocapitalize="off" spellcheck="false">
+    <div class="pw-wrap">
+      <input id="pw" name="pw" type="password" required autofocus aria-describedby="msg" autocapitalize="off" spellcheck="false">
+      <button type="button" class="reveal" id="reveal" aria-controls="pw" aria-pressed="false" aria-label="Show password">Show</button>
+    </div>
     <button type="submit">Open the portfolio</button>
     <p id="msg" role="alert"></p>
   </form>
@@ -39,6 +46,15 @@ button:hover{background:#22140d}
   function dest() { var t = new URLSearchParams(location.search).get("to") || "index.html";
     return /^[A-Za-z0-9._\/#?=&%-]+$/.test(t) && t.indexOf("//") < 0 && t.indexOf("..") < 0 && t.charAt(0) !== "/" ? t : "index.html"; }
   function hex(b) { return [].map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  var pw = document.getElementById("pw"), rv = document.getElementById("reveal");
+  rv.addEventListener("click", function () {
+    var show = pw.type === "password", a = pw.selectionStart, b = pw.selectionEnd;
+    pw.type = show ? "text" : "password";
+    rv.textContent = show ? "Hide" : "Show";
+    rv.setAttribute("aria-pressed", show ? "true" : "false");
+    rv.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    pw.focus(); try { pw.setSelectionRange(a, b); } catch (e3) {}
+  });
   if (!G.hash) { msg.textContent = "The password has not been set up yet."; }
   f.addEventListener("submit", function (e) { e.preventDefault(); if (!G.hash) return;
     if (!window.crypto || !crypto.subtle) { msg.textContent = "This page needs a secure (https) address to check the password."; return; }
