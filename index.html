@@ -595,12 +595,12 @@ a{color:inherit}
 .fe-contact{margin-top:10px !important}
 .fe-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 32px;text-align:left;max-width:1180px;margin:0 auto 28px;padding:0 var(--gutter);width:100%}
 .fe-map ul{list-style:none;margin:0;padding:0}
-.fe-h{margin:0 0 6px;font:700 20px/1.2 "Afacad Flux",sans-serif;letter-spacing:.02em;color:var(--white)}
+.fe-h{margin:0;font:700 20px/1.2 "Afacad Flux",sans-serif;letter-spacing:.02em;color:var(--white);display:flex;align-items:center;min-height:44px}
 .fe-h a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.fe-h a:hover{text-decoration:underline}
 .fe-sub{margin:0 0 4px;font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd051}
-.fe-map li a{display:inline-flex;align-items:center;min-height:44px;color:#eae3db;font:400 16px/1.4 "Sarabun",sans-serif}
+.fe-map li a{display:inline-block;padding-block:11px;min-height:44px;color:#eae3db;font:400 16px/1.4 "Sarabun",sans-serif}
 .fe-map li a:hover{color:#fff}.fe-map a:focus-visible{outline:3px solid #ffd051;outline-offset:3px}
-@media (max-width:1000px){.fe-map{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.fe-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.fe-map{grid-template-columns:repeat(3,minmax(0,1fr))}.fe-solo{order:-1}}@media (max-width:600px){.fe-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fe-contact a{color:#ffd051}
 .fe-contact-wrap:focus{outline:none}
 .fe-contact-wrap:focus .fe-contact a,.fe-contact-wrap:target .fe-contact a{outline:3px solid #ffd051;outline-offset:6px}
@@ -1843,7 +1843,7 @@ html[data-focus-style="highvis"] :focus-visible{outline:3px solid #1f1c19 !impor
 
 </main>
 <footer class="foot-end rails">
-  <nav class="fe-map" aria-label="Site map"><div><p class="fe-h"><a href="index.html" aria-current="page">Story</a></p></div><div><p class="fe-h">Featured</p><p class="fe-sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html?from=index">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html?from=index">Style Guide</a></li><li><a href="aods-reference/templates/index.html?from=index">Page Templates</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div><div><p class="fe-h">Case Studies</p><ul><li><a href="universal-email.html">Universal Email Design System (EDS)</a></li><li><a href="universal-design-system.html">Universal Design System</a></li><li><a href="agid-data-explorer.html">AGID Data Explorer</a></li><li><a href="dreadnought.html">Dreadnought</a></li><li><a href="personal-websites.html">Personal Websites</a></li></ul></div><div><p class="fe-h">Snacks</p><ul><li><a href="intro-characterstudy.html">Character Study</a></li><li><a href="intro-qr-manager.html">QR Manager</a></li><li><a href="lyric-video-studio.html">Lyric Video Studio</a></li></ul></div><div><p class="fe-h"><a href="resume.html">Résumé</a></p></div></nav>
+  <nav class="fe-map" aria-label="Site map"><div class="fe-solo"><p class="fe-h"><a href="index.html" aria-current="page">Story</a></p></div><div><p class="fe-h">Featured</p><p class="fe-sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html?from=index">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html?from=index">Style Guide</a></li><li><a href="aods-reference/templates/index.html?from=index">Page Templates</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div><div><p class="fe-h">Case Studies</p><ul><li><a href="universal-email.html">Universal Email Design System (EDS)</a></li><li><a href="universal-design-system.html">Universal Design System</a></li><li><a href="agid-data-explorer.html">AGID Data Explorer</a></li><li><a href="dreadnought.html">Dreadnought</a></li><li><a href="personal-websites.html">Personal Websites</a></li></ul></div><div><p class="fe-h">Snacks</p><ul><li><a href="intro-characterstudy.html">Character Study</a></li><li><a href="intro-qr-manager.html">QR Manager</a></li><li><a href="lyric-video-studio.html">Lyric Video Studio</a></li></ul></div><div class="fe-solo"><p class="fe-h"><a href="resume.html">Résumé</a></p></div></nav>
   <p class="fe-name">Michael Lombardi</p>
   <p class="fe-meta">Senior Product Designer · Houston</p>
   <div class="fe-contact-wrap" id="contact" tabindex="-1"><p class="fe-contact"><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
