@@ -1012,7 +1012,12 @@ const AODS_SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none
       if (list) { const li = document.createElement("li"); li.className = "aods-disclosure__close-row"; li.appendChild(btn); panel.appendChild(li); }
       else { const row = document.createElement("div"); row.className = "aods-disclosure__close-row"; row.appendChild(btn); panel.appendChild(row); }
     }
-    on(d, "toggle", () => { if (d.open) d.style.setProperty("--_rise", panel.offsetHeight + "px"); });
+    const rise = () => { if (d.open) d.style.setProperty("--_rise", panel.offsetHeight + "px"); };
+    on(d, "toggle", rise);
+    /* The panel's height is not settled at the toggle: a web font arriving, a window resize or a section
+ opening around it rewraps the rows, and a bar still riding the first measurement sits off the panel's top
+ edge. Measure again whenever the panel's box changes, so the bar stays on the panel. */
+    if (window.ResizeObserver) new ResizeObserver(rise).observe(panel);
   }
   document.querySelectorAll(".aods-disclosure").forEach(disclosure);
   on(document, "keydown", e => {

@@ -349,25 +349,39 @@ $("#lint-out").innerHTML += `<details class="toks"><summary>${M.lint.warnings.le
 window.AODS?.init(document);
 document.querySelectorAll(".indet").forEach(i => i.indeterminate = true);
 
-/* HEADROOM FOR AN UPWARD PANEL (2026-08-25). A disclosure opens UPWARD as an overlay, and a specimen box
-   clips — it scrolls, because a wide component has to be reachable inside it. A five-row panel overshot the
-   top of its box by 6px and the first row was cut off. The box is given exactly the headroom the open panel
-   needs: measured, not guessed, so a longer list gets more room and a closed one gets none. Pushing the box's
-   top padding down moves the bar down by the same amount, and the panel rides on the bar — so one pass lands
-   it flush with the padding edge. `toggle` does not bubble, hence the capture listener. */
+/* HEADROOM FOR AN UPWARD PANEL (2026-08-25, re-measured 2026-12-15). A disclosure opens UPWARD as an
+   overlay, and a specimen box clips — it scrolls, because a wide component has to be reachable inside it.
+   The box is given exactly the headroom the open overlay needs: measured, not guessed, so a longer list gets
+   more room and a closed one gets none. The overlay is the panel AND the bar riding on top of it, so both
+   heights count; before, only the panel was counted and the bar was cut off by the box. The top is worked out
+   from the closed bar's footprint (which never moves) and the two heights, not from where the panel is drawn,
+   so a measurement taken while the panel is still easing open is already the final one. Pushing the box's top
+   padding down moves the footprint down by the same amount, so one pass lands the bar flush with the padding
+   edge. `toggle` does not bubble, hence the capture listener. The panel's height changes after the toggle too
+   (a web font arriving, a window resize rewraps the rows), so each panel is watched and its box re-measured. */
+const upward = !!(window.CSS && CSS.supports && CSS.supports("selector(::details-content)"));   // without it the panel opens downward and needs no headroom
+const headroom = spec => requestAnimationFrame(() => {
+  spec.style.removeProperty("padding-top");
+  if (!upward) return;
+  const open = [...spec.querySelectorAll(".aods-disclosure[open]")];
+  if (!open.length) return;
+  const base = parseFloat(getComputedStyle(spec).paddingTop) || 0;
+  const edge = spec.getBoundingClientRect().top + base;
+  const need = Math.max(0, ...open.map(d => {
+    const panel = d.querySelector(":scope > .aods-disclosure__panel"), bar = d.querySelector(":scope > summary");
+    if (!panel) return 0;
+    return edge - (d.getBoundingClientRect().bottom - panel.offsetHeight - (bar ? bar.offsetHeight : 0));
+  }));
+  if (need > 0) spec.style.paddingTop = (base + need) + "px";
+});
 document.addEventListener("toggle", e => {
   const d = e.target; if (!d.classList || !d.classList.contains("aods-disclosure")) return;
-  const spec = d.closest(".spec"); if (!spec) return;
-  requestAnimationFrame(() => {
-    spec.style.removeProperty("padding-top");
-    const panels = [...spec.querySelectorAll(".aods-disclosure[open] > .aods-disclosure__panel")];
-    if (!panels.length) return;
-    const base = parseFloat(getComputedStyle(spec).paddingTop) || 0;
-    const edge = spec.getBoundingClientRect().top + base;
-    const need = Math.max(0, ...panels.map(p => edge - p.getBoundingClientRect().top));
-    if (need > 0) spec.style.paddingTop = (base + need) + "px";
-  });
+  const spec = d.closest(".spec"); if (spec) headroom(spec);
 }, true);
+if (window.ResizeObserver) {
+  const watch = new ResizeObserver(entries => new Set(entries.map(en => en.target.closest(".spec")).filter(Boolean)).forEach(headroom));
+  document.querySelectorAll(".spec .aods-disclosure > .aods-disclosure__panel").forEach(p => watch.observe(p));
+}
 /* the ground select was removed 2026-08-24 — specimens always show rest AND dark surface. */
 
 /* ============================================================================
