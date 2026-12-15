@@ -351,29 +351,31 @@ document.querySelectorAll(".indet").forEach(i => i.indeterminate = true);
 
 /* HEADROOM FOR AN UPWARD PANEL (2026-08-25, re-measured 2026-12-15). A disclosure opens UPWARD as an
    overlay, and a specimen box clips — it scrolls, because a wide component has to be reachable inside it.
-   The box is given exactly the headroom the open overlay needs: measured, not guessed, so a longer list gets
-   more room and a closed one gets none. The overlay is the panel AND the bar riding on top of it, so both
-   heights count; before, only the panel was counted and the bar was cut off by the box. The top is worked out
-   from the closed bar's footprint (which never moves) and the two heights, not from where the panel is drawn,
-   so a measurement taken while the panel is still easing open is already the final one. Pushing the box's top
-   padding down moves the footprint down by the same amount, so one pass lands the bar flush with the padding
-   edge. `toggle` does not bubble, hence the capture listener. The panel's height changes after the toggle too
-   (a web font arriving, a window resize rewraps the rows), so each panel is watched and its box re-measured. */
+   The box is given the headroom its tallest overlay needs, measured, not guessed. The overlay is the panel AND
+   the bar riding on top of it, so both heights count. The room is kept for every disclosure in the box, open
+   or closed, so the space is already there and opening one fills it: nothing in the box moves at a toggle
+   (ruling 2026-12-15; before, the room was added at the toggle and the specimens jumped). The top is worked
+   out from the closed bar's footprint (which never moves) and the two heights, not from where the panel is
+   drawn, so a measurement taken while a panel is still easing open is already the final one. Pushing the
+   box's top padding down moves the footprint down by the same amount, so one pass lands the tallest bar
+   flush with the padding edge. A panel's height changes with its width (a web font arriving, a window resize
+   rewraps the rows), so each panel is watched and its box re-measured, and the window's resize is too. */
 const upward = !!(window.CSS && CSS.supports && CSS.supports("selector(::details-content)"));   // without it the panel opens downward and needs no headroom
 const headroom = spec => requestAnimationFrame(() => {
   spec.style.removeProperty("padding-top");
   if (!upward) return;
-  const open = [...spec.querySelectorAll(".aods-disclosure[open]")];
-  if (!open.length) return;
+  const all = [...spec.querySelectorAll(".aods-disclosure")];
+  if (!all.length) return;
   const base = parseFloat(getComputedStyle(spec).paddingTop) || 0;
   const edge = spec.getBoundingClientRect().top + base;
-  const need = Math.max(0, ...open.map(d => {
+  const need = Math.max(0, ...all.map(d => {
     const panel = d.querySelector(":scope > .aods-disclosure__panel"), bar = d.querySelector(":scope > summary");
     if (!panel) return 0;
-    return edge - (d.getBoundingClientRect().bottom - panel.offsetHeight - (bar ? bar.offsetHeight : 0));
+    return edge - (d.getBoundingClientRect().bottom - Math.max(panel.offsetHeight, panel.scrollHeight) - (bar ? bar.offsetHeight : 0));
   }));
   if (need > 0) spec.style.paddingTop = (base + need) + "px";
 });
+const disclosureSpecs = () => new Set([...document.querySelectorAll(".spec .aods-disclosure")].map(d => d.closest(".spec")));
 document.addEventListener("toggle", e => {
   const d = e.target; if (!d.classList || !d.classList.contains("aods-disclosure")) return;
   const spec = d.closest(".spec"); if (spec) headroom(spec);
@@ -382,6 +384,8 @@ if (window.ResizeObserver) {
   const watch = new ResizeObserver(entries => new Set(entries.map(en => en.target.closest(".spec")).filter(Boolean)).forEach(headroom));
   document.querySelectorAll(".spec .aods-disclosure > .aods-disclosure__panel").forEach(p => watch.observe(p));
 }
+window.addEventListener("resize", () => disclosureSpecs().forEach(headroom));
+disclosureSpecs().forEach(headroom);
 /* the ground select was removed 2026-08-24 — specimens always show rest AND dark surface. */
 
 /* ============================================================================
