@@ -66,11 +66,20 @@ var RB = (function(){
     var letter = name.charAt(0), acc = name.length > 1 ? (name.charAt(1) === '♯' ? 'sharp' : 'flat') : '';
     var noteH = 2 * (SHAPE_H[shp] || 1) * r, capH = noteH * NOTE_CAP_RATIO;
     var capTop = cy - capH / 2 + (NOTE_NUDGE[shp] || 0) * noteH + accShift(acc, capH);
-    var gl = GLYPH[letter];
-    if(gl) g.appendChild(el('path', { d: gl.d, fill: '#ffffff', transform: 'translate(' + cx.toFixed(2) + ',' + capTop.toFixed(2) + ') scale(' + (capH / 1000).toFixed(5) + ')' }));
-    var dr = capH * ACC_DOT_R, gap = capH * ACC_DOT_GAP;
-    if(acc === 'sharp') g.appendChild(el('circle', { cx: cx, cy: capTop - gap - dr, r: dr, fill: '#ffffff' }));
-    if(acc === 'flat') g.appendChild(el('circle', { cx: cx, cy: capTop + capH + gap + dr, r: dr, fill: '#ffffff' }));
+    glyph(g, letter, acc, cx, capTop, capH, { fill: '#ffffff' });
+  }
+  /* The letter and its dot, filled by paint ({ fill } or { class }) */
+  function glyph(g, letter, acc, cx, capTop, capH, paint){
+    var gl = GLYPH[letter], dr = capH * ACC_DOT_R, gap = capH * ACC_DOT_GAP;
+    function add(tag, a){ for(var k in paint) a[k] = paint[k]; g.appendChild(el(tag, a)); }
+    if(gl) add('path', { d: gl.d, transform: 'translate(' + cx.toFixed(2) + ',' + capTop.toFixed(2) + ') scale(' + (capH / 1000).toFixed(5) + ')' });
+    if(acc === 'sharp') add('circle', { cx: cx, cy: capTop - gap - dr, r: dr });
+    if(acc === 'flat') add('circle', { cx: cx, cy: capTop + capH + gap + dr, r: dr });
+  }
+  /* A letter on its own, centered with its dot */
+  function letterOnly(g, name, cx, cy, capH, paint){
+    var acc = name.length > 1 ? (name.charAt(1) === '♯' ? 'sharp' : 'flat') : '';
+    glyph(g, name.charAt(0), acc, cx, cy - capH / 2 + accShift(acc, capH), capH, paint);
   }
 
   /* ---------- scales and spelling, from the app ---------- */
@@ -98,7 +107,41 @@ var RB = (function(){
       { n:'Melodic Minor',           iv:[0,2,3,5,7,9,11] }
     ]
   };
+  /* ---------- chords, from the app: the same twelve markers, only the notes of the chord ---------- */
+  var CHORDS = {
+    major: [
+      { n:'Major',      iv:[0,4,7] },
+      { n:'Major 6',    iv:[0,4,7,9] },
+      { n:'Major 7',    iv:[0,4,7,11] },
+      { n:'Dominant 7', iv:[0,4,7,10] },
+      { n:'Major 9',    iv:[0,2,4,7,11] },
+      { n:'add9',       iv:[0,2,4,7] },
+      { n:'sus2',       iv:[0,2,7] },
+      { n:'sus4',       iv:[0,5,7] },
+      { n:'Augmented',  iv:[0,4,8] }
+    ],
+    minor: [
+      { n:'Minor',           iv:[0,3,7] },
+      { n:'Minor 6',         iv:[0,3,7,9] },
+      { n:'Minor 7',         iv:[0,3,7,10] },
+      { n:'Minor 9',         iv:[0,2,3,7,10] },
+      { n:'Minor/Major 7',   iv:[0,3,7,11] },
+      { n:'Diminished',      iv:[0,3,6] },
+      { n:'Half-dim (m7♭5)', iv:[0,3,6,10] },
+      { n:'Diminished 7',    iv:[0,3,6,9] }
+    ]
+  };
+  ['major', 'minor'].forEach(function(q){ CHORDS[q].forEach(function(c){ c.iv.chord = true; }); });
+  /* In a chord, the 2nd over a 3rd is the 9th, a raised 5th is augmented, and a fully diminished 7th is a 7th. */
+  function chordParts(iv, ivs){
+    function has(n){ return ivs.indexOf(n) !== -1; }
+    if(iv === 2 && (has(3) || has(4))) return { q:'M', n:'9' };
+    if(iv === 8 && has(4) && !has(7)) return { q:'A', n:'5' };
+    if(iv === 9 && has(6) && !has(7)) return { q:'d', n:'7' };
+    return null;
+  }
   function degParts(iv, ivs){
+    var c = ivs.chord && chordParts(iv, ivs); if(c) return c;
     var aug4 = (iv === 6 && ivs.indexOf(7) !== -1 && ivs.indexOf(5) === -1);
     return ({ 0:{q:'R',n:''},  1:{q:'m',n:'2'},  2:{q:'M',n:'2'},  3:{q:'m',n:'3'},
               4:{q:'M',n:'3'}, 5:{q:'P',n:'4'},  6:aug4?{q:'A',n:'4'}:{q:'d',n:'5'},
@@ -129,10 +172,10 @@ var RB = (function(){
     };
   }
   var Q_WORD = { R:'root', m:'minor', M:'major', P:'perfect', d:'diminished', A:'augmented' };
-  var ORD = { '2':'2nd', '3':'3rd', '4':'4th', '5':'5th', '6':'6th', '7':'7th' };
+  var ORD = { '2':'2nd', '3':'3rd', '4':'4th', '5':'5th', '6':'6th', '7':'7th', '9':'9th' };
   function ivWords(iv, ivs){ var d = degParts(iv, ivs); return d.q === 'R' ? 'the root' : Q_WORD[d.q] + ' ' + ORD[d.n]; }
-  return { el:el, marker:marker, shapeOf:shapeOf, famOf:famOf, fillOf:fillOf, SHAPE_H:SHAPE_H, IV_FILL:IV_FILL,
-           SCALES:SCALES, rootPc:rootPc, speller:speller, ivWords:ivWords, degParts:degParts };
+  return { el:el, marker:marker, noteShape:noteShape, letter:letterOnly, ROOT_RING:ROOT_RING, shapeOf:shapeOf, famOf:famOf, fillOf:fillOf, SHAPE_H:SHAPE_H, IV_FILL:IV_FILL,
+           SETS:{ scale:SCALES, chord:CHORDS }, rootPc:rootPc, speller:speller, ivWords:ivWords, degParts:degParts };
 })();
 
 /* ---------- sound: short plucked tones made on the spot, through one mute. Nothing sounds before a press. ---------- */
@@ -185,15 +228,18 @@ var RBSound = (function(){
   var GAUGE = [4, 3.4, 2.8, 2.2, 1.7, 1.4], SNAME = ['E', 'A', 'D', 'G', 'B', 'e'];
   var SPOKEN = ['low E', 'A', 'D', 'G', 'B', 'high E'];
   var el = RB.el, still = window.matchMedia('(prefers-reduced-motion: reduce)'), coarse = window.matchMedia('(pointer: coarse)');
-  var st = { pc: 9, qual: 'minor', scale: 'Natural Minor (Aeolian)', on: window.innerWidth < 768 ? { s: 4, f: 5 } : { s: 2, f: 2 } };
+  var st = { pc: 9, qual: 'minor', kind: 'scale',
+    name: { scale: { major: 'Major (Ionian)', minor: 'Natural Minor (Aeolian)' }, chord: { major: 'Major', minor: 'Minor' } },
+    on: window.innerWidth < 768 ? { s: 4, f: 5 } : { s: 2, f: 2 } };
   var marks = [], geo = null, strings = [], vib = [], raf = 0;
 
   function spoken(t){ return t.replace(/\u266F/g, ' sharp').replace(/\u266D/g, ' flat'); }
   function keyName(){ return document.querySelector('.rb-key[data-pc="' + st.pc + '"]').getAttribute('data-' + st.qual); }
   function keyObj(){ var n = keyName(); return { letter: n.charAt(0), acc: n.slice(1), qual: st.qual }; }
-  function scaleObj(){ return RB.SCALES[st.qual].filter(function(s){ return s.n === st.scale; })[0] || RB.SCALES[st.qual][0]; }
+  function setObj(){ return RB.SETS[st.kind][st.qual].filter(function(s){ return s.n === st.name[st.kind][st.qual]; })[0]; }
+  function title(){ return keyName() + ' ' + setObj().n + (st.kind === 'chord' ? ' chord' : ''); }
   function where(m){ return SPOKEN[m.s] + ' string, ' + (m.f === 0 ? 'open' : 'fret ' + m.f); }
-  function what(m){ return m.iv === 0 ? 'the root' : 'the ' + RB.ivWords(m.iv, scaleObj().iv) + ' of ' + keyName(); }
+  function what(m){ return m.iv === 0 ? 'the root' : 'the ' + RB.ivWords(m.iv, setObj().iv) + ' of ' + keyName(); }
 
   /* geo: along runs down the neck, across runs over the strings. Vertical on phones and touch screens, so a strum is sideways and the page still scrolls. */
   function layout(){
@@ -228,9 +274,9 @@ var RBSound = (function(){
   function draw(){
     if(host.clientWidth < 200) return;
     geo = layout();
-    var set = scaleObj(), root = RB.rootPc(keyObj()), sp = RB.speller(keyObj(), set.iv), had = host.contains(document.activeElement);
+    var set = setObj(), root = RB.rootPc(keyObj()), sp = RB.speller(keyObj(), set.iv), had = host.contains(document.activeElement);
     var svg = el('svg', { viewBox: '0 0 ' + geo.W + ' ' + geo.H, width: geo.W, height: geo.H, role: 'group', 'class': 'rb-svg',
-      'aria-label': spoken(keyName()) + ' ' + set.n + ' on a guitar neck. Arrow keys move between notes, Enter plays one.' });
+      'aria-label': spoken(title()) + ' on a guitar neck. Arrow keys move between notes, Enter plays one.' });
     svg.appendChild(el('rect', { x: 0, y: 0, width: geo.W, height: geo.H, 'class': 'rb-wood' }));
     var grain = el('g', { 'aria-hidden': 'true' }), span = geo.vert ? geo.W : geo.H, len = geo.vert ? geo.H : geo.W;
     for(var i = 0; i < span / 9; i++){                                    // wood grain: long slow lines, the same every time
@@ -269,8 +315,9 @@ var RBSound = (function(){
     (on || marks[0]).node.setAttribute('tabindex', '0');
     if(on) show(on); else hide();
     if(had) (on || marks[0]).node.focus();
-    read.innerHTML = ''; var bn = document.createElement('b'); bn.textContent = keyName() + ' ' + set.n; read.appendChild(bn);
-    set.iv.forEach(function(v){ var e = document.createElement('span'); e.textContent = sp(root + v); e.setAttribute('data-iv', v); read.appendChild(e); });
+    read.innerHTML = ''; var bn = document.createElement('b'); bn.textContent = title(); read.appendChild(bn);
+    function degree(v){ return +RB.degParts(v, set.iv).n || 1; }
+    set.iv.slice().sort(function(a, b){ return degree(a) - degree(b) || a - b; }).forEach(function(v){ var e = document.createElement('span'); e.textContent = sp(root + v); e.setAttribute('data-iv', v); read.appendChild(e); });
   }
 
   /* ---------- the answer beside the note ---------- */
@@ -368,11 +415,36 @@ var RBSound = (function(){
       if(best){ show(best); best.node.focus({ preventScroll: false }); }
     });
   }
-  /* Strum: the root, third and fifth nearest the nut, one on each string, low to high */
+  /* A chord shape a hand can hold: the root in the bass, one note on each string above it, every note of the
+     chord (the 5th may drop out of the bigger ones), four frets, four fingers. The lowest, fullest one wins. */
+  function voicing(){
+    var need = setObj().iv, best = null, low = Infinity;
+    function rate(v){
+      var fr = v.map(function(m){ return m.f; }).filter(Boolean), lo = Math.min.apply(null, fr), hi = Math.max.apply(null, fr.concat(0));
+      if(fr.length && hi - lo > 3) return;
+      var fingers = fr.length < v.length ? fr.length : 1 + fr.filter(function(f){ return f > lo; }).length; if(fingers > 4) return;
+      var gone = need.filter(function(iv){ return !v.some(function(m){ return m.iv === iv; }); });
+      if(gone.length && !(need.length > 3 && gone.length === 1 && gone[0] === 7)) return;
+      var same = v.filter(function(m, i){ return i && m.midi <= v[i - 1].midi; }).length;
+      var cost = hi + (6 - v.length) * 2 + fingers / 2 + gone.length * 2 + same * 2;
+      if(cost < low){ low = cost; best = v; }
+    }
+    function grow(v, s){
+      if(s === 6){ rate(v); return; }
+      if(s === 5) rate(v);                                                // the high e may stay quiet
+      marks.forEach(function(m){
+        if(m.s === s && v.every(function(o){ return !o.f || !m.f || Math.abs(o.f - m.f) < 4; })) grow(v.concat(m), s + 1);
+      });
+    }
+    marks.forEach(function(m){ if(m.iv === 0 && m.s < 3) grow([m], m.s + 1); });
+    return best;
+  }
+  /* Strum: a chord plays its shape. A scale plays the root, third and fifth nearest the nut, one on each string. */
   document.getElementById('rb-strum').addEventListener('click', function(){
-    var names = [];
+    var names = [], shape = st.kind === 'chord' && voicing();
     hide();
-    for(var s = 0; s < 6; s++){
+    if(shape) shape.forEach(function(m, i){ play(m, i * 0.055); names.push(spoken(m.name)); });
+    else for(var s = 0; s < 6; s++){
       var own = marks.filter(function(m){ return m.s === s; }), m = own.filter(function(x){ return [0, 3, 4, 7].indexOf(x.iv) !== -1; })[0] || own[0];
       play(m, s * 0.055); names.push(spoken(m.name));
     }
@@ -396,35 +468,136 @@ var RBSound = (function(){
   var mute = document.getElementById('rb-mute');
   mute.addEventListener('click', function(){ var m = mute.getAttribute('aria-pressed') !== 'true'; mute.setAttribute('aria-pressed', String(m)); RBSound.mute(m); });
 
-  /* ---------- key and scale ---------- */
+  /* ---------- key, chord or scale, and which one ---------- */
   var sel = document.getElementById('rb-scale');
-  [['major', 'Major family'], ['minor', 'Minor family']].forEach(function(q){
-    var og = document.createElement('optgroup'); og.label = q[1];
-    RB.SCALES[q[0]].forEach(function(s){ var o = document.createElement('option'); o.value = q[0] + '|' + s.n; o.textContent = s.n; og.appendChild(o); });
-    sel.appendChild(og);
-  });
-  sel.value = st.qual + '|' + st.scale;
+  function fill(){
+    sel.textContent = ''; document.getElementById('rb-scale-k').textContent = st.kind === 'chord' ? 'Chord' : 'Scale';
+    [['major', 'Major family'], ['minor', 'Minor family']].forEach(function(q){
+      var og = document.createElement('optgroup'); og.label = q[1];
+      RB.SETS[st.kind][q[0]].forEach(function(s){ var o = document.createElement('option'); o.value = q[0] + '|' + s.n; o.textContent = s.n; og.appendChild(o); });
+      sel.appendChild(og);
+    });
+    sel.value = st.qual + '|' + st.name[st.kind][st.qual];
+  }
   function relabel(){ document.querySelectorAll('.rb-key').forEach(function(b){ var n = b.getAttribute('data-' + st.qual); b.textContent = n; b.setAttribute('aria-label', spoken(n)); }); }
-  sel.addEventListener('change', function(){ var v = sel.value.split('|'); st.qual = v[0]; st.scale = v[1]; st.on = null; relabel(); draw(); });
+  sel.addEventListener('change', function(){ var v = sel.value.split('|'); st.qual = v[0]; st.name[st.kind][st.qual] = v[1]; st.on = null; relabel(); draw(); });
   document.getElementById('rb-keys').addEventListener('pds:choice', function(e){ st.pc = +e.detail.choice.getAttribute('data-pc'); st.on = null; draw(); });
+
+  document.getElementById('rb-kind').addEventListener('pds:choice', function(e){ st.kind = e.detail.choice.getAttribute('data-kind'); st.on = null; fill(); draw(); });
 
   /* the pickers sit above the neck on a wide screen and below it on a phone; moved in the page so the tab order matches */
   var narrow = window.matchMedia('(max-width: 767px)'), top = document.getElementById('rb-above'), low = document.getElementById('rb-below');
   function place(){ (narrow.matches ? low : top).appendChild(picks); }
-  place(); relabel(); draw();
+  place(); relabel(); fill(); draw();
   var rt = 0, lastW = window.innerWidth;
   window.addEventListener('resize', function(){ if(window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(function(){ place(); draw(); }, 100); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 
-/* ---------- the close: seven markers spell a word, and they play ---------- */
+/* ---------- a small neck: the first five frets, marking the notes in on and dotting the notes in rest ---------- */
+RB.frets = function(svg, root, name, on, rest){
+  var OPEN = [4, 9, 2, 7, 11, 4], GAUGE = [4, 3.4, 2.8, 2.2, 1.7, 1.4], el = RB.el, f, s;
+  function y(s){ return 25 + (5 - s) * 40; }
+  function line(x1, y1, x2, y2, cls, w){ svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': cls, 'stroke-width': w })); }
+  svg.textContent = '';
+  for(f = 1; f <= 5; f++) line(70 + f * 96, 5, 70 + f * 96, 245, 'rb-fret', 4);
+  line(70, 5, 70, 245, 'rb-nut', 8);
+  for(s = 0; s < 6; s++) line(0, y(s), 560, y(s), 'rb-str', GAUGE[s]);
+  for(s = 0; s < 6; s++) for(f = 0; f <= 5; f++){
+    var pc = (OPEN[s] + f) % 12, iv = (pc - root + 12) % 12, x = f ? 22 + f * 96 : 32;
+    if(on.indexOf(iv) !== -1) RB.marker(svg, iv, name(pc), x, y(s), 16);
+    else if(rest.indexOf(iv) !== -1) svg.appendChild(el('circle', { cx: x, cy: y(s), r: 6, 'class': 'rb-ai__rest' }));
+  }
+};
+
+/* ---------- where AI came in: one scale, and one chord placed in it ---------- */
 (function(){
-  var MIDI = { C: 60, E: 64, G: 67, A: 69, B: 71 }, still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.rb-cab__b').forEach(function(b){
-    b.addEventListener('click', function(){
-      RBSound.pluck(MIDI[b.getAttribute('data-note')]);
-      b.classList.add('is-playing'); clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('is-playing'); }, 420);
-      if(!still.matches && b.firstElementChild.animate) b.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-14px) scale(1.12)', offset: 0.25 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
-    });
+  var KEY = { letter: 'A', acc: '', qual: 'minor' };
+  function pick(kind, n){ return RB.SETS[kind].minor.filter(function(s){ return s.n === n; })[0].iv; }
+  var scale = pick('scale', 'Natural Minor (Aeolian)'), chord = pick('chord', 'Minor');
+  document.querySelectorAll('.rb-ai__neck').forEach(function(svg){
+    RB.frets(svg, RB.rootPc(KEY), RB.speller(KEY, scale), svg.getAttribute('data-show') === 'chord' ? chord : scale, scale);
   });
+})();
+
+/* ---------- the notation: each tap shows the next of the twelve markers, taken apart ---------- */
+(function(){
+  var b = document.getElementById('rb-next'); if(!b) return;
+  var cap = document.getElementById('rb-next-cap'), say = document.getElementById('rb-next-say'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var rows = document.querySelectorAll('#rb-parts > div'), big = b.firstElementChild;
+  /* An order where every tap changes the shape, the color and the letter, all the way around. */
+  var ORDER = [4, 10, 0, 9, 7, 1, 6, 11, 3, 5, 2, 8], at = 0;
+  var NAME = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+  var SHORT = ['root', 'min 2', 'maj 2', 'min 3', 'maj 3', 'perfect 4', 'tritone', 'perfect 5', 'min 6', 'maj 6', 'min 7', 'maj 7'];
+  var LONG = ['the root', 'minor 2nd', 'major 2nd', 'minor 3rd', 'major 3rd', 'perfect 4th', 'tritone', 'perfect 5th', 'minor 6th', 'major 6th', 'minor 7th', 'major 7th'];
+  var SHAPE = {
+    circle: 'A circle is the root, the note the key is named for.',
+    down: 'A wedge with its weight on top is major. Minor sits low.',
+    up: 'A wedge with its weight low is minor. Major sits high.',
+    square: 'A square is the perfect 4th. Stood on a corner, it’s the 5th.',
+    rdiamond: 'A square stood on a corner is the perfect 5th.',
+    diamond: 'A diamond with sharp corners is the tritone.'
+  };
+  var WARM = 'Warm for major, cool for minor, and the same fill in every key.';
+  var COLOR = { root: 'Black with a copper ring, the same in every key.', major: WARM, minor: WARM, perfect: 'Gray for the perfect 4th and 5th, the same in every key.', altered: 'Magenta for the tritone, the same in every key.' };
+  function fresh(svg){ svg.textContent = ''; return svg; }
+  function pic(row, text){ row.children[1].textContent = text; return fresh(row.children[2].firstElementChild); }
+  b.addEventListener('click', function(){
+    at = (at + 1) % ORDER.length;
+    var iv = ORDER[at], name = NAME[iv], flat = name.length > 1, letter = name.charAt(0), spoken = flat ? letter + ' flat' : letter;
+    RB.marker(fresh(big), iv, name, 48, 48, 36.92);
+    pic(rows[0], SHAPE[RB.shapeOf(iv)]).appendChild(RB.noteShape(RB.shapeOf(iv), 48, 48, 33, { 'class': 'rb-p-line' }));
+    var sw = { x: 8, y: 8, width: 80, height: 80, fill: RB.fillOf(iv) };
+    if(iv === 0){ sw.stroke = RB.ROOT_RING; sw['stroke-width'] = 6; }
+    pic(rows[1], COLOR[RB.famOf(iv)]).appendChild(RB.el('rect', sw));
+    RB.letter(pic(rows[2], flat ? spoken + '. The dot below the letter makes it flat.' : letter + ', the note itself, set inside.'), name, 48, 48, 58, { 'class': 'rb-p-ink' });
+    cap.textContent = SHORT[iv] + ', in the key of C';
+    b.setAttribute('aria-label', spoken + ', ' + LONG[iv] + '. Show another note');
+    say.textContent = spoken + ', ' + LONG[iv] + '. ' + SHAPE[RB.shapeOf(iv)];
+    RBSound.pluck(60 + iv);
+    if(!still.matches && big.animate) big.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.05)', offset: 0.45 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  });
+})();
+
+/* ---------- the close: take notes out of C Major or put notes in, and the neck follows ---------- */
+(function(){
+  var neck = document.getElementById('rb-edit-neck'); if(!neck) return;
+  var say = document.getElementById('rb-edit-say'), bs = [].slice.call(document.querySelectorAll('.rb-edit__b')), timers = [];
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var BASE = RB.SETS.scale.major[0].iv, NAME = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'], on = BASE.slice();
+  function has(iv){ return on.indexOf(iv) !== -1; }
+  function list(a){ return a.map(function(iv){ return NAME[iv].replace('♭', ' flat'); }).join(', ').replace(/, ([^,]*)$/, ' and $1'); }
+  function draw(){
+    RB.frets(neck, 0, function(pc){ return NAME[pc]; }, on, BASE);
+    bs.forEach(function(b, iv){
+      var svg = b.firstElementChild, shape = RB.shapeOf(iv); svg.textContent = '';
+      if(has(iv)) RB.marker(svg, iv, NAME[iv], 48, 48, 34);
+      else {
+        svg.appendChild(RB.noteShape(shape, 48, 48, 34, { 'class': 'rb-edit__off' }));
+        RB.letter(svg, NAME[iv], 48, 48 + (shape === 'up' ? 10 : shape === 'down' ? -10 : 0), 26, { 'class': 'rb-p-ink' });
+      }
+      b.setAttribute('aria-pressed', String(has(iv)));
+    });
+    var out = BASE.filter(function(iv){ return !has(iv); }), plus = on.filter(function(iv){ return BASE.indexOf(iv) === -1; }).sort(function(a, b){ return a - b; });
+    say.textContent = 'C Major' + (out.length ? ', without ' + list(out) : '') + (plus.length ? ', plus ' + list(plus) : '');
+  }
+  function ping(iv, up){
+    var b = bs[iv];
+    RBSound.pluck(60 + iv + (up || 0));
+    b.classList.add('is-playing'); clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('is-playing'); }, 300);
+    if(!still.matches && b.firstElementChild.animate) b.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-8px)', offset: 0.3 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+  }
+  function stop(){ timers.splice(0).forEach(clearTimeout); }
+  bs.forEach(function(b, iv){ b.addEventListener('click', function(){
+    stop();
+    if(has(iv)) on.splice(on.indexOf(iv), 1); else on.push(iv);
+    draw(); ping(iv);
+  }); });
+  document.getElementById('rb-edit-play').addEventListener('click', function(){
+    var run = on.slice().sort(function(a, b){ return a - b; }).map(function(iv){ return [iv, 0]; });
+    stop(); if(has(0)) run.push([0, 12]);
+    run.forEach(function(n, i){ if(i) timers.push(setTimeout(function(){ ping(n[0], n[1]); }, i * 260)); else ping(n[0], n[1]); });
+  });
+  document.getElementById('rb-edit-reset').addEventListener('click', function(){ stop(); on = BASE.slice(); draw(); });
+  draw();
 })();

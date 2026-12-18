@@ -8,11 +8,11 @@
 <title>Play it by eye. RiffBox Scales · Michael Lombardi</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="canonical" href="https://puddnsnacks.com/riffbox.html">
-<meta name="description" content="Drag across the strings of a guitar neck and hear a scale in any key. RiffBox Scales marks every note by shape, color and letter, so it still reads with the color off.">
+<meta name="description" content="Drag across the strings of a guitar neck and hear a chord or a scale in any key. RiffBox Scales marks every note by shape, color and letter, so it still reads with the color off.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://puddnsnacks.com/riffbox.html">
 <meta property="og:title" content="Play it by eye. RiffBox Scales">
-<meta property="og:description" content="Drag across the strings of a guitar neck and hear a scale in any key. RiffBox Scales marks every note by shape, color and letter, so it still reads with the color off.">
+<meta property="og:description" content="Drag across the strings of a guitar neck and hear a chord or a scale in any key. RiffBox Scales marks every note by shape, color and letter, so it still reads with the color off.">
 <meta property="og:image" content="https://puddnsnacks.com/OG/riffbox.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,7 +62,11 @@
         <div class="pds-choices rb-keys" role="radiogroup" aria-labelledby="rb-key-k" id="rb-keys"><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="0" data-major="C" data-minor="C">C</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="1" data-major="D♭" data-minor="C♯">C♯</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="2" data-major="D" data-minor="D">D</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="3" data-major="E♭" data-minor="E♭">E♭</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="4" data-major="E" data-minor="E">E</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="5" data-major="F" data-minor="F">F</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="6" data-major="F♯" data-minor="F♯">F♯</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="7" data-major="G" data-minor="G">G</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="8" data-major="A♭" data-minor="G♯">G♯</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="true" data-pc="9" data-major="A" data-minor="A">A</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="10" data-major="B♭" data-minor="B♭">B♭</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="11" data-major="B" data-minor="B">B</button></div>
       </div>
       <div class="rb-ctl">
-        <label class="pds-label rb-ctl__k" for="rb-scale">Scale</label>
+        <p class="pds-label rb-ctl__k" id="rb-kind-k">Show</p>
+        <div class="pds-choices rb-kind" role="radiogroup" aria-labelledby="rb-kind-k" id="rb-kind"><button type="button" class="pds-choice" role="radio" aria-checked="false" data-kind="chord">Chord</button><button type="button" class="pds-choice" role="radio" aria-checked="true" data-kind="scale">Scale</button></div>
+      </div>
+      <div class="rb-ctl">
+        <label class="pds-label rb-ctl__k" for="rb-scale" id="rb-scale-k">Scale</label>
         <span class="rb-select"><select id="rb-scale"></select><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
       </div>
     </div>
@@ -95,14 +99,15 @@
     <h2 id="s1" class="rb-beat">Every note says its interval three&nbsp;ways.</h2>
     <div class="rb-apart">
       <figure class="pds-figure rb-apart__whole">
-        <svg viewBox="0 4 96 86" role="img" aria-label="The major 3rd marker in the key of C: a brown wedge with its weight on top and the letter E inside."><polygon class="rb-p-fill" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg>
-        <figcaption>maj 3, in the key of C</figcaption>
+        <button type="button" class="rb-apart__b" id="rb-next" aria-label="E, major 3rd. Show another note"><svg viewBox="-1 -1 98 98" aria-hidden="true"><polygon class="rb-p-fill" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg></button>
+        <figcaption><span id="rb-next-cap">maj 3, in the key of C</span><span class="rb-apart__hint">Tap the note for another.</span></figcaption>
       </figure>
-      <dl class="rb-apart__parts">
-        <div><dt>Shape</dt><dd>A wedge with its weight on top is major. Minor sits low.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="0 4 96 86"><polygon class="rb-p-line" points="48,82 89,11.5 7,11.5"/></svg></dd></div>
-        <div><dt>Color</dt><dd>Warm for major, cool for minor, and the same fill in every key.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="0 4 96 86"><rect class="rb-p-fill" x="8" y="9" width="80" height="76"/></svg></dd></div>
-        <div><dt>Letter</dt><dd>E, the note itself, set inside.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="0 4 96 86"><path class="rb-p-ink" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,9) scale(0.076)"/></svg></dd></div>
+      <dl class="rb-apart__parts" id="rb-parts">
+        <div><dt>Shape</dt><dd>A wedge with its weight on top is major. Minor sits low.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="-1 -1 98 98"><polygon class="rb-p-line" points="48,83.31 88.92,12.69 7.08,12.69"/></svg></dd></div>
+        <div><dt>Color</dt><dd>Warm for major, cool for minor, and the same fill in every key.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="-1 -1 98 98"><rect class="rb-p-fill" x="8" y="8" width="80" height="80"/></svg></dd></div>
+        <div><dt>Letter</dt><dd>E, the note itself, set inside.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="-1 -1 98 98"><path class="rb-p-ink" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,19) scale(0.058)"/></svg></dd></div>
       </dl>
+      <p class="pds-vh" id="rb-next-say" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -138,16 +143,17 @@
   <div class="pds-wrap rb-ai__grid">
     <div>
       <p class="pds-eyebrow">Where AI came in</p>
-      <h2 id="ai-h" class="rb-beat">I set the rule. The agents measured&nbsp;it.</h2>
+      <h2 id="ai-h" class="rb-beat">Agents compiled the chords and the&nbsp;scales.</h2>
       <div class="rb-ai__copy">
-        <p>The rule was mine: “color must not be the only attribute to distinguish the meaning.” The agents wrote the code and ran the simulations and the contrast checks, and I questioned what came back. “Are you sure Protanopia and Deuteranopia render exactly the same?” They do not, and the agents measured the difference.</p>
-        <p>An agent’s audit with the color off found three majors in nearly the same gray. The rule stood, so the colors changed.</p>
+        <blockquote class="rb-ai__q"><p>“The agents are a lot better at music theory than I&nbsp;am.”</p></blockquote>
+        <p>So it was way more efficient to have an agent compile all the chords and all the scales, and place every note in the right spot on the neck. That is 17 chords and 14 scales, in 12 keys.</p>
+        <p>I designed the note system they are drawn in, and how you pick and play them.</p>
       </div>
     </div>
     <figure class="pds-figure rb-ai__fig">
-      <div class="rb-ai__row" role="img" aria-label="Before: the major 3rd, 6th and 7th markers in gray, all three nearly the same shade."><p class="pds-label" aria-hidden="true">Before</p><div class="rb-ai__marks"><svg viewBox="0 4 96 86"><polygon class="rb-g-b3" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-b6" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -255 1000 L -481 1000 L -136 0 L 136 0 L 481 1000 L 255 1000 L 4 229 L -4 229 L -255 1000 Z M -269 607 L 266 607 L 266 772 L -269 772 L -269 607 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-b7" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -386 1000 L -386 0 L 15 0 C 88 0 150 11 199 33 C 248 55 285 85 310 124 C 334 162 347 206 347 256 C 347 295 339 330 323 359 C 308 389 286 413 259 432 C 232 450 201 463 166 471 L 166 481 C 204 483 240 493 273 513 C 306 533 334 561 354 597 C 375 632 386 674 386 724 C 386 777 373 824 346 866 C 320 907 282 940 230 964 C 179 988 116 1000 42 1000 L -386 1000 Z M -174 827 L -2 827 C 57 827 100 816 127 793 C 154 771 167 740 167 703 C 167 675 161 651 147 629 C 134 608 115 592 90 580 C 66 568 37 562 3 562 L -174 562 L -174 827 Z M -174 418 L -18 418 C 11 418 37 413 60 403 C 82 393 100 378 113 359 C 127 340 133 318 133 292 C 133 255 120 226 95 204 C 69 182 33 171 -14 171 L -174 171 L -174 418 Z" transform="translate(48,25.88) scale(0.02528)"/></svg></div></div>
-      <div class="rb-ai__row" role="img" aria-label="After: the same three markers in gray, stepping from dark to light."><p class="pds-label" aria-hidden="true">After</p><div class="rb-ai__marks"><svg viewBox="0 4 96 86"><polygon class="rb-g-a3" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-a6" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -255 1000 L -481 1000 L -136 0 L 136 0 L 481 1000 L 255 1000 L 4 229 L -4 229 L -255 1000 Z M -269 607 L 266 607 L 266 772 L -269 772 L -269 607 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-a7" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -386 1000 L -386 0 L 15 0 C 88 0 150 11 199 33 C 248 55 285 85 310 124 C 334 162 347 206 347 256 C 347 295 339 330 323 359 C 308 389 286 413 259 432 C 232 450 201 463 166 471 L 166 481 C 204 483 240 493 273 513 C 306 533 334 561 354 597 C 375 632 386 674 386 724 C 386 777 373 824 346 866 C 320 907 282 940 230 964 C 179 988 116 1000 42 1000 L -386 1000 Z M -174 827 L -2 827 C 57 827 100 816 127 793 C 154 771 167 740 167 703 C 167 675 161 651 147 629 C 134 608 115 592 90 580 C 66 568 37 562 3 562 L -174 562 L -174 827 Z M -174 418 L -18 418 C 11 418 37 413 60 403 C 82 393 100 378 113 359 C 127 340 133 318 133 292 C 133 255 120 226 95 204 C 69 182 33 171 -14 171 L -174 171 L -174 418 Z" transform="translate(48,25.88) scale(0.02528)"/></svg></div></div>
-      <figcaption>The major 3rd, 6th and 7th with the color off, each drawn at its measured gray.</figcaption>
+      <div class="rb-ai__row"><p class="pds-label" aria-hidden="true">The scale</p><svg class="rb-ai__neck" data-show="scale" viewBox="0 0 560 250" role="img" aria-label="The first five frets of the neck with every note of A Natural Minor marked."></svg></div>
+      <div class="rb-ai__row"><p class="pds-label" aria-hidden="true">The chord in it</p><svg class="rb-ai__neck" data-show="chord" viewBox="0 0 560 250" role="img" aria-label="The same frets with only the notes of the A Minor chord marked, A, C and E. The rest of the scale is faded to small dots."></svg></div>
+      <figcaption>A Natural Minor, and the A Minor chord inside it.</figcaption>
     </figure>
   </div>
 </section>
@@ -156,8 +162,16 @@
   <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
   <div class="pds-wrap">
     <h2 id="s6" class="pds-close__h rb-close__h">Play it by&nbsp;ear.</h2>
-    <figure class="pds-figure rb-cab" role="group" aria-label="Seven markers in the key of C that spell CABBAGE. Tap one to hear it."><ol class="rb-cab__row"><li><button type="button" class="rb-cab__b" data-note="C" aria-label="Play C, root"><img loading="lazy" src="work/riffbox/assets/markers/root.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="A" aria-label="Play A, maj 6"><img loading="lazy" src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="B" aria-label="Play B, maj 7"><img loading="lazy" src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="B" aria-label="Play B, maj 7"><img loading="lazy" src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="A" aria-label="Play A, maj 6"><img loading="lazy" src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="G" aria-label="Play G, 5th"><img loading="lazy" src="work/riffbox/assets/markers/p5.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="E" aria-label="Play E, maj 3"><img loading="lazy" src="work/riffbox/assets/markers/maj3.svg" width="72" height="72" alt=""></button></li></ol></figure>
-    <p class="pds-close__p">Choose a scale and a key, hide a note or add one, and tap any marker to hear it.</p>
+    <p class="pds-close__p">Tap a note to take it out of the scale, or put one in. You hear each one.</p>
+    <div class="rb-edit" role="group" aria-label="Edit the C Major scale">
+      <svg class="rb-edit__neck" id="rb-edit-neck" viewBox="0 0 560 250" role="img" aria-label="The first five frets of the neck with every note of the scale marked."></svg>
+      <div class="rb-edit__side">
+        <ol class="rb-edit__row"><li><button type="button" class="rb-edit__b" data-iv="0" aria-pressed="true" aria-label="C"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="1" aria-pressed="false" aria-label="D flat"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="2" aria-pressed="true" aria-label="D"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="3" aria-pressed="false" aria-label="E flat"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="4" aria-pressed="true" aria-label="E"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="5" aria-pressed="true" aria-label="F"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="6" aria-pressed="false" aria-label="G flat"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="7" aria-pressed="true" aria-label="G"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="8" aria-pressed="false" aria-label="A flat"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="9" aria-pressed="true" aria-label="A"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="10" aria-pressed="false" aria-label="B flat"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li><li><button type="button" class="rb-edit__b" data-iv="11" aria-pressed="true" aria-label="B"><svg viewBox="0 0 96 96" aria-hidden="true"></svg></button></li></ol>
+        <p class="rb-edit__say" id="rb-edit-say" role="status">C Major</p>
+        <div class="rb-btns"><button type="button" class="rb-btn" id="rb-edit-play">Play it</button><button type="button" class="rb-btn" id="rb-edit-reset">Reset notes</button></div>
+      </div>
+    </div>
+    <p class="pds-close__p">The app has 14 scales in 12 keys, on a neck of up to 22 frets.</p>
     <a class="pds-cta rb-cta" href="https://riffbox.puddnsnacks.com" target="_blank" rel="noopener">Open RiffBox Scales<span class="pds-vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
   </div>
 </section>
