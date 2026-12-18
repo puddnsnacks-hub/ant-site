@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="snacks">
+<head>
+<script src="gate-config.js"></script><script src="gate.js"></script>
+<meta charset="utf-8">
+<script src="pp/focus-style.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play it by eye. RiffBox Scales · Michael Lombardi</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/riffbox.html">
+<meta name="description" content="Drag across the strings of a guitar neck and hear a scale in any key. RiffBox Scales marks every note by shape, color and letter, so it still reads with the color off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://puddnsnacks.com/riffbox.html">
+<meta property="og:title" content="Play it by eye. RiffBox Scales">
+<meta property="og:description" content="Drag across the strings of a guitar neck and hear a scale in any key. RiffBox Scales marks every note by shape, color and letter, so it still reads with the color off.">
+<meta property="og:image" content="https://puddnsnacks.com/OG/riffbox.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/riffbox/page.css">
+</head>
+<body class="pds-page" data-subject="riffbox" id="top">
+<svg class="rb-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<filter id="rb-drain" color-interpolation-filters="linearRGB"><feColorMatrix id="rb-drain-m" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter>
+<filter id="rb-v-off" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/></filter>
+<filter id="rb-v-pro" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0"/></filter>
+</defs></svg>
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured">Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases">Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox" aria-current="page">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main" class="pds-main">
+<section class="pds-hero rb-hero" aria-labelledby="h1">
+  <div class="pds-wrap rb-top">
+    <div class="rb-top__say">
+      <p class="pds-eyebrow">Snack · RiffBox Scales</p>
+      <h1 id="h1" class="pds-hero__title pds-hero__title--calm rb-hook">Play it by&nbsp;eye.</h1>
+    </div>
+    <div class="rb-top__go">
+      <p class="rb-why">I write songs on guitar, and I wanted to see where I am on the neck.</p>
+      <a class="pds-cta rb-cta" href="https://riffbox.puddnsnacks.com" target="_blank" rel="noopener">Open RiffBox Scales<span class="pds-vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+    </div>
+  </div>
+  <div class="pds-wrap" id="rb-above">
+    <div class="rb-picks" id="rb-picks">
+      <div class="rb-ctl">
+        <p class="pds-label rb-ctl__k" id="rb-key-k">Key</p>
+        <div class="pds-choices rb-keys" role="radiogroup" aria-labelledby="rb-key-k" id="rb-keys"><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="0" data-major="C" data-minor="C">C</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="1" data-major="D♭" data-minor="C♯">C♯</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="2" data-major="D" data-minor="D">D</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="3" data-major="E♭" data-minor="E♭">E♭</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="4" data-major="E" data-minor="E">E</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="5" data-major="F" data-minor="F">F</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="6" data-major="F♯" data-minor="F♯">F♯</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="7" data-major="G" data-minor="G">G</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="8" data-major="A♭" data-minor="G♯">G♯</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="true" data-pc="9" data-major="A" data-minor="A">A</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="10" data-major="B♭" data-minor="B♭">B♭</button><button type="button" class="pds-choice rb-key" role="radio" aria-checked="false" data-pc="11" data-major="B" data-minor="B">B</button></div>
+      </div>
+      <div class="rb-ctl">
+        <label class="pds-label rb-ctl__k" for="rb-scale">Scale</label>
+        <span class="rb-select"><select id="rb-scale"></select><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="pds-wrap rb-call"><p class="rb-do" id="rb-do">Drag across the strings.</p></div>
+  <div class="rb-stage" id="rb-stage">
+    <div class="rb-neck" id="rb-neck"></div>
+    <div class="rb-tip" id="rb-tip" hidden><b id="rb-tip-n"></b>, <span id="rb-tip-i"></span><span class="rb-tip__w" id="rb-tip-w"></span></div>
+    <div class="pds-wrap rb-measure"><div id="rb-measure"></div></div>
+  </div>
+  <p class="pds-vh" id="rb-say" role="status" aria-live="polite"></p>
+  <div class="pds-wrap rb-under">
+    <div class="rb-btns">
+      <button type="button" class="rb-btn rb-btn--main" id="rb-strum">Strum</button>
+      <button type="button" class="rb-btn" id="rb-off" aria-pressed="false">Color off</button>
+      <button type="button" class="rb-btn" id="rb-mute" aria-pressed="false">Mute</button>
+    </div>
+    <p class="rb-read" id="rb-read"></p>
+  </div>
+  <div class="pds-wrap" id="rb-below"></div>
+  <div class="pds-wrap rb-foot">
+    <p class="rb-role">I designed the UX and the note system, and AI agents wrote the code.</p>
+    <p class="pds-hero__meta rb-meta">Personal project · 2026 · Live at riffbox.puddnsnacks.com</p>
+  </div>
+</section>
+
+<section class="pds-band pds-band--loud rb-three" aria-labelledby="s1">
+  <div class="pds-wrap">
+    <p class="pds-eyebrow">The notation</p>
+    <h2 id="s1" class="rb-beat">Every note says its interval three&nbsp;ways.</h2>
+    <div class="rb-apart">
+      <figure class="pds-figure rb-apart__whole">
+        <svg viewBox="0 4 96 86" role="img" aria-label="The major 3rd marker in the key of C: a brown wedge with its weight on top and the letter E inside."><polygon class="rb-p-fill" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg>
+        <figcaption>maj 3, in the key of C</figcaption>
+      </figure>
+      <dl class="rb-apart__parts">
+        <div><dt>Shape</dt><dd>A wedge with its weight on top is major. Minor sits low.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="0 4 96 86"><polygon class="rb-p-line" points="48,82 89,11.5 7,11.5"/></svg></dd></div>
+        <div><dt>Color</dt><dd>Warm for major, cool for minor, and the same fill in every key.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="0 4 96 86"><rect class="rb-p-fill" x="8" y="9" width="80" height="76"/></svg></dd></div>
+        <div><dt>Letter</dt><dd>E, the note itself, set inside.</dd><dd class="rb-apart__pic" aria-hidden="true"><svg viewBox="0 4 96 86"><path class="rb-p-ink" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,9) scale(0.076)"/></svg></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant rb-dots" data-ground="alt" aria-labelledby="s2">
+  <div class="pds-edge" data-color="deep" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <p class="pds-eyebrow">Sharps and flats</p>
+    <h2 id="s2" class="rb-beat">A dot above is sharp. A dot below is&nbsp;flat.</h2>
+    <p class="rb-sub">At neck size a ♭ sign is a smudge, and a dot only has to be found.</p>
+    <figure class="pds-figure rb-dot">
+      <div><p class="pds-label rb-dot__k">With the sign</p><img src="work/riffbox/assets/glyph-sign-large.webp" width="870" height="190" loading="lazy" alt="C sharp, E flat, A sharp and B flat, each with its sharp or flat sign squeezed in beside the letter."></div>
+      <div><p class="pds-label rb-dot__k">With the dot</p><img src="work/riffbox/assets/glyph-dot-large.webp" width="870" height="190" loading="lazy" alt="The same four markers with a dot instead: above the letter for C sharp and A sharp, below it for E flat and B flat."></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant pds-band--r rb-gray" data-ground="dark" aria-labelledby="s3">
+  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <p class="pds-eyebrow">Never by color alone</p>
+    <h2 id="s3" class="rb-beat">Color alone fails a color‑blind player.</h2>
+    <p class="rb-sub">It fails a phone in the sun and a printout too. Here every marker keeps its shape and its letter when the color goes.</p>
+  </div>
+  <figure class="pds-figure rb-sw">
+    <div class="pds-wrap rb-sw__rows" role="img" aria-label="The twelve markers in the key of C, from the root to the major 7th, shown three times: in color, as red-blind vision would see them, and in gray. The colors drift together or drop out, and every shape and letter stays the same."><div class="rb-sw__row"><p class="rb-sw__k">Color</p><ol class="rb-sw__list"><li><img src="work/riffbox/assets/markers/root.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min2.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj2.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min3.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj3.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/p4.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/tritone.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/p5.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min6.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min7.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></li></ol></div><div class="rb-sw__row rb-sw__row--pro"><p class="rb-sw__k">Red-blind</p><ol class="rb-sw__list"><li><img src="work/riffbox/assets/markers/root.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min2.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj2.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min3.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj3.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/p4.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/tritone.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/p5.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min6.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min7.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></li></ol></div><div class="rb-sw__row rb-sw__row--off"><p class="rb-sw__k">Gray</p><ol class="rb-sw__list"><li><img src="work/riffbox/assets/markers/root.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min2.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj2.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min3.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj3.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/p4.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/tritone.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/p5.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min6.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/min7.svg" width="72" height="72" alt=""></li><li><img src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></li></ol></div></div>
+    <figcaption class="pds-wrap">The red-blind row is a simulation. Warm and cool fold together in it, and the wedge still says major or minor.</figcaption>
+  </figure>
+</section>
+
+<section class="pds-band pds-band--slant rb-ai" id="ai" data-ground="warm" aria-labelledby="ai-h">
+  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+  <div class="pds-wrap rb-ai__grid">
+    <div>
+      <p class="pds-eyebrow">Where AI came in</p>
+      <h2 id="ai-h" class="rb-beat">I set the rule. The agents measured&nbsp;it.</h2>
+      <div class="rb-ai__copy">
+        <p>The rule was mine: “color must not be the only attribute to distinguish the meaning.” The agents wrote the code and ran the simulations and the contrast checks, and I questioned what came back. “Are you sure Protanopia and Deuteranopia render exactly the same?” They do not, and the agents measured the difference.</p>
+        <p>An agent’s audit with the color off found three majors in nearly the same gray. The rule stood, so the colors changed.</p>
+      </div>
+    </div>
+    <figure class="pds-figure rb-ai__fig">
+      <div class="rb-ai__row" role="img" aria-label="Before: the major 3rd, 6th and 7th markers in gray, all three nearly the same shade."><p class="pds-label" aria-hidden="true">Before</p><div class="rb-ai__marks"><svg viewBox="0 4 96 86"><polygon class="rb-g-b3" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-b6" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -255 1000 L -481 1000 L -136 0 L 136 0 L 481 1000 L 255 1000 L 4 229 L -4 229 L -255 1000 Z M -269 607 L 266 607 L 266 772 L -269 772 L -269 607 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-b7" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -386 1000 L -386 0 L 15 0 C 88 0 150 11 199 33 C 248 55 285 85 310 124 C 334 162 347 206 347 256 C 347 295 339 330 323 359 C 308 389 286 413 259 432 C 232 450 201 463 166 471 L 166 481 C 204 483 240 493 273 513 C 306 533 334 561 354 597 C 375 632 386 674 386 724 C 386 777 373 824 346 866 C 320 907 282 940 230 964 C 179 988 116 1000 42 1000 L -386 1000 Z M -174 827 L -2 827 C 57 827 100 816 127 793 C 154 771 167 740 167 703 C 167 675 161 651 147 629 C 134 608 115 592 90 580 C 66 568 37 562 3 562 L -174 562 L -174 827 Z M -174 418 L -18 418 C 11 418 37 413 60 403 C 82 393 100 378 113 359 C 127 340 133 318 133 292 C 133 255 120 226 95 204 C 69 182 33 171 -14 171 L -174 171 L -174 418 Z" transform="translate(48,25.88) scale(0.02528)"/></svg></div></div>
+      <div class="rb-ai__row" role="img" aria-label="After: the same three markers in gray, stepping from dark to light."><p class="pds-label" aria-hidden="true">After</p><div class="rb-ai__marks"><svg viewBox="0 4 96 86"><polygon class="rb-g-a3" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -338 1000 L -338 0 L 336 0 L 336 174 L -126 174 L -126 413 L 301 413 L 301 587 L -126 587 L -126 826 L 338 826 L 338 1000 L -338 1000 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-a6" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -255 1000 L -481 1000 L -136 0 L 136 0 L 481 1000 L 255 1000 L 4 229 L -4 229 L -255 1000 Z M -269 607 L 266 607 L 266 772 L -269 772 L -269 607 Z" transform="translate(48,25.88) scale(0.02528)"/></svg><svg viewBox="0 4 96 86"><polygon class="rb-g-a7" points="48,87.51 93.78,8.49 2.22,8.49"/><path class="rb-p-letter" d="M -386 1000 L -386 0 L 15 0 C 88 0 150 11 199 33 C 248 55 285 85 310 124 C 334 162 347 206 347 256 C 347 295 339 330 323 359 C 308 389 286 413 259 432 C 232 450 201 463 166 471 L 166 481 C 204 483 240 493 273 513 C 306 533 334 561 354 597 C 375 632 386 674 386 724 C 386 777 373 824 346 866 C 320 907 282 940 230 964 C 179 988 116 1000 42 1000 L -386 1000 Z M -174 827 L -2 827 C 57 827 100 816 127 793 C 154 771 167 740 167 703 C 167 675 161 651 147 629 C 134 608 115 592 90 580 C 66 568 37 562 3 562 L -174 562 L -174 827 Z M -174 418 L -18 418 C 11 418 37 413 60 403 C 82 393 100 378 113 359 C 127 340 133 318 133 292 C 133 255 120 226 95 204 C 69 182 33 171 -14 171 L -174 171 L -174 418 Z" transform="translate(48,25.88) scale(0.02528)"/></svg></div></div>
+      <figcaption>The major 3rd, 6th and 7th with the color off, each drawn at its measured gray.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant pds-band--r pds-close rb-close" aria-labelledby="s6">
+  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <h2 id="s6" class="pds-close__h rb-close__h">Play it by&nbsp;ear.</h2>
+    <figure class="pds-figure rb-cab" role="group" aria-label="Seven markers in the key of C that spell CABBAGE. Tap one to hear it."><ol class="rb-cab__row"><li><button type="button" class="rb-cab__b" data-note="C" aria-label="Play C, root"><img loading="lazy" src="work/riffbox/assets/markers/root.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="A" aria-label="Play A, maj 6"><img loading="lazy" src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="B" aria-label="Play B, maj 7"><img loading="lazy" src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="B" aria-label="Play B, maj 7"><img loading="lazy" src="work/riffbox/assets/markers/maj7.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="A" aria-label="Play A, maj 6"><img loading="lazy" src="work/riffbox/assets/markers/maj6.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="G" aria-label="Play G, 5th"><img loading="lazy" src="work/riffbox/assets/markers/p5.svg" width="72" height="72" alt=""></button></li><li><button type="button" class="rb-cab__b" data-note="E" aria-label="Play E, maj 3"><img loading="lazy" src="work/riffbox/assets/markers/maj3.svg" width="72" height="72" alt=""></button></li></ol></figure>
+    <p class="pds-close__p">Choose a scale and a key, hide a note or add one, and tap any marker to hear it.</p>
+    <a class="pds-cta rb-cta" href="https://riffbox.puddnsnacks.com" target="_blank" rel="noopener">Open RiffBox Scales<span class="pds-vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+  </div>
+</section>
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+</main>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox" aria-current="page">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
+      </nav>
+    </div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+<script src="pds/pds.js" defer></script>
+<script src="work/riffbox/page.js" defer></script>
+</body>
+</html>

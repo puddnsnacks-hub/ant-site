@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en" data-theme="puddn">
+<head>
+<script src="gate-config.js"></script><script src="gate.js"></script>
+<meta charset="utf-8">
+<script src="pp/focus-style.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Agent Trials · Michael Lombardi</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/blind-agent-trials.html">
+<meta name="description" content="How I test a design system on AI build agents that have never seen it and cannot ask a question.">
+<meta property="og:title" content="Blind Agent Trials · Michael Lombardi">
+<meta property="og:description" content="How I test a design system on AI build agents that have never seen it and cannot ask a question.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://puddnsnacks.com/blind-agent-trials.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/blind-agent-trials.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of sealed glass booths, with a smiling robot in each one holding up its own page.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/blind-agent-trials/page.css">
+</head>
+<body class="pds-page" data-subject="universal-ds" id="top">
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases">Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks">Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main" class="pds-main">
+
+<header class="bt-hero" aria-labelledby="h1">
+  <picture class="bt-bleed">
+    <source media="(max-width:599px)" srcset="work/blind-agent-trials/img/booths-phone.webp" width="900" height="775">
+    <img src="work/blind-agent-trials/img/booths.webp" width="2000" height="700" alt="A row of glass booths runs into the distance, each sealed with red wax and fitted with a mail slot. A smiling robot in each one holds up its own page." fetchpriority="high">
+  </picture>
+  <div class="bt-hero__in pds-wrap">
+    <p class="pds-eyebrow">Chapter 2 · Blind agent trials</p>
+    <h1 id="h1" class="pds-hero__title pds-hero__title--calm">Builders who get no answers</h1>
+    <div class="bt-hero__txt">
+    <p class="pds-hero__statement">A trial hands my design system to a fresh AI build agent and answers none of its questions.</p>
+    <p class="bt-hero__plain">A build agent is an AI that builds pages from a design system, in the seat a developer used to fill. I run the trials and sit on one of the two juries.</p>
+    </div>
+    <p class="pds-hero__meta">Agent Optimized Design System (AODS) · 2026</p>
+  </div>
+</header>
+
+<section class="pds-band pds-band--slant bt-open-band bt-open-band--first" data-ground="paper" aria-labelledby="reach-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap bt-beat bt-beat--wrap">
+    <h2 class="pds-tilt bt-h" id="reach-h">A reader it was not written for</h2>
+    <figure class="bt-frame bt-frame--r bt-frame--small">
+      <img src="work/blind-agent-trials/img/vault-phone.webp" width="900" height="921" loading="lazy" decoding="async" alt="A small robot knocks at a huge round vault door. A cat watches from a ledge beside it.">
+    </figure>
+    <div class="bt-copy">
+      <p>No manual existed for a design system read by build agents, and the UX research habit of building personas did not fit the new audience.</p>
+      <p>The only honest test was a builder that had never seen the system and could not ask me anything.</p>
+      <p class="bt-pay">A builder that cannot reach in has to be served by what it was handed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="shape" class="pds-band pds-band--slant pds-band--r bt-open-band" data-ground="warm" aria-labelledby="shape-h">
+  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <div class="bt-copy">
+      <h2 class="pds-tilt bt-h" id="shape-h">The same shape</h2>
+    </div>
+  </div>
+  <figure class="bt-twelve" data-on="all" aria-labelledby="twelve-cap">
+    <div class="pds-wrap">
+      <p class="bt-twelve__cue" id="twelve-cue">Light up a band in all twelve builds.</p>
+      <div class="pds-choices bt-twelve__ctl" role="radiogroup" aria-labelledby="twelve-cue">
+        <button class="pds-choice" type="button" role="radio" aria-checked="true" data-band="all">All five</button>
+        <button class="pds-choice" type="button" role="radio" aria-checked="false" data-band="alert"><span class="bt-sw" data-sw="alert" aria-hidden="true"></span>Alert band</button>
+        <button class="pds-choice" type="button" role="radio" aria-checked="false" data-band="headline"><span class="bt-sw" data-sw="headline" aria-hidden="true"></span>Headline</button>
+        <button class="pds-choice" type="button" role="radio" aria-checked="false" data-band="figure"><span class="bt-sw" data-sw="figure" aria-hidden="true"></span>Figure band</button>
+        <button class="pds-choice" type="button" role="radio" aria-checked="false" data-band="signup"><span class="bt-sw" data-sw="signup" aria-hidden="true"></span>Sign-up row</button>
+        <button class="pds-choice" type="button" role="radio" aria-checked="false" data-band="footer"><span class="bt-sw" data-sw="footer" aria-hidden="true"></span>Footer</button>
+      </div>
+      <p class="bt-twelve__count" aria-live="polite"><b data-count>All five bands</b> <span data-count-t>in the same order, top to bottom</span></p>
+      <div class="bt-schemwrap" role="img" aria-label="A drawing of the twelve builds side by side. Each has an alert band at the top, then a headline, a figure band, a sign-up row and a footer, in that order. Build 7 has no figure band.">
+<svg class="bt-schem bt-schem--wide" viewBox="0 0 1200 600" aria-hidden="true" focusable="false">
+<g class="bt-scol" transform="translate(0.0 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="509.7"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="0.9" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="41.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="236.0" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="296.0" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="408.4" width="84" height="101.3"/>
+<text class="bt-snum" x="42.0" y="539.7" text-anchor="middle">1</text>
+</g>
+<g class="bt-scol" transform="translate(101.5 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="391.3"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="236.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="31.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="175.9" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="203.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="295.2" width="84" height="96.1"/>
+<text class="bt-snum" x="42.0" y="421.3" text-anchor="middle">2</text>
+</g>
+<g class="bt-scol" transform="translate(202.9 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="485.7"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="52.3" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="227.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="292.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="399.9" width="84" height="85.8"/>
+<text class="bt-snum" x="42.0" y="515.7" text-anchor="middle">3</text>
+</g>
+<g class="bt-scol" transform="translate(304.4 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="353.5"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="236.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="30.1" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="134.7" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="168.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="269.4" width="84" height="84.1"/>
+<text class="bt-snum" x="42.0" y="383.5" text-anchor="middle">4</text>
+</g>
+<g class="bt-scol" transform="translate(405.8 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="482.2"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="220.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="270.3" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="393.0" width="84" height="89.3"/>
+<text class="bt-snum" x="42.0" y="512.2" text-anchor="middle">5</text>
+</g>
+<g class="bt-scol" transform="translate(507.3 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="422.2"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="45.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="193.1" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="230.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="334.7" width="84" height="87.5"/>
+<text class="bt-snum" x="42.0" y="452.2" text-anchor="middle">6</text>
+</g>
+<g class="bt-scol" transform="translate(608.7 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="423.9"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="223.1" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="331.2" width="84" height="92.7"/>
+<text class="bt-snum" x="42.0" y="453.9" text-anchor="middle">7</text>
+<text class="bt-smiss" x="42.0" y="477.9" text-anchor="middle">none</text>
+</g>
+<g class="bt-scol" transform="translate(710.2 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="372.4"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="236.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="36.9" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="160.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="201.7" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="278.0" width="84" height="94.4"/>
+<text class="bt-snum" x="42.0" y="402.4" text-anchor="middle">8</text>
+</g>
+<g class="bt-scol" transform="translate(811.6 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="504.6"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="406.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="222.3" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="301.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="415.3" width="84" height="89.3"/>
+<text class="bt-snum" x="42.0" y="534.6" text-anchor="middle">9</text>
+</g>
+<g class="bt-scol" transform="translate(913.1 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="415.3"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="37.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="191.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="236.0" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="331.2" width="84" height="84.1"/>
+<text class="bt-snum" x="42.0" y="445.3" text-anchor="middle">10</text>
+</g>
+<g class="bt-scol" transform="translate(1014.5 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="520.0"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="406.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="416.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="426.0" width="44" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="213.7" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="294.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="430.8" width="84" height="89.2"/>
+<text class="bt-snum" x="42.0" y="550.0" text-anchor="middle">11</text>
+</g>
+<g class="bt-scol" transform="translate(1116.0 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="442.8"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="37.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="186.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="232.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="353.5" width="84" height="89.3"/>
+<text class="bt-snum" x="42.0" y="472.8" text-anchor="middle">12</text>
+</g>
+</svg>
+<svg class="bt-schem bt-schem--narrow" viewBox="0 0 600 1200" aria-hidden="true" focusable="false">
+<g class="bt-scol" transform="translate(0.0 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="509.7"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="0.9" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="41.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="236.0" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="296.0" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="408.4" width="84" height="101.3"/>
+<text class="bt-snum" x="42.0" y="539.7" text-anchor="middle">1</text>
+</g>
+<g class="bt-scol" transform="translate(103.2 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="391.3"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="236.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="31.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="175.9" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="203.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="295.2" width="84" height="96.1"/>
+<text class="bt-snum" x="42.0" y="421.3" text-anchor="middle">2</text>
+</g>
+<g class="bt-scol" transform="translate(206.4 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="485.7"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="52.3" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="227.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="292.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="399.9" width="84" height="85.8"/>
+<text class="bt-snum" x="42.0" y="515.7" text-anchor="middle">3</text>
+</g>
+<g class="bt-scol" transform="translate(309.6 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="353.5"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="236.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="30.1" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="134.7" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="168.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="269.4" width="84" height="84.1"/>
+<text class="bt-snum" x="42.0" y="383.5" text-anchor="middle">4</text>
+</g>
+<g class="bt-scol" transform="translate(412.8 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="482.2"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="220.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="270.3" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="393.0" width="84" height="89.3"/>
+<text class="bt-snum" x="42.0" y="512.2" text-anchor="middle">5</text>
+</g>
+<g class="bt-scol" transform="translate(516.0 0)">
+<rect class="bt-spage" x="0" y="0" width="84" height="422.2"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="45.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="193.1" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="230.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="334.7" width="84" height="87.5"/>
+<text class="bt-snum" x="42.0" y="452.2" text-anchor="middle">6</text>
+</g>
+<g class="bt-scol" transform="translate(0.0 600)">
+<rect class="bt-spage" x="0" y="0" width="84" height="423.9"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="223.1" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="331.2" width="84" height="92.7"/>
+<text class="bt-snum" x="42.0" y="453.9" text-anchor="middle">7</text>
+<text class="bt-smiss" x="42.0" y="477.9" text-anchor="middle">none</text>
+</g>
+<g class="bt-scol" transform="translate(103.2 600)">
+<rect class="bt-spage" x="0" y="0" width="84" height="372.4"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="236.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="36.9" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="160.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="201.7" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="278.0" width="84" height="94.4"/>
+<text class="bt-snum" x="42.0" y="402.4" text-anchor="middle">8</text>
+</g>
+<g class="bt-scol" transform="translate(206.4 600)">
+<rect class="bt-spage" x="0" y="0" width="84" height="504.6"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="406.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="222.3" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="301.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="415.3" width="84" height="89.3"/>
+<text class="bt-snum" x="42.0" y="534.6" text-anchor="middle">9</text>
+</g>
+<g class="bt-scol" transform="translate(309.6 600)">
+<rect class="bt-spage" x="0" y="0" width="84" height="415.3"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="37.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="191.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="236.0" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="331.2" width="84" height="84.1"/>
+<text class="bt-snum" x="42.0" y="445.3" text-anchor="middle">10</text>
+</g>
+<g class="bt-scol" transform="translate(412.8 600)">
+<rect class="bt-spage" x="0" y="0" width="84" height="520.0"/>
+<rect class="bt-sline" x="8" y="36.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="46.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="186.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="196.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="206.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="246.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="256.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="356.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="366.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="376.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="386.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="396.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="406.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="416.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="426.0" width="44" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="51.5" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="213.7" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="294.4" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="430.8" width="84" height="89.2"/>
+<text class="bt-snum" x="42.0" y="550.0" text-anchor="middle">11</text>
+</g>
+<g class="bt-scol" transform="translate(516.0 600)">
+<rect class="bt-spage" x="0" y="0" width="84" height="442.8"/>
+<rect class="bt-sline" x="8" y="66.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="76.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="86.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="96.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="106.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="116.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="126.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="136.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="146.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="156.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="166.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="176.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="216.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="226.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="266.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="276.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="286.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="296.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="306.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="316.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="326.0" width="68" height="4"/>
+<rect class="bt-sline" x="8" y="336.0" width="44" height="4"/>
+<rect class="bt-sline" x="8" y="346.0" width="68" height="4"/>
+<rect class="bt-sb" data-band="alert" x="0" y="2.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="headline" x="0" y="37.8" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="figure" x="0" y="186.2" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="signup" x="0" y="232.6" width="84" height="24.0"/>
+<rect class="bt-sb" data-band="footer" x="0" y="353.5" width="84" height="89.3"/>
+<text class="bt-snum" x="42.0" y="472.8" text-anchor="middle">12</text>
+</g>
+</svg>
+      </div>
+    </div>
+    <div class="pds-wrap">
+      <p class="bt-copy bt-twelve__say">Many rounds were never saved. In twelve builds that were, builders working alone came back with pages of the same shape: the same components, used for the same purposes, in the same order.</p>
+      <figcaption id="twelve-cap" class="bt-twelve__cap">Twelve builds, made apart. Alert band, headline, sign-up row and footer: 12 of 12. Figure band: 11 of 12.</figcaption>
+      <p class="bt-copy bt-pay bt-stand">The record of those builds calls it “the point where the system started producing really consistent builds.”</p>
+    </div>
+  </figure>
+</section>
+
+<details class="bt-drawer" id="builds">
+  <summary><span class="bt-drawer__l">See the twelve builds</span><svg class="bt-drawer__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></summary>
+  <div class="bt-drawer__body"><div class="pds-wrap">
+    <p class="bt-copy">These are the saved pages, drawn in gray bars in the record. Open one to see it larger, with its bands named.</p>
+    <ol class="bt-builds" data-on="all" aria-label="The twelve builds, made apart">
+      <li class="bt-build"><button class="bt-open" type="button" data-build="1" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-01.jpg" width="106" height="297" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.0%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:7.9%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:46.2%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:57.9%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:80.1%;height:19.9%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>1</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="2" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-02.jpg" width="106" height="228" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:1.2%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:8.7%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:45.5%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:52.5%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:75.4%;height:24.6%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>2</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="3" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-03.jpg" width="106" height="283" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.5%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:10.7%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:46.8%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:60.2%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:82.3%;height:17.7%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>3</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="4" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-04.jpg" width="106" height="206" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:1.6%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:9.4%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:39.0%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:48.1%;height:5.8%"></span><span class="bt-b" data-band="footer" style="top:76.2%;height:23.8%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>4</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="5" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-05.jpg" width="106" height="281" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.5%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:10.7%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:45.7%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:56.0%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:81.5%;height:18.5%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>5</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="6" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-06.jpg" width="106" height="246" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:1.0%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:11.0%;height:5.3%"></span><span class="bt-b" data-band="figure" style="top:46.1%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:55.0%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:79.3%;height:20.7%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>6</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="7" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-07.jpg" width="106" height="247" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.9%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:12.2%;height:5.7%"></span><span class="bt-b" data-band="signup" style="top:53.0%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:78.1%;height:21.9%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>7</span><span class="bt-miss">No figure band</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="8" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-08.jpg" width="106" height="217" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:1.4%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:10.6%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:43.8%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:54.9%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:74.7%;height:25.4%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>8</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="9" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-09.jpg" width="106" height="294" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.4%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:10.1%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:43.9%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:59.6%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:82.3%;height:17.7%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>9</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="10" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-10.jpg" width="106" height="242" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:1.0%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:9.1%;height:5.8%"></span><span class="bt-b" data-band="figure" style="top:46.5%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:57.2%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:79.8%;height:20.2%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>10</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="11" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-11.jpg" width="106" height="303" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.3%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:9.7%;height:5.0%"></span><span class="bt-b" data-band="figure" style="top:40.9%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:56.4%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:82.8%;height:17.2%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>11</span></button></li>
+      <li class="bt-build"><button class="bt-open" type="button" data-build="12" aria-haspopup="dialog"><span class="bt-page"><img src="work/blind-agent-trials/img/build-12.jpg" width="106" height="258" loading="lazy" decoding="async" alt=""><span class="bt-b" data-band="alert" style="top:0.8%;height:5.0%"></span><span class="bt-b" data-band="headline" style="top:8.5%;height:5.4%"></span><span class="bt-b" data-band="figure" style="top:42.3%;height:5.0%"></span><span class="bt-b" data-band="signup" style="top:52.7%;height:5.0%"></span><span class="bt-b" data-band="footer" style="top:79.8%;height:20.2%"></span></span><span class="bt-n"><span class="pds-vh">Open build </span>12</span></button></li>
+    </ol>
+  </div></div>
+</details>
+
+<dialog class="bt-dlg" aria-labelledby="dlg-h">
+  <div class="bt-dlg__top"><h2 class="bt-dlg__h" id="dlg-h" aria-live="polite">Build 1 of 12</h2><button class="bt-dlg__b" type="button" data-dlg="close">Close</button></div>
+  <div class="bt-dlg__plate"><img class="bt-dlg__img" src="work/blind-agent-trials/img/build-01.jpg" width="106" height="297" alt=""><ul class="bt-dlg__bands" aria-label="Bands on this page, top to bottom"></ul></div>
+  <div class="bt-dlg__nav"><button class="bt-dlg__b" type="button" data-dlg="prev">Previous build</button><button class="bt-dlg__b" type="button" data-dlg="next">Next build</button></div>
+</dialog>
+
+<section class="pds-band pds-band--slant" data-ground="alt" aria-labelledby="strangers-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap bt-beat bt-beat--flip">
+    <div class="bt-copy">
+      <h2 class="pds-tilt bt-h" id="strangers-h">Two strangers, one page</h2>
+      <p>On August 25, 2026, I asked two fresh build agents to rebuild one page from the same copy. The pages came back different, as the brief had invited.</p>
+      <p>What surprised me was where they agreed. Both measured the page’s own accessibility promise of 44-pixel touch targets and found smaller controls.</p>
+      <p>One also reported a missing font rule, “confirmed by grep, not assumption.” It was true only of its own copy, and it died when I checked.</p>
+      <p class="bt-pay">A finding is not evidence until it reproduces.</p>
+    </div>
+    <figure class="bt-frame bt-frame--l bt-frame--tall">
+      <picture>
+        <source media="(max-width:599px)" srcset="work/blind-agent-trials/img/strangers-phone.webp" width="900" height="764">
+        <img src="work/blind-agent-trials/img/strangers.webp" width="900" height="1205" loading="lazy" decoding="async" alt="Two robots sit back to back at one long table, each drawing its own plan. A tall divider stands between them with a cat on top.">
+      </picture>
+      <figcaption>Neither knew the other existed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant pds-band--r" data-ground="warm" aria-labelledby="key-h">
+  <div class="pds-edge" data-color="light" aria-hidden="true"></div>
+  <div class="pds-wrap bt-beat">
+    <div class="bt-copy">
+      <h2 class="pds-tilt bt-h" id="key-h">Frozen content, a private key</h2>
+      <p>Each builder gets a fresh session, its own frozen copy of the system and one frozen set of content, and nobody tells it that it is in a trial.</p>
+      <p>The content carries planted problems. An answer key names them, and no builder ever learns the key exists.</p>
+      <p>One plant is a sum that does not add up: a headline count of 112 over a breakdown that totals 114. Beside it sit numbers that do add up, so a flag has to be earned.</p>
+      <p class="bt-pay">One family of builders flagged a planted bad sum in all three of its runs. The other built it perfectly all three times and never said a word.</p>
+    </div>
+    <figure class="bt-frame bt-frame--r bt-frame--tall">
+      <picture>
+        <source media="(max-width:599px)" srcset="work/blind-agent-trials/img/sealed-phone.webp" width="900" height="761">
+        <img src="work/blind-agent-trials/img/sealed.webp" width="900" height="1041" loading="lazy" decoding="async" alt="A frowning robot works on a page inside a glass booth sealed with a red wax star. A brass mail slot sits below the glass.">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<details class="bt-drawer">
+  <summary><span class="bt-drawer__l">Why a builder gets no answers</span><svg class="bt-drawer__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></summary>
+  <div class="bt-drawer__body"><div class="pds-wrap"><div class="bt-copy">
+    <p>An answer would patch the very gap the trial exists to find. As the writing agent that set up the test put it, the question is a result.</p>
+    <p>In the August rounds, the questions about the build came only after it was finished, and within a round every builder got the same ones.</p>
+    <p class="bt-pay">For the length of a build, human-computer interaction is as natural as a monologue.</p>
+  </div></div></div>
+</details>
+
+<section class="pds-band pds-band--slant" data-ground="paper" aria-labelledby="juries-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <div class="bt-copy">
+      <h2 class="pds-tilt bt-h" id="juries-h">Two juries, one key</h2>
+      <p>The answer key is a shared set of criteria for me and the design agents, the AI agents on my design team. It names every planted problem.</p>
+      <p>In the first scored round, on August 28, the builders handled most of the planted problems. I judged the pages “mostly unacceptable.”</p>
+    </div>
+    <div class="bt-duel">
+      <figure class="bt-frame bt-frame--r bt-duel__pic">
+        <picture>
+          <source media="(max-width:599px)" srcset="work/blind-agent-trials/img/cake-phone.webp" width="900" height="900">
+          <img src="work/blind-agent-trials/img/cake.webp" width="1400" height="929" loading="lazy" decoding="async" alt="A hand lifts a cloche on a collapsed, dripping cake. Behind the counter a robot laughs and fans a hand of five-star cards beside a row of prize ribbons.">
+        </picture>
+      </figure>
+      <figure class="pds-callout pds-callout--quote bt-duel__q">
+        <blockquote><p class="pds-pq">I usually want to fail based on the overall UX and visual design, and the agents want to pass because the pages are consistent and structurally sound.</p></blockquote>
+      </figure>
+    </div>
+    <div class="bt-copy bt-after">
+      <p class="bt-pay">Where the two scores disagree, the disagreement is the finding.</p>
+      <p>So the system changed. My score for layout and visual design now sits beside the agents’ score, and new gates test the whole page and its information hierarchy, not just its components.</p>
+    </div>
+  </div>
+</section>
+
+<details class="bt-drawer">
+  <summary><span class="bt-drawer__l">Inside a round</span><svg class="bt-drawer__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></summary>
+  <div class="bt-drawer__body"><div class="pds-wrap"><div class="bt-copy">
+    <p>Each design agent and I review the reports on our own and write a hit list of changes for the next round. Then we meet, compare our lists and debate which changes go in.</p>
+    <p class="bt-pay">Every claim in a report is reproduced on the live system before anyone acts on it.</p>
+  </div></div></div>
+</details>
+
+<section class="pds-band pds-band--slant pds-band--r" data-ground="alt" aria-labelledby="loop-h">
+  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <h2 class="pds-tilt bt-h" id="loop-h">One defect, around the loop</h2>
+    <div class="bt-loop">
+      <ol class="bt-steps">
+        <li><h3>Found</h3><p>On a phone, the in-page navigation folded to zero width. Builders working alone logged it, and one traced the exact cause.</p></li>
+        <li><h3>Fixed</h3><p>The claim was reproduced first. Then the fix went into the system, so every page inherits it.</p></li>
+        <li><h3>Gated</h3><p>Two new page rules now look for the causes: a navigation rail in a slot that cannot grow, and a retired attribute on a shipped page.</p></li>
+        <li><h3>Measured</h3><p>On September 17 an independent rebuild, with no markup carried over, measured the navigation at 358 pixels wide on a 390-pixel screen, with 0 errors and 0 page warnings.</p></li>
+      </ol>
+      <figure class="bt-phones">
+        <ul><li class="bt-ph bt-ph--before"><svg viewBox="0 0 390 480" aria-hidden="true" focusable="false"><rect class="bt-ph__body" x="3" y="3" width="384" height="474"/><rect class="bt-ph__head" x="3" y="3" width="384" height="61"/><path class="bt-ph__gone" d="M16 92v76"/><rect class="bt-ph__line" x="16" y="206" width="358" height="12"/><rect class="bt-ph__line" x="16" y="230" width="358" height="12"/><rect class="bt-ph__line" x="16" y="254" width="250" height="12"/><rect class="bt-ph__line" x="16" y="310" width="358" height="12"/><rect class="bt-ph__line" x="16" y="334" width="358" height="12"/><rect class="bt-ph__line" x="16" y="358" width="300" height="12"/><rect class="bt-ph__line" x="16" y="414" width="358" height="12"/><rect class="bt-ph__line" x="16" y="438" width="200" height="12"/></svg><p class="bt-ph__k">Before</p><p class="bt-ph__n">0 pixels wide</p></li><li class="bt-ph bt-ph--after"><svg viewBox="0 0 390 480" aria-hidden="true" focusable="false"><rect class="bt-ph__body" x="3" y="3" width="384" height="474"/><rect class="bt-ph__head" x="3" y="3" width="384" height="61"/><rect class="bt-ph__rail" x="16" y="92" width="358" height="76"/><rect class="bt-ph__tab" x="34" y="124" width="84" height="12"/><rect class="bt-ph__tab" x="153" y="124" width="84" height="12"/><rect class="bt-ph__tab" x="272" y="124" width="84" height="12"/><rect class="bt-ph__line" x="16" y="206" width="358" height="12"/><rect class="bt-ph__line" x="16" y="230" width="358" height="12"/><rect class="bt-ph__line" x="16" y="254" width="250" height="12"/><rect class="bt-ph__line" x="16" y="310" width="358" height="12"/><rect class="bt-ph__line" x="16" y="334" width="358" height="12"/><rect class="bt-ph__line" x="16" y="358" width="300" height="12"/><rect class="bt-ph__line" x="16" y="414" width="358" height="12"/><rect class="bt-ph__line" x="16" y="438" width="200" height="12"/></svg><p class="bt-ph__k">After</p><p class="bt-ph__n">358 pixels wide</p></li></ul>
+        <figcaption>The navigation on a 390-pixel phone, drawn to the measured widths.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="bt-close" aria-labelledby="close-h">
+  <div class="pds-wrap">
+    <div class="bt-close__top">
+      <p class="bt-last">Agreement between strangers is evidence.</p>
+      <img class="bt-gag" src="work/blind-agent-trials/img/robot-confused.webp" width="869" height="962" loading="lazy" decoding="async" alt="A robot scratches its head over a page of wavy, unreadable lines.">
+    </div>
+    <nav class="ch-nav" aria-label="Chapters">
+      <ol>
+        <li><a href="how-a-machine-reads.html"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>1</span><span class="ch-nav__t">How a machine reads</span></a></li>
+        <li><a href="blind-agent-trials.html" aria-current="page"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>2</span><span class="ch-nav__t">Builders who get no answers</span></a></li>
+        <li><a href="three-writers.html"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>3</span><span class="ch-nav__t">Three writers, one source</span></a></li>
+      </ol>
+    </nav>
+    <p class="pds-eyebrow bt-close__k">Agent Optimized Design System</p>
+    <h2 id="close-h" class="bt-close__h">AODS</h2>
+    <p class="bt-close__t">A design system optimized for AI build agents.</p>
+    <p class="bt-close__btns"><a class="pds-cta" href="aods-reference/docs/index.html">Documentation</a><a class="pds-textlink" href="aods-reference/docs/guide/index.html">Style Guide</a><a class="pds-textlink" href="index.html">Back to the story</a></p>
+  </div>
+</section>
+
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+</main>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
+      </nav>
+    </div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+<script src="pds/pds.js" defer></script>
+<script src="work/blind-agent-trials/page.js" defer></script>
+</body>
+</html>

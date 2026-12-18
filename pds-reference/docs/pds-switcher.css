@@ -1,0 +1,7 @@
+/* PDS: the Theme and Subject controls in the top bar (the one piece of chrome PDS adds to the AODS docs).
+   Tokens only. The label is ink-on-dark on the bar; the select is a light field with body ink, so both pass 4.5:1 in either theme. */
+.aods-header__utility .doc-theme{display:inline-flex;align-items:center;gap:var(--pds-s-space-6);margin-inline-start:var(--pds-s-space-16);color:var(--pds-s-color-ink-on-dark);font-family:var(--pds-s-font-ui);font-size:var(--pds-s-type-small-size)}
+.aods-header__utility .doc-theme__label{color:var(--pds-s-color-ink-on-dark)}
+.aods-header__utility .doc-theme__select{background-color:var(--pds-s-color-surface);color:var(--pds-s-color-ink);border:var(--pds-s-width-1) solid var(--pds-s-color-edge-control);border-radius:var(--pds-s-radius);font:inherit;padding:0 var(--pds-s-space-4)}
+.aods-header__utility .doc-theme__select:focus-visible{outline:var(--pds-s-width-2) solid var(--pds-s-color-focus-halo);outline-offset:var(--pds-s-width-2)}
+.aods-header__utility .aods-header__content{flex-wrap:wrap;row-gap:var(--pds-s-space-4)}

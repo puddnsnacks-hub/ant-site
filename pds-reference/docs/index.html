@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../gate-config.js"></script><script src="../../gate.js"></script>
+<meta charset="utf-8">
+<script src="../../pp/focus-style.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDS component and token reference</title>
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/pds-reference/docs/index.html">
+<meta name="description" content="Every component and token in PDS, the design system this portfolio is built on, shown live in two themes and one accent color per project.">
+<meta property="og:title" content="PDS component and token reference">
+<meta property="og:description" content="Every component and token in PDS, the design system this portfolio is built on, shown live in two themes and one accent color per project.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://puddnsnacks.com/pds-reference/docs/index.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/pds-reference.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The PDS style guide cover: the title over a slanted edge.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- GENERATED from tools/index.src.html by tools/build-pds-dist.py. -->
+<link rel="stylesheet" href="../../pds/pds-tokens.css">
+<link rel="stylesheet" href="pds-adapter.css">
+<link rel="stylesheet" href="../dist/aods.css">
+<link rel="stylesheet" href="../../pds/pds-components.css">
+<link rel="stylesheet" href="../dist/doc.css">
+<link rel="stylesheet" href="pds-switcher.css">
+<link rel="stylesheet" href="pds-dress.css">
+<script src="../dist/manifest.js"></script>
+<script src="../dist/tokens.js"></script>
+<script src="../dist/palette.js"></script>
+<script src="specimens.js"></script>
+<script src="../dist/aods.js"></script>
+<script src="../../pds/pds.js" defer></script>
+<script src="doc-header.js" defer></script>
+</head>
+
+<body class="doc aods-page" data-anchor-travel="off">
+<a class="aods-skip-link" href="#main">Skip to content</a>
+<!-- compact only: the nav folds behind this, so the page has one column and no sideways scroll -->
+<div class="doc-bar">
+  <button class="doc-menu" type="button" aria-expanded="false" aria-controls="doc-nav" aria-label="Contents">
+    <span class="doc-menu__glyph" aria-hidden="true"></span><span class="doc-menu__text">Contents</span>
+  </button>
+  <span class="doc-bar__title">PDS</span>
+</div>
+<div class="doc-scrim" hidden></div>
+<div class="doc-shell">
+  <nav class="doc-nav" id="doc-nav" aria-label="Contents">
+    <h2 class="nav-solo"><a href="guide/index.html">&larr; Style guide</a></h2>
+    <h1>PDS</h1>
+    <p class="ver" id="ver" data-version></p>
+    <h2 data-section="foundations">Foundations</h2>
+    <a href="#rules">Laws</a>
+    <a href="#tiers">Token tiers</a>
+    <a href="#color">Color</a>
+    <a href="#semantic">Semantic tokens</a>
+    <a href="#index">Component index</a>
+    <div id="nav-components"></div>
+    <h2 class="nav-solo"><a href="#patterns">Patterns</a></h2>
+    <h2 data-section="meta">Meta</h2>
+    <a href="#lint">Lint</a>
+    <a href="#files">Files</a>
+  </nav>
+
+  <main class="doc-main" id="main" tabindex="-1">
+    <header class="doc-head">
+      <p class="eyebrow">PDS · Reference</p>
+      <h1>Component and token reference</h1>
+      <p class="lede">The Puddn Design System (PDS) is the design system this portfolio is built on.</p>
+      <p class="lede sub">Every component, live, with its markup and its tokens, and the laws that hold them together.</p>
+      <section class="try" aria-labelledby="try-h">
+        <h2 class="try__h" id="try-h">Try a theme</h2>
+        <p class="try__p">Pick a theme and a project color. The hero below is the one on my Verizon page, and it changes as you pick.</p>
+        <div class="try__controls" data-doc-try></div>
+        <div class="lead-specimen" id="lead-specimen"><section aria-labelledby="lead-h" class="pds-hero">
+<div class="pds-wrap">
+<p class="pds-eyebrow">Verizon Network Topology Visualizer (NTV)</p>
+<h3 class="pds-hero__title pds-hero__title--calm" id="lead-h">Common ground.</h3>
+<p class="pds-hero__statement">Verizon’s network tools spoke only to specialists, so I made the map the way in, one map that executives, managers and technicians could all read.</p>
+<p class="pds-hero__meta">Client work · Verizon · Lead Product Designer · Managed two contributors · 2024 to 2025</p>
+</div>
+</section></div>
+      </section>
+    </header>
+
+    <section class="doc-section" id="rules">
+      <h2>Laws</h2>
+      <p class="blurb">Every system law, one sentence each, grouped by section of <code>RULES.md</code>, with the reason a reader can see. The label is the law's number there; <code>tools/pds-lint.py</code> checks the ones a machine can see on a page. <code>manifest.laws</code> has them as data.</p>
+      <ul class="rules" id="rule-list"></ul>
+    </section>
+
+    <section class="doc-section" id="tiers">
+      <h2>Token tiers</h2>
+      <p class="lede mono counts" id="token-format"></p>
+      <p class="blurb">Three tiers, one direction. A component reaches a <code>--pds-c-</code> token; the token reaches
+        an <code>--pds-s-</code> meaning; the meaning reaches a <code>--pds-g-</code> value. There is no dark mode: there are
+        two <em>themes</em>, Story (<code>data-theme="puddn"</code>, the default) and Snacks (<code>data-theme="snacks"</code>), and a
+        <em>subject</em>, <code>data-subject</code>, that re-points the accent and hero roles at its own ramp. Both re-point the
+        <code>s-</code> tier only, and every component follows.</p>
+      <div class="tiers" id="tier-grid"></div>
+      <div class="panel" style="margin-top:24px;max-width:960px"><h4>the chain, for one token</h4><pre>.pds-edge { background:var(--pds-c-divider-accent); }
+  --pds-c-divider-accent : var(--pds-s-color-accent-base)      /* pds-tokens.css, c tier */
+  --pds-s-color-accent-base : var(--pds-g-color-teal-50)      /* pds-tokens.css, s tier, Story theme */
+  --pds-g-color-teal-50 : #005167                         /* pds-tokens.css, g tier */</pre></div>
+    </section>
+
+    <section class="doc-section" id="color">
+      <h2>Color</h2>
+      <p class="blurb">23 ramps from the global tier: the theme colors and one ramp or more for each subject. Each cell
+        states its contrast against white and against black, drawn in that ink. The line you cannot read is the pairing you
+        cannot use. Rung 50 is where ink switches from dark to white.</p>
+      <div id="families"></div>
+    </section>
+
+    <section class="doc-section" id="semantic">
+      <h2>Semantic tokens</h2>
+      <p class="blurb">Every <code>s-</code> token, what it points at, and what it resolves to in each theme. A subject re-points the accent and hero rows on top of either.</p>
+      <div style="overflow-x:auto"><table class="tok-table" id="s-table"><thead><tr><th>token</th><th>→ g-</th><th>Story</th><th>Snacks</th><th>note</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="doc-section" id="index">
+      <h2>Component index</h2>
+      <p class="blurb">Every component, one row each, grouped by family: named for the end the user has in mind, not for how the component is built. The families follow this index in the order <code>manifest.families</code> gives them, each opening with what the user does with it. Every entry shows the live markup from the reference page, then its modifiers, its states, its HTML, and the component-tier tokens it binds. If a value is not in that table, the component does not get to have it. The theme picker changes every specimen at once.</p>
+      <div style="overflow-x:auto"><table class="tok-table" id="index-table"><thead><tr><th>component</th><th>family</th><th>radius</th><th>composes</th><th>props</th><th>tokens</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <div id="components-host"></div>
+
+    <section class="doc-section" id="patterns">
+      <h2>Patterns</h2>
+      <p class="blurb">The page templates from <code>RULES.md</code> section F, in order, read from <code>manifest.patterns</code>. A builder can apply these without reading prose: each step has a number and a rule.</p>
+      <div id="patterns-list"></div>
+    </section>
+
+    <section class="doc-section" id="lint">
+      <h2>Lint</h2>
+      <p class="blurb">What <code>tools/pds-lint.py</code> checks, read from the tool itself.</p>
+      <div class="panel" id="lint-out"></div>
+    </section>
+
+    <section class="doc-section" id="files">
+      <h2>Files</h2>
+      <div class="panel"><pre>pds/pds-tokens.css       the three tiers: g literals, s meaning per theme and per subject, c use
+pds/pds-components.css   the components; reads --pds-c-* for color and type
+pds/pds.js               behaviors: tabs, choice chips, stepper, tips, header menus, back to top
+pds/fonts/               6 self-hosted faces, one @font-face each
+pds/img/                 the header mark and the reference thumbnails
+tools/build-pds-dist.py  the build: reads the system, writes dist/, docs/specimens.js and pds/
+tools/build-adapter.py   writes docs/pds-adapter.css: each AODS name the doc styles read, as a PDS token
+tools/public_reason.py   the public reason for each law
+dist/manifest.json/.js   components, families, laws, templates, counts, lint checks
+dist/tokens.json/.js     every token flattened: tier, raw ref, Story value, Snacks value, consumers
+dist/palette.json/.js    the color ramps, for pages that draw swatches
+dist/aods.css, aods.js   the AODS header, chips and buttons the doc chrome is built from
+dist/doc.css             the AODS documentation styles
+tools/run-lint.py        runs pds-lint on the finished pages
+docs/                    this page (index.html, doc.js, doc-header.js, specimens.js, pds-adapter.css, pds-switcher.css) and guide/</pre></div>
+    </section>
+
+    <footer class="doc-foot"><p class="mono counts" id="counts" data-count></p></footer>
+  </main>
+</div>
+<script src="doc.js"></script>
+</body>
+</html>

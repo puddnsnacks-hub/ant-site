@@ -1,218 +1,192 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="puddn">
 <head>
 <script src="gate-config.js"></script><script src="gate.js"></script>
 <meta charset="utf-8">
 <script src="pp/focus-style.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGID Data Explorer · Michael Lombardi</title>
-<meta name="description" content="A public aging and disability data portal whose query asks one question at a time, with a heat map built for color-blind readers.">
-<link rel="stylesheet" href="pp/system.css">
-<style>
-  /* Per-project hooks. The only values a page team sets here. */
-  :root{ --accent:#99f6ff; --accent-text:#005ea2; }
-  /* Page-specific */
-  .hero__fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:left top;border:2px solid var(--ink)}
-  .quote--solo{max-width:34rem}
-  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4)}
-  .duo--narrow{max-width:48rem}
-  .duo img{width:100%;border:2px solid var(--ink)}
-  .sec--dark .duo img{border-color:var(--paper)}
-  .duo__k{margin-bottom:var(--s1);font:600 var(--t-eyebrow)/1.5rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
-  .rules{max-width:var(--measure);padding-left:1.25em}
-  .rules li+li{margin-top:var(--s2)}
-  .rules b{font-weight:600}
-  .fig--framed img{width:100%}
-  @media (max-width:899px){
-    .hero__fig img{aspect-ratio:1/1;border-width:2px 0}
-    .duo{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
-    .duo--narrow{max-width:24rem}
-  }
-</style>
-<style id="xframe">.xframe{margin-top:var(--s6,48px)}.xframe iframe{display:block;width:100%;height:560px;border:0;background:#fff8eb}</style>
-<link rel="stylesheet" href="pp/chrome.css">
-<style id="thread">html:root{--accent:#3cc3d6;--accent-text:#00677a;--gold:#3cc3d6;--teal:#452f23;--teal-deep:#22140d;--ph-fill:#5c4a3d}</style>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/agid-data-explorer.html">
+<meta name="description" content="Public data on aging and disability, searched one question at a time, with a heat map that still reads when the color is gone.">
+<meta property="og:title" content="AGID Data Explorer · Michael Lombardi">
+<meta property="og:description" content="Public data on aging and disability, searched one question at a time, with a heat map that still reads when the color is gone.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://puddnsnacks.com/agid-data-explorer.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/agid-data-explorer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/agid-data-explorer/page.css">
 </head>
-<body id="top">
-<header class="gh gh--std" style="--acc:#3cc3d6;--acc-ink:#22140d;--acc-on-dark:#3cc3d6">
-  <a class="gh__skip" href="#main">Skip to content</a>
-  <div class="gh__strip" aria-hidden="true"></div>
-  <div class="gh__bar">
-    <div class="gh__who"><a class="gh__home" href="index.html" aria-label="Story" title="Story"><img src="assets/hatlamp-mark@2x.png" srcset="assets/hatlamp-mark@2x.png 2x, assets/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="gh__btn gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
-      <div class="gh__panel gh__panel--who" id="gh-name"><ul><li><span class="gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
-    <button class="gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
-    <nav class="gh__nav" id="gh-nav" aria-label="Site"><ul class="gh__list">
-      <li><a class="gh__link" href="index.html">Story</a></li>
-      <li><button class="gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured">Featured</button><span class="gh__glabel">Featured</span><div class="gh__panel" id="gh-featured"><p class="gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html">Style Guide</a></li><li><a href="aods-reference/templates/index.html">Page Templates</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div></li>
-      <li><button class="gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases"><span class="gh__star" aria-hidden="true"><img src="assets/hatlamp-star@2x.png" srcset="assets/hatlamp-star@2x.png 2x, assets/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Case Studies</button><span class="gh__glabel">Case Studies</span><div class="gh__panel" id="gh-cases"><ul><li><a href="universal-email.html">Universal Email Design System (EDS)</a></li><li><a href="universal-design-system.html">Universal Design System</a></li><li><a href="agid-data-explorer.html" aria-current="page">AGID Data Explorer</a></li><li><a href="dreadnought.html">Dreadnought</a></li><li><a href="personal-websites.html">Personal Websites</a></li></ul></div></li>
-      <li><button class="gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks">Snacks</button><span class="gh__glabel">Snacks</span><div class="gh__panel" id="gh-snacks"><ul><li><a href="intro-characterstudy.html">Character Study</a></li><li><a href="intro-qr-manager.html">QR Manager</a></li><li><a href="lyric-video-studio.html">Lyric Video Studio</a></li></ul></div></li>
-      <li><a class="gh__link" href="resume.html">Résumé</a></li>
+<body class="pds-page" data-subject="agid" id="top">
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured">Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid" aria-current="page">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks">Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
     </ul></nav>
   </div>
 </header>
 
-<main id="main">
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="eyebrow">Case study · AGID 2.0 data portal</p>
-        <h1 class="hero__title" id="hero-title">One question <span class="turn">at a time.</span></h1>
-        <p class="lede hero__lede">AGID 2.0 gives program staff, analysts, evaluators and trainers one place to query federal aging and disability data. As its sole UX/UI designer, I designed a query that asks one question at a time and a heat map built for color-blind readers. The portal shipped and was live as of September 2025.</p>
-        <div class="actions">
-          <a class="btn" href="#explorer">See the explorer</a>
-          <a class="btn btn--quiet" href="#map">See the map</a>
+<main id="main" class="pds-main v-final">
+<section class="pds-hero" id="hero"><div class="pds-wrap">
+    <div class="ag-hero ag-hero--pic">
+      <div class="ag-hero__head">
+        <p class="pds-eyebrow"><svg class="pds-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>AGID Data Explorer</p>
+        <h1 class="pds-hero__title pds-hero__title--calm">Public data, one question at a&nbsp;time.</h1>
+        <p class="pds-hero__statement ag-hero__lede">The people who relied on the old data portal called it hard to navigate. The redesign lets anyone ask it a question.</p>
+      </div>
+      <p class="pds-hero__meta ag-hero__role">Client work&nbsp;· Lead UX/UI designer and UX copy, with a part-time junior designer&nbsp;· 2023&nbsp;to&nbsp;2025</p>
+      <div class="ag-hero__pic" data-split>
+        <label class="ag-split__l" for="split">Drag to take the color away<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M39 8H3M10 1.5 3 8l7 6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></label>
+        <div class="ag-split">
+          <img src="work/agid-data-explorer/img/hero-color.webp" srcset="work/agid-data-explorer/img/hero-color-ph.webp 600w, work/agid-data-explorer/img/hero-color.webp 800w" sizes="(max-width:767px) 360px, 660px" width="800" height="600" alt="A close crop of the AGID heat map, in color on the left and in grayscale on the right. Where the color stops, the stripes carry on and still tell the states apart.">
+          <img class="ag-split__gray" src="work/agid-data-explorer/img/hero-gray.webp" srcset="work/agid-data-explorer/img/hero-gray-ph.webp 600w, work/agid-data-explorer/img/hero-gray.webp 800w" sizes="(max-width:767px) 360px, 660px" width="800" height="600" alt="">
+          <span class="ag-split__line" aria-hidden="true"></span>
+          <span class="ag-split__knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span>
+          <input type="range" id="split" min="0" max="100" value="50" aria-valuetext="50% of the map in color">
         </div>
       </div>
-      <figure class="hero__fig">
-        <picture>
-          <source media="(max-width:899px)" srcset="pp/img/agid/step-results-phone.jpg" width="600" height="600">
-          <img src="pp/img/agid/explorer-results.jpg" width="1800" height="1155" alt="The Data Explorer after a finished query: a gray left rail with counted buttons, Data Set(s) [1], Year(s) [3] and States &amp; Territories [3], each with removable chips such as 2022, 2021, 2020 and AZ, CO, UT, beside a table of states by year.">
-        </picture>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="problem" aria-labelledby="s1">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The problem</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s1">The data was all there. <span class="turn">Getting it out was not.</span></h2>
-        <div class="prose">
-          <p>Users called the old portal “difficult to navigate, especially for new users.” Data arrived “piecemeal” and “in raw format,” through filters “not as comprehensive as the data itself.”</p>
-          <p>The research team’s interviews became personas, all staff and partners in the network the portal serves. Their pains became my design decisions.</p>
-        </div>
-        <blockquote class="quote quote--solo">
-          <p>“So I think simple, simple, simple will help ensure that it’s actually used.”</p>
-          <footer>The Trainer persona, from an interview excerpt</footer>
-        </blockquote>
+      <div class="ag-hero__say">
+        <p class="pds-hero__statement">AGID is a public data portal on aging and disability. I designed the site and adapted the U.S. Web Design System to build it, so anyone can search the data one question at a time.</p>
       </div>
     </div>
-  <div class="wrap xframe"><iframe data-x="x-agid-personas.html" src="x-agid-personas.html" title="The people the portal serves, in their words"></iframe></div>
-</section>
-
-  <section class="sec" id="explorer" aria-labelledby="s2">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The explorer</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s2">Ask in the order <span class="turn">the data needs.</span></h2>
-        <div class="prose">
-          <p>The core requirement asked one tool to search and export data “across one or more years and by one or more geographic locations.”</p>
-          <p>I put the whole query on one left rail. It asks for a data set, then years, then geography, then data elements. A field that depends on an earlier answer waits for that answer, so every visible field is one the user can fill right now.</p>
-        </div>
-        <figure class="fig fig--wide">
-          <picture>
-            <source media="(max-width:899px)" srcset="pp/img/agid/mock-elements-phone.jpg" width="600" height="600">
-            <img src="pp/img/agid/mock-elements.jpg" width="1600" height="942" alt="The Data Explorer mock with the Data Elements panes open: on the rail, chips for the data set, three years and three states; beside it four buckets, Demographics, Services, Funding and Programs, then a searchable tree with Meals &amp; Nutrition [0/6] expanded to Select All and three services.">
-          </picture>
-          <figcaption><b>Data elements come last.</b> By the time the tree opens, the data set, years and states already sit on the rail as chips, so the user is never asked for something the query cannot use yet.</figcaption>
-        </figure>
+  </div></section>
+<section class="pds-band pds-band--slant" data-ground="paper" id="data"><div class="pds-edge" data-color="accent" aria-hidden="true"></div><div class="pds-wrap">
+    <p class="pds-eyebrow">1 · The data</p>
+    <h2 class="pds-tilt">The data was all there.</h2>
+    <div class="ag-two"><div>
+    <p class="pds-lead">The data is a public record of aging services: meals, rides, in-home help and case management, reported state by state and year by year.</p>
+    <div class="pds-prose"><p>That is tens of thousands of data points. One tool had to search all of it, for the general population and for data and social scientists.</p></div></div>
+    <div class="ag-heap"><p class="pds-label" id="pains-l">Pains, in the research team’s words</p>
+      <ul class="ag-heap__list" aria-labelledby="pains-l"><li>Hard to navigate</li><li>Data is retrieved piecemeal</li><li>Poor custom data search experience</li><li>No ability to criss cross multiple data sets on AGID</li><li>Poor data visualization capabilities</li></ul></div></div>
+  </div></section>
+<section class="pds-band pds-band--slant pds-band--r" data-ground="alt" id="ways-in"><div class="pds-edge" data-color="highlight" aria-hidden="true"></div><div class="pds-wrap">
+    <div class="ag-beside"><div>
+    <p class="pds-eyebrow">2 · Ways in</p>
+    <h2 class="pds-tilt">More than one front door.</h2>
+    <p class="pds-lead">The homepage I designed offers four ways in: Topic Navigator, Data Sets, Reports and the Data Explorer.</p>
+    <div class="pds-prose"><p>A reader who knows only the subject starts with a topic, and every filter counts what is chosen.</p></div></div>
+    <figure class="ag-shot ag-pic" style="--fit:495px"><div class="ag-shot__frame ag-topics"><img src="work/agid-data-explorer/img/topics-filters.webp" width="495" height="560" loading="lazy" alt="Design mock of the Topic Navigator filters: a type-to-filter box for 132 topics, then Content Types [8/8] with an All Content Types chip and Clear Selections, Geography [0/3], Services [0/43] and Programs [0/59]."></div>
+      <figcaption class="ag-cap"><strong>Topic Navigator, design mock, August 2023.</strong> <a class="pds-textlink" href="work/agid-data-explorer/img/topics-full.webp" target="_blank" rel="noopener">Open full size<span class="pds-vh">: the Topic Navigator mock (opens a new tab)</span></a></figcaption></figure></div>
+  </div></section>
+<section class="pds-band pds-band--slant" data-ground="dark" id="explorer"><div class="pds-edge" data-color="light" aria-hidden="true"></div><div class="pds-wrap">
+    <p class="pds-eyebrow">3 · The query</p>
+    <h2 class="pds-tilt">Ask in the order the data needs.</h2>
+    <p class="pds-lead">I put the whole query on one left rail. It asks for a data set, then years, then geography, then data elements. Every answer stays on the rail as a removable chip.</p>
+    <div class="ag-tryrow"><button type="button" class="pds-cta ag-sample" data-sample>Run a sample query</button>
+    <p class="ag-try ag-try--quiet" id="try-l" aria-live="polite">Question 1 of 4: Data set</p></div>
+    <div class="ag-rail" data-rail>
+      <div class="ag-rail__side">
+        <p class="ag-rail__title">Data Explorer</p><p class="ag-rail__sub">Use the filters to create a custom query.</p>
+        <div class="ag-rail__group" data-g="ds"><p class="ag-rail__label">Data Set</p><p class="ag-rail__help">Use the filters to select Data Set</p><button type="button" class="ag-rail__open" aria-expanded="false"></button><div class="ag-rail__chips"></div><button type="button" class="ag-rail__link ag-rail__clear" hidden>Clear Selections</button></div>
+        <div class="ag-rail__group" data-g="yr"><p class="ag-rail__label">Years</p><p class="ag-rail__help">Use the filters to select Years</p><button type="button" class="ag-rail__open" aria-expanded="false"></button><div class="ag-rail__chips"></div><button type="button" class="ag-rail__link ag-rail__clear" hidden>Clear Selections</button></div>
+        <div class="ag-rail__group" data-g="geo"><p class="ag-rail__label">Geography</p><p class="ag-rail__help">Use the filters to select Geography</p><button type="button" class="ag-rail__open" aria-expanded="false"></button><div class="ag-rail__chips"></div><button type="button" class="ag-rail__link ag-rail__clear" hidden>Clear Selections</button></div>
+        <div class="ag-rail__group" data-g="el" hidden><p class="ag-rail__label">Data Elements</p><p class="ag-rail__help">Use the filters to select Data Elements</p><button type="button" class="ag-rail__open" aria-expanded="false"></button><div class="ag-rail__chips"></div><button type="button" class="ag-rail__link ag-rail__clear" hidden>Clear Selections</button></div>
+        <button type="button" class="ag-btn ag-rail__run" aria-disabled="true" aria-describedby="run-why">Fetch Data</button>
+        <p class="ag-rail__why" id="run-why"></p>
+        <button type="button" class="ag-rail__link ag-rail__all">Clear All Selections</button>
+        <p class="ag-rail__status pds-vh" aria-live="polite"></p>
       </div>
+      <div class="ag-rail__pane" aria-live="polite"></div>
     </div>
-  <div class="wrap xframe"><iframe data-x="x-agid-query.html" src="x-agid-query.html" title="Build a query one question at a time"></iframe></div>
-</section>
-
-  <section class="sec sec--dark sec--tilt" id="stays" aria-labelledby="s3">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">What stays</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s3">Every answer <span class="turn">stays on the rail.</span></h2>
-        <ul class="features">
-          <li class="feature"><h3>A chip for every answer</h3><p>Every filter button carries a count, such as Year(s) [3], and every choice becomes a removable chip. Clear Selections resets one filter; Clear All Selections resets the query.</p></li>
-          <li class="feature"><h3>A tree as big as the data</h3><p>Four buckets open into a tree with a type-to-filter box, Select All at every level and a count on every branch. The live site states the ceiling: “Choose up to 50 Data elements.”</p></li>
-          <li class="feature"><h3>A button that waits</h3><p>Run Query stays gray until there is something to run, then turns blue once there is a query to run.</p></li>
-        </ul>
-        <figure class="fig">
-          <div class="duo duo--narrow">
-            <div><p class="duo__k">Designed, August 2023</p><img src="pp/img/agid/rail-chips-mock.jpg" width="720" height="1168" alt="Design mock of the query rail: counted filter buttons with removable chips under each, Clear Selections links and a blue Run Query."></div>
-            <div><p class="duo__k">Built, May 2024</p><img src="pp/img/agid/rail-chips-live.jpg" width="720" height="1057" alt="The built rail on the live site: the same counted buttons and chips, with long tribal-organization names wrapped inside their chips."></div>
-          </div>
-          <figcaption><b>The chips crossed into code intact.</b> The build kept the pattern and only had to wrap long tribal-organization names inside their chips.</figcaption>
-        </figure>
-      </div>
+    <p class="ag-cap"><strong>My August 2023 design, rebuilt from the mocks with the public site’s labels.</strong> The answer uses sample values. The <a class="pds-textlink" href="https://agid.acl.gov/data-explorer" target="_blank" rel="noopener">public Data Explorer<span class="pds-vh"> (opens a new tab)</span></a> is an earlier release.</p>
+  </div></section>
+<section class="pds-band pds-band--slant pds-band--r" data-ground="warm" id="results"><div class="pds-edge" data-color="accent" aria-hidden="true"></div><div class="pds-wrap">
+    <p class="pds-eyebrow">4 · The answer</p>
+    <h2 class="pds-tilt">Show it the way it will be used.</h2>
+    <div class="ag-beside ag-beside--path ag-beside--top">
+      <div><p class="pds-lead">The personas asked to compare programs, and for better data visualization.</p>
+        <p class="pds-label ag-reader">The casual reader</p>
+        <div class="pds-prose"><p>A casual reader opens State Profiles and sees one state beside the national figures, with no query to build. After the usability testing, default search settings were added for casual users.</p></div>
+        <p class="pds-label ag-reader">The data or social scientist</p>
+        <div class="pds-prose"><p>A scientist builds the whole query on the rail and gets a table and a trend for each element.</p></div></div>
+      <figure class="ag-shot ag-pic" style="--fit:593px"><div class="ag-shot__frame"><img src="work/agid-data-explorer/img/profiles-texas-ph.webp" width="593" height="490" loading="lazy" alt="Design mock of a State Profiles table, Population Data for Texas in 2017: total resident population, persons 60 and over and their share of all ages, then persons 60 to 64, 65 to 74, 75 to 84 and 85 and over."></div>
+        <figcaption class="ag-cap"><strong>State Profiles, design mock, August 2023.</strong> <a class="pds-textlink" href="work/agid-data-explorer/img/profiles-full.webp" target="_blank" rel="noopener">Open full size<span class="pds-vh">: the State Profiles mock (opens a new tab)</span></a></figcaption></figure>
     </div>
-  </section>
-
-  <section class="sec" id="map" aria-labelledby="s4">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The map</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s4">A map that survives <span class="turn">grayscale.</span></h2>
-        <div class="prose">
-          <p>The requirements asked for a “scalable heat map” and an experience accessible under Section 508. A map coded by hue alone loses the readers who cannot tell the hues apart. Pairing every hue with a pattern was my idea, and it shipped.</p>
-          <p>Twelve steps run from 0 to 10k: four hues, each as a solid, a light stripe and a dense stripe. I checked the map under seven simulated kinds of color vision plus typical vision. The stripes keep their density and direction with no color at all, and the four solids step from light to dark, so even they keep their order.</p>
-        </div>
-        <figure class="fig fig--wide">
-          <div class="duo">
-            <div><p class="duo__k">Typical color vision</p>
-              <picture><source media="(max-width:899px)" srcset="pp/img/agid/heatmap-normal-phone.jpg" width="960" height="1049"><img src="pp/img/agid/hero-normal.jpg" width="1516" height="1049" alt="Heat map of the United States: each state filled with one of twelve steps, four hues (yellow, cyan, lavender, pink to red) each as a solid, a light stripe or a dense stripe, with a legend from 0 to 10k."></picture></div>
-            <div><p class="duo__k">No color vision</p>
-              <picture><source media="(max-width:899px)" srcset="pp/img/agid/heatmap-achromatopsia-phone.jpg" width="960" height="1049"><img src="pp/img/agid/hero-achromatopsia.jpg" width="1516" height="1049" alt="The same heat map in grayscale: striped states still told apart by stripe density and direction, solid states by lightness."></picture></div>
-          </div>
-          <figcaption><b>One map, with and without color.</b> Stripes carry eight steps and lightness carries the four solids, so a reader who sees no color still reads the order.</figcaption>
-        </figure>
-        <ul class="rules">
-          <li><b>Hue names the band:</b> yellow from 0, cyan from 2.5k, lavender from 5k, and pink to red from 7.5k to 10k.</li>
-          <li><b>Direction repeats it:</b> vertical stripes for cyan, horizontal for lavender, and opposite diagonals for yellow and pink. With the color gone, horizontal stripes still mean the 5k band.</li>
-        </ul>
+  </div></section>
+<section class="pds-band pds-band--slant" data-ground="dark" id="map"><div class="pds-edge" data-color="light" aria-hidden="true"></div><div class="pds-wrap">
+    <p class="pds-eyebrow">5 · The map</p>
+    <h2 class="pds-tilt">A map that survives grayscale.</h2>
+    <p class="pds-lead">The site had to be accessible under Section 508, and a map coded by hue alone loses the readers who cannot tell the hues apart. I paired every hue with a pattern.</p>
+    <div class="pds-prose"><p>Twelve steps run from 0 to 10k: four hues, each as a solid, a light stripe and a dense stripe. I checked them under seven simulated kinds of color vision plus typical vision.</p></div>
+    <figure class="ag-study" data-study>
+      <div class="ag-study__bar">
+        <div><p class="pds-label" id="vis-l">Choose a color vision</p><div class="pds-choices" role="radiogroup" aria-labelledby="vis-l"><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="typical">Typical</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="protanomaly">Protanomaly</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="deuteranomaly">Deuteranomaly</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="protanopia">Protanopia</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="deuteranopia">Deuteranopia</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="tritanomaly">Tritanomaly</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-vision="tritanopia">Tritanopia</button><button type="button" class="pds-choice" role="radio" aria-checked="true" data-vision="achromatopsia">No color vision</button></div></div>
+        <div><p class="pds-label" id="pat-l">Patterns</p><div class="pds-choices" role="radiogroup" aria-labelledby="pat-l"><button type="button" class="pds-choice" role="radio" aria-checked="true" data-pat="on">On</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-pat="off">Off</button></div></div>
       </div>
+      <div class="ag-shot__frame"><picture><source media="(max-width:767px)" srcset="work/agid-data-explorer/img/map/map-achromatopsia-on-ph.webp" width="600" height="577"><img src="work/agid-data-explorer/img/map/map-achromatopsia-on.webp" width="1200" height="749" loading="lazy" alt="Heat map of the United States as seen with no color vision, patterns on. Stripes still separate states whose grays are close."></picture></div>
+      <figcaption class="ag-cap"><strong>Design study, October 2024, not the live site.</strong> The maps with patterns off are derived from the same renders, each step filled with the average color of its stripes. The values are sample data.</figcaption></figure>
+    <p class="ag-payoff">Take the color away and the map still reads.</p>
+  </div></section>
+<section class="pds-band pds-band--slant pds-band--r" data-ground="alt" id="system"><div class="pds-edge" data-color="accent" aria-hidden="true"></div><div class="pds-wrap">
+    <p class="pds-eyebrow">6 · The design system</p>
+    <h2 class="pds-tilt">Built once, read everywhere.</h2>
+    <div class="ag-beside ag-beside--top"><div>
+    <p class="pds-lead">I adapted the U.S. Web Design System into AGID’s design system, starting with a design library in March 2023.</p>
+    <div class="pds-prose"><p>Two parts carry every query: a filter button that counts its choices, and a removable chip for each choice. The map and its legend share one set of eight pattern tiles.</p></div></div>
+    <div class="ag-parts">
+      <p class="pds-label">The count button and the chip</p>
+      <div class="ag-parts__row" aria-hidden="true"><span class="ag-rail__open ag-part">Years&nbsp;&nbsp;[3]<svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+      <div class="ag-parts__row ag-rail__chips" aria-hidden="true"><span class="ag-rail__chip ag-part">2022 <span class="x">×</span></span><span class="ag-rail__chip ag-part">2021 <span class="x">×</span></span><span class="ag-rail__chip ag-part">2020 <span class="x">×</span></span></div>
+      <p class="pds-vh">A filter button reading Years [3], and three removable chips: 2022, 2021 and 2020.</p>
+      <p class="pds-label ag-parts__k">The eight pattern tiles, light and dense, by band</p>
+      <ul class="ag-tiles">
+        <li><span class="ag-tile ag-tile--d1"></span><span class="ag-tile ag-tile--d2"></span><span class="ag-tiles__k">from 0</span><span class="pds-vh">: yellow on green diagonals</span></li>
+        <li><span class="ag-tile ag-tile--a1"></span><span class="ag-tile ag-tile--a2"></span><span class="ag-tiles__k">from 2.5k</span><span class="pds-vh">: cyan and teal vertical stripes</span></li>
+        <li><span class="ag-tile ag-tile--b1"></span><span class="ag-tile ag-tile--b2"></span><span class="ag-tiles__k">from 5k</span><span class="pds-vh">: lavender and purple horizontal stripes</span></li>
+        <li><span class="ag-tile ag-tile--c1"></span><span class="ag-tile ag-tile--c2"></span><span class="ag-tiles__k">from 7.5k</span><span class="pds-vh">: pink and red diagonals the other way</span></li>
+      </ul>
+      <p class="ag-cap">The parts rebuilt from the mocks. The tiles are the delivered SVG files.</p>
+    </div></div>
+    <p class="ag-payoff">Learn a part once and it means the same thing on every screen.</p>
+  </div></section>
+<section class="pds-band pds-band--slant" data-ground="paper" id="proof"><div class="pds-edge" data-color="highlight" aria-hidden="true"></div><div class="pds-wrap">
+    <p class="pds-eyebrow">7 · Tested and built</p>
+    <h2 class="pds-tilt">Built to the mocks.</h2>
+    <p class="pds-lead">The UX researcher and I ran user testing and A/B testing on UserZoom, and I presented the work to the client’s stakeholders on a regular cadence.</p>
+    <figure class="ag-trio"><div class="ag-trio__row">
+      <div><p class="pds-label">Designed, August 2023</p><div class="ag-shot__frame"><img src="work/agid-data-explorer/img/rail/rail-2023.webp" width="378" height="990" loading="lazy" alt="The designed rail after a finished query: Data Set(s) [1], Year(s) [3], States &amp; Territories [3] and Data Elements [3], each with its chips and a Clear Selections link."></div></div>
+      <div><p class="pds-label">The build, captured May 2024</p><div class="ag-shot__frame"><img src="work/agid-data-explorer/img/rail/rail-2024.webp" width="752" height="1250" loading="lazy" alt="The built rail: Data Set with a State Performance Reports (SPR) chip, Years with 2023 and 2022, and Geography with long tribal-organization names wrapped inside their chips."></div></div>
+      <div><p class="pds-label">The live site, captured September 2025</p><div class="ag-shot__frame"><img src="work/agid-data-explorer/img/rail/rail-2025.webp" width="578" height="830" loading="lazy" alt="The live rail at rest: Data Set, Years, Geography and Data Elements in the same order, with a gray Fetch Data button above and below."></div></div>
+    </div><figcaption class="ag-cap">The same questions in the same order, from mock to build to the public site. <a class="pds-textlink" href="work/agid-data-explorer/img/full/designed-2023.jpg" target="_blank" rel="noopener">Open the mock full size<span class="pds-vh"> (opens a new tab)</span></a> · <a class="pds-textlink" href="work/agid-data-explorer/img/full/built-2024-rail.jpg" target="_blank" rel="noopener">Open the build full size<span class="pds-vh"> (opens a new tab)</span></a></figcaption></figure>
+  </div></section>
+<section class="pds-band pds-band--slant pds-band--r" data-ground="alt" id="outcome"><div class="pds-edge" data-color="accent" aria-hidden="true"></div><div class="pds-wrap">
+    <div class="ag-outcome ag-outcome--one">
+      <div><h2 class="pds-outcome__k">Outcome</h2><p>The new AGID website launched on April 1, 2024, and it is still live and open to anyone. Try the <a class="pds-textlink" href="https://agid.acl.gov/data-explorer" target="_blank" rel="noopener">public Data Explorer<span class="pds-vh"> (opens a new tab)</span></a>. A later build, with the map’s patterns on by default, is finished and not yet released.</p></div>
     </div>
-  <div class="wrap xframe"><iframe data-x="x-agid-vision.html" src="x-agid-vision.html" title="The heat map through eight kinds of color vision"></iframe></div>
-</section>
-
-  <section class="sec" id="shipped" aria-labelledby="s5">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">Shipped</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s5">Built to the mocks, <span class="turn">then changed.</span></h2>
-        <div class="prose">
-          <p>AGID 2.0 shipped on the U.S. Web Design System. The May 2024 live site matches the August 2023 mocks almost one-to-one.</p>
-          <p>I ran usability testing on the designs. After it, the Data Explorer and the navigation were revised with default search settings, so casual users get an answer first.</p>
-        </div>
-        <blockquote class="quote quote--solo">
-          <p>“An untested design is an unfinished design.”</p>
-          <footer>Michael Lombardi</footer>
-        </blockquote>
-        <figure class="fig fig--wide fig--framed">
-          <img src="pp/img/agid/live-2025-start.jpg" width="1600" height="862" alt="The live Data Explorer in September 2025: the same left rail of Data Set, Years, Geography and Data Elements, with five numbered steps written out on screen beside it.">
-          <figcaption><b>Live, September 2025.</b> The rail and its order held, and the explorer now writes the rule on screen as five numbered steps.</figcaption>
-        </figure>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="close" aria-labelledby="close-title">
-    <div class="wrap">
-      <h2 class="close__title" id="close-title">One question, then the next.</h2>
-      <div class="actions">
-        <a class="btn" href="https://agid.acl.gov/data-explorer" target="_blank" rel="noopener">Open the Data Explorer<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"> (opens in a new tab)</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        <a class="btn btn--quiet" href="mailto:mccabelombardi@gmail.com">Email Michael</a>
-      </div>
-    </div>
-  </section>
-
+    <p class="ag-payoff ag-payoff--end">The data was always public. Now anyone can ask it a question.</p>
+  </div></section>
 </main>
-</main>
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 
-<footer class="gf gf--std" style="--acc:#3cc3d6;--acc-ink:#22140d;--acc-on-dark:#3cc3d6">
-  <div class="gf__wrap">
-    <div class="gf__map">
-      <div class="gf__me" id="contact" tabindex="-1"><p class="gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
-      <nav class="gf__cols" aria-label="Site map">
-        <div class="gf__solo"><p class="gf__h"><a href="index.html">Story</a></p></div>
-        <div><p class="gf__h">Featured</p><p class="gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html">Style Guide</a></li><li><a href="aods-reference/templates/index.html">Page Templates</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
-        <div><p class="gf__h">Case Studies</p><ul><li><a href="universal-email.html">Universal Email Design System (EDS)</a></li><li><a href="universal-design-system.html">Universal Design System</a></li><li><a href="agid-data-explorer.html" aria-current="page">AGID Data Explorer</a></li><li><a href="dreadnought.html">Dreadnought</a></li><li><a href="personal-websites.html">Personal Websites</a></li></ul></div>
-        <div><p class="gf__h">Snacks</p><ul><li><a href="intro-characterstudy.html">Character Study</a></li><li><a href="intro-qr-manager.html">QR Manager</a></li><li><a href="lyric-video-studio.html">Lyric Video Studio</a></li></ul></div>
-        <div class="gf__solo"><p class="gf__h"><a href="resume.html">Résumé</a></p></div>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid" aria-current="page">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
       </nav>
     </div>
-    <div class="gf__base"><a href="#top">Back to top</a></div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
   </div>
 </footer>
-<script src="pp/system.js"></script>
-<script>addEventListener('message',function(e){var d=e.data;if(!d||!d.xframe)return;var f=document.querySelector('iframe[data-x="'+d.xframe+'"]');if(f)f.style.height=Math.ceil(d.h)+'px'});</script>
-<script src="pp/chrome.js"></script>
+
+<script src="work/agid-data-explorer/page-data.js"></script>
+<script src="work/agid-data-explorer/page.js"></script>
+<script src="pds/pds.js" defer></script>
 </body>
 </html>

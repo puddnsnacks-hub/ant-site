@@ -90,3 +90,5 @@
 @font-face{font-family:"Sarabun";src:url("fonts/sarabun-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Sarabun";src:url("fonts/sarabun-600.woff2") format("woff2");font-weight:600;font-display:swap}
 html{scroll-padding-top:84px}
+.gh__panel ul+.gh__ph{margin-top:16px!important}
+.gf ul+.gf__sub{margin-top:24px!important}

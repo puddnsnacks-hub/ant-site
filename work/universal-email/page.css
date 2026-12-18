@@ -1,0 +1,1512 @@
+:root{
+  --cream:#ffebc7;--cream2:#fff8eb;--brown:#452f23;--ink:#2f1f16;--ink2:#22140d;--mid:#8a5941;
+  --teal:#0e514c;--deep:#00566b;--gold:#ffd051;--lemon:#fffaba;--coral:#ff8170;--orange:#f57c33;--linen:#eae3db;--burnt:#b04c00;
+  --g:clamp(16px,5.5vw,80px);--slant:48px;
+  --wf:#1d63c9;--wf-ink:#12306b;--wf-fill:#e8f0fc;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--cream2);color:var(--brown);font:400 19px/32px "Sarabun",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{display:block;overflow-x:clip}
+main p,main ul,main ol,main figure,main blockquote,main h1,main h2,main h3,main h4,main h5,main h6{margin:0}
+main ul,main ol{padding:0}
+img{max-width:100%;height:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--gold)}
+main [tabindex="-1"]:focus{outline:none}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--g);box-sizing:content-box;position:relative;z-index:1}
+
+.band{position:relative;padding:96px 0 128px}
+.band--slant{margin-top:calc(-1 * var(--slant));padding-top:calc(96px + var(--slant));clip-path:polygon(0 var(--slant),100% 0,100% 100%,0 100%)}
+.band--slantR{clip-path:polygon(0 0,100% var(--slant),100% 100%,0 100%)}
+.edge{position:absolute;left:0;right:0;top:0;height:calc(var(--slant) + 16px);clip-path:polygon(0 var(--slant),100% 0,100% 12px,0 calc(var(--slant) + 12px))}
+.band--slantR .edge{clip-path:polygon(0 0,100% var(--slant),100% calc(var(--slant) + 12px),0 12px)}
+.edge--gold{background:var(--gold)}.edge--brown{background:var(--brown)}.edge--coral{background:var(--coral)}.edge--teal{background:var(--teal)}
+.band--hero{background:var(--cream);padding:40px 0 112px}
+.band--teal{background:var(--teal);color:var(--cream2);padding-bottom:112px}
+.band--gold{background:var(--gold);color:var(--brown)}
+.band--brown{background:var(--brown);color:var(--cream2)}
+.band--cream{background:var(--cream2)}
+.band--linen{background:var(--linen)}
+.band--deep{background:var(--deep);color:var(--cream2)}
+.band--cream2{background:var(--cream)}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 15px/24px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.eyebrow--gold{color:var(--gold)}
+.eyebrow--hero{color:var(--brown)}
+.spark{width:24px;height:24px;flex:none;fill:var(--burnt)}
+.spark--coral{fill:var(--burnt)}
+.spark--sm{width:16px;height:16px;fill:var(--burnt);margin:4px 10px 0 0;float:left}
+.ch-n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--brown);color:var(--gold);font:600 16px/16px "Afacad Flux",sans-serif;letter-spacing:0}
+.band--deep .ch-n,.band--teal .ch-n{background:var(--gold);color:var(--ink)}
+.tilt{font:900 56px/56px "Afacad Flux",sans-serif;font-feature-settings:"ss02" 1,"ss03" 1,"ss04" 1;transform:rotate(-2deg);transform-origin:0 100%;margin:16px 0 8px;max-width:960px}
+.sub-h{font:800 36px/40px "Afacad Flux",sans-serif;font-feature-settings:"ss02" 1,"ss03" 1,"ss04" 1;margin:8px 0 0;color:var(--brown)}
+.sub-h--onDark{color:var(--cream)}
+.tilt--onDark{color:var(--cream)}
+.tilt--onLight{color:var(--brown)}
+.tilt--sm{font-size:48px;line-height:48px}
+.pq{font-family:"Fraunces",serif;font-style:italic;font-weight:450;font-size:32px;line-height:44px;letter-spacing:.01em;font-variation-settings:"opsz" 52,"WONK" 0.49}
+.label-h{font:600 20px/24px "Afacad Flux",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+
+.qcard{position:relative;padding:32px 40px}
+.qcard figcaption{margin-top:16px;font:600 16px/24px "Afacad Flux",sans-serif;letter-spacing:.02em}
+.qcard--blue{background:var(--deep);color:var(--cream2);margin-top:40px;transform:rotate(-2deg);box-shadow:-8px -8px 0 var(--coral),12px 12px 0 var(--ink);max-width:520px}
+.qcard--blue figcaption{color:var(--gold)}
+.qcard--lemon{background:var(--lemon);color:var(--ink);box-shadow:-8px -8px 0 var(--coral),12px 12px 0 var(--teal);transform:rotate(-1.5deg)}
+.qcard--lemon figcaption{color:var(--mid)}
+.qcard--teal{background:var(--teal);color:var(--cream2);box-shadow:-8px -8px 0 var(--gold),12px 12px 0 var(--orange);transform:rotate(1.5deg)}
+.qcard--cream{background:var(--cream);color:var(--ink);box-shadow:-8px -8px 0 var(--gold),12px 12px 0 var(--ink);transform:rotate(-1deg)}
+.qcard--cream figcaption{color:var(--mid)}
+.qcard--wide{max-width:840px;margin:104px auto 0}
+.qcard--hinge{max-width:720px;margin:104px auto 72px;text-align:center}
+.qcard--hinge .pq{font-size:32px}
+.qcard--hinge2{margin:96px auto 72px}
+
+.hero__title{font:900 88px/88px "Afacad Flux",sans-serif;font-feature-settings:"ss02" 1,"ss03" 1,"ss04" 1;color:var(--brown);text-shadow:-3px -3px 0 var(--coral);transform:rotate(-2.5deg);transform-origin:0 100%;max-width:1040px;margin:32px 0 56px}
+.deck{display:grid;grid-template-columns:6fr 5fr;column-gap:0;row-gap:40px}
+.deck__col{padding:0 48px 0 0}
+.deck__col:nth-child(even){padding:0 0 0 48px;border-left:2px solid var(--brown)}
+.deck__col--decided,.deck .deck__col--outcome{padding-top:40px;border-top:2px solid var(--brown)}
+.deck__label{font:600 16px/24px "Afacad Flux",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.deck__label::before{content:"";width:24px;height:4px;background:var(--coral);flex:none}
+.deck__text{font-size:19px;line-height:32px}
+.deck__text--lead{font:600 22px/32px "Sarabun",sans-serif;color:var(--ink)}
+
+.paper{background:var(--cream2);color:var(--brown);padding:16px;border-radius:0;align-self:start}
+
+.modcard{border:1.5px solid var(--wf);background:#fff;padding:8px;display:flex;flex-direction:column;gap:6px}
+.modcard--opt{border-style:dashed}
+.modcard__h{font:600 13px/16px "Afacad Flux",sans-serif;color:var(--wf-ink);padding:2px 0 4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.chip{display:block;border:1.5px solid var(--wf);background:var(--wf-fill);color:#123f8c;font:600 12px/16px "Sarabun",sans-serif;padding:5px 8px;text-align:center;border-radius:0}
+.chip--img{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='6' height='6' fill='%23dfe6f2'/%3E%3Crect x='6' y='6' width='6' height='6' fill='%23dfe6f2'/%3E%3C/svg%3E")}
+.chip--cta{border-radius:0}
+.chip--opt{border-style:dashed;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.opt{display:inline-block;font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.06em;background:var(--ink);color:var(--cream2);padding:0 6px;border-radius:0}
+.cbar{background:var(--edge);color:#fff;font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.03em;padding:8px 10px}
+.cblock{border:1.5px solid var(--wf);background:#fff}
+.cblock .modcard{border:0}
+.group{border:1.5px dashed var(--wf);padding:4px;display:flex;flex-direction:column;gap:4px}
+.group__h{display:flex;justify-content:space-between;gap:8px;font:600 12px/16px "Afacad Flux",sans-serif;color:var(--wf-ink)}
+.group--ghost{opacity:.55}
+
+.dg--two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mail__name{font:600 15px/16px "Afacad Flux",sans-serif;color:var(--brown);margin-bottom:8px;min-height:32px}
+.mail__frame{border:2px solid var(--brown);border-radius:0;padding:6px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.ghost{height:16px;background:#e7e2da}
+.ghost--mast{height:20px;background:#cfc6ba}
+.dg--three{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.dg__wide{grid-column:1/-1}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dg--themes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tmail{border:2px solid var(--brown);background:#fff;display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+.tmail__mast{height:64px;display:flex;align-items:center;justify-content:center;background:var(--dk)}
+.tmail__mast img{height:48px;width:auto;max-width:90%;object-fit:contain}
+.tmail__pic{height:80px;background:var(--pic)}
+.tmail__pic svg{display:block;width:100%;height:100%;fill:var(--dk)}
+.tmail__bar{height:16px;width:70%;margin:4px 12px 0;background:var(--acc)}
+.tmail__line{height:8px;margin:0 12px;background:#ddd6cc}
+.tmail__line--s{width:55%}
+.tmail__cta{height:24px;width:50%;margin:8px auto 0;border-radius:0;background:var(--acc)}
+.tmail--ioa{--dk:#3a1f12;--acc:#d9581a;--pic:#f3b07a}
+.tmail--vb{--dk:#0b3b4a;--acc:#1c8fae;--pic:#9fdbe8}
+
+.split{position:relative;display:grid;grid-template-columns:7fr 5fr;background:var(--gold)}
+.split.band--slant{padding-top:0}
+.split__proof{background:var(--gold);color:var(--brown);padding:calc(72px + var(--slant)) 56px 104px max(var(--g),calc((100vw - 1200px) / 2))}
+.split__role{background:var(--brown);color:var(--cream2);padding:calc(72px + var(--slant)) max(var(--g),calc((100vw - 1200px) / 2)) 104px 56px;position:relative;z-index:1}
+.split .edge{z-index:2}
+.eyebrow--h{font:600 18px/24px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);margin-bottom:24px}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:560px}
+.cover__label{font:800 28px/32px "Afacad Flux",sans-serif;color:var(--brown);margin-bottom:12px}
+.cover__img{background:#fff;padding:4px;box-shadow:6px 6px 0 var(--ink);max-width:232px}
+.cover__img img{display:block;width:100%}
+.cover__cap{margin-top:16px;font-size:16px;line-height:24px;color:var(--ink);max-width:240px}
+.role__sentence{font:400 24px/36px "Sarabun",sans-serif;color:var(--cream2)}
+.role__line{margin-top:16px;font:600 16px/24px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.toc{list-style:none;margin-top:32px}
+.toc li+li{border-top:2px solid #6b5446}
+.toc a{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 4px;color:var(--cream2);text-decoration:none;font:800 22px/32px "Afacad Flux",sans-serif}
+.toc a:hover{color:var(--gold)}
+.toc__arrow{margin-left:auto;width:24px;height:24px;flex:none}
+.toc__n{width:36px;height:36px;flex:none;border-radius:50%;border:2px solid var(--coral);color:var(--coral);display:flex;align-items:center;justify-content:center;font:600 18px/18px "Afacad Flux",sans-serif}
+
+.story-intro{max-width:760px;margin-top:56px}
+.story-intro .label-h{margin-bottom:16px}
+.story-intro p+p{margin-top:16px}
+.carts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px;align-items:start}
+.cart{position:relative;background:#fff;border:2px solid var(--brown);border-radius:0;padding:24px}
+.cart__arrow{position:absolute;top:120px;right:-50px;width:44px;height:28px;fill:var(--burnt)}
+.cart__name{font:800 28px/32px "Afacad Flux",sans-serif;color:var(--brown)}
+.cart__role{font:600 15px/24px "Afacad Flux",sans-serif;letter-spacing:.04em;color:var(--teal);margin:4px 0 16px}
+.wf{background:#f2efea;border:1.5px solid #b9a694;padding:10px;display:flex;flex-direction:column;gap:6px;font:400 12px/16px "Sarabun",sans-serif;color:#4c453c;text-align:center}
+.wf__mast{height:40px;background:#6a625a;display:flex;align-items:center;justify-content:center;color:#f2efea}
+.wf__mast .globe{height:24px;width:auto}
+.wf__h{font-weight:600;font-size:13px}
+.wf__p{display:flex;flex-direction:column;gap:4px;text-align:left}
+.wf__p i{display:block;height:6px;background:#d6d0c8}
+.wf__p i+i{width:70%}
+.wf__saved{border:1px dashed #8d8177;padding:8px}
+.wf__btn{background:#4c453c;color:#fff;border-radius:0;padding:4px 8px;width:70%;margin:0 auto}
+.wf__add{background:#ffe1dc;border:1.5px solid var(--coral);padding:8px;color:#6b2a1c}
+.wf__foot{height:24px;background:#d6d0c8}
+.mini-label{font:600 14px/24px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin:24px 0 4px}
+.cart__strategy{font:600 17px/24px "Sarabun",sans-serif;color:var(--ink)}
+.cart__research{padding-left:20px;font-size:16px;line-height:24px}
+.cart__research li+li{margin-top:8px}
+.cart__so{margin-top:16px;padding-top:16px;border-top:2px dashed #b9a694;font:600 17px/24px "Sarabun",sans-serif;color:var(--teal)}
+.stages{margin-top:104px;border-top:4px solid var(--brown);padding-top:40px}
+.stages>p{margin:8px 0 32px;max-width:760px}
+.stages__list{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;counter-reset:st}
+.stages__list li{counter-increment:st;background:var(--cream);border-left:4px solid var(--coral);padding:16px;font:600 18px/24px "Afacad Flux",sans-serif;color:var(--brown)}
+.stages__list li::before{content:counter(st);display:block;font:900 32px/40px "Afacad Flux",sans-serif;color:var(--burnt)}
+
+.stairs{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:end;margin-top:48px}
+.step{background:var(--cream2);border:2px solid var(--brown);border-radius:0;padding:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:24px}
+.step__viz{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.step__name{font:800 22px/24px "Afacad Flux",sans-serif;color:var(--brown)}
+.modcard--s{padding:6px;gap:4px}
+.tpl{border:2px solid var(--brown);padding:6px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.tpl__b{height:14px;border-left:8px solid var(--edge);background:var(--wf-fill)}
+.tpl__b--l{height:28px}
+.stairs__after{max-width:760px;margin-top:48px}
+.stairs__after p+p{margin-top:16px}
+.cats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cat{background:#fff;border:2px solid var(--edge);border-top-width:12px;border-radius:0;padding:24px;font-size:17px;line-height:24px;color:var(--ink)}
+.cat__name{display:flex;align-items:center;gap:12px;font:800 26px/32px "Afacad Flux",sans-serif;color:var(--ink);margin-bottom:8px}
+.sw{width:16px;height:16px;background:var(--edge);flex:none;display:inline-block}
+.cat__ex{margin-top:12px}
+.cat__ex summary{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font:600 16px/24px "Afacad Flux",sans-serif;color:var(--edge);list-style:none}
+.cat__ex summary::-webkit-details-marker{display:none}
+.cat__ex summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.cat__ex[open] summary::before{transform:rotate(45deg)}
+.cat__ex ul{padding-left:20px;margin-top:4px;font-size:16px;line-height:24px}
+.cats__after{max-width:760px;margin-top:56px;font-size:21px;line-height:32px}
+
+.news__intro{max-width:760px;margin-top:40px;font-size:21px;line-height:32px}
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
+.aud__col{padding:32px 40px;color:var(--ink);font-size:18px;line-height:28px}
+.aud__col p+p{margin-top:12px}
+.aud__col--ap{background:var(--lemon)}
+.aud__col--ex{background:#dbf5ff}
+.aud__h{display:flex;flex-direction:column;margin-bottom:16px}
+.aud__v{font:900 48px/48px "Afacad Flux",sans-serif;color:var(--ink)}
+.aud__who{font:600 15px/24px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.aud__col--ex .aud__who{color:#0b4f63}
+.news__body{max-width:760px;font-size:21px;line-height:32px}
+.news__body p+p{margin-top:16px}
+.bb-h{margin-top:96px}
+
+.eight8{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.eight8 li{display:inline-flex;align-items:center;gap:8px;background:var(--cream2);color:var(--ink);border:2px solid var(--edge);border-radius:0;padding:2px 10px;font:600 16px/24px "Afacad Flux",sans-serif}
+.eight8 .sw{width:12px;height:12px;background:var(--edge)}
+.decided{list-style:none;display:grid;gap:12px}
+.decided li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:18px;font-family:"Fraunces",serif;font-style:italic;font-weight:450;font-size:24px;line-height:32px;letter-spacing:.01em;font-variation-settings:"opsz" 52,"WONK" 0.49;color:var(--ink)}
+.decided li::before{content:"";margin-top:10px;width:14px;height:14px;background:var(--burnt);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.toc__n--d{border-color:var(--gold);color:var(--gold)}
+.toc__n--d svg{width:16px;height:16px}
+
+.eyebrow--step{color:#8a3c00}
+.band--teal .eyebrow--step,.band--deep .eyebrow--step{color:var(--gold)}
+.band--teal .tilt{margin-bottom:16px}
+.tilt{margin-bottom:40px}
+.lead{font-size:21px;line-height:32px;color:var(--ink)}
+.band--teal .lead,.band--deep .lead{color:var(--cream2)}
+.lead--strong{font-weight:600}
+.prose{max-width:760px}
+.prose p+p{margin-top:16px}
+.prose--gap{margin-top:48px}
+.cols{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"a q" "b q";grid-template-rows:auto 1fr;column-gap:72px;row-gap:16px;align-items:start;max-width:1200px}
+.cols__a{grid-area:a;max-width:680px}
+.cols__b{grid-area:b;max-width:680px}
+.cols__q{grid-area:q;margin-top:8px}
+.qcard--side{transform:rotate(1.5deg)}
+.qcard--cream.qcard--side,.qcard--lemon.qcard--side{transform:rotate(-1.2deg)}
+.pq--s{font-size:26px;line-height:36px}
+.qcard--wide{margin-top:88px}
+
+.stages3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.stage3{background:#fff;border:2px solid var(--brown);border-top:12px solid var(--st);border-radius:0;padding:24px;font-size:17px;line-height:26px;color:var(--ink)}
+.stage3__k{font:600 13px/20px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b4532}
+.stage3__h{font:800 28px/32px "Afacad Flux",sans-serif;color:var(--brown);margin-bottom:8px}
+.stage3--a{--st:var(--coral)}.stage3--e{--st:var(--gold)}.stage3--r{--st:var(--teal)}
+
+.stages{margin-top:72px}
+.stages__list li.is-last{background:var(--brown);color:var(--cream2);border-left-color:var(--gold)}
+.stages__list li.is-last::before{color:var(--gold)}
+.story-intro{margin-top:88px}
+.story-intro .sub-h{margin:0 0 24px}
+.story-intro .label-h{margin-bottom:4px}
+.parts{margin-top:104px;padding-top:40px;border-top:4px solid var(--brown)}
+.parts>.prose+.prose{margin-top:16px}
+.stairs--two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;align-items:stretch}
+.stairs--two .step{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-content:start}
+.stairs--two .step__viz{grid-row:1/span 2;margin:0}
+.decide{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:start;margin-top:88px}
+.decide--solo{grid-template-columns:minmax(0,640px)}
+.dcard{position:relative;padding:32px;color:var(--ink);box-shadow:6px 6px 0 var(--brown);border:2px solid var(--brown)}
+.dcard--lemon{background:var(--lemon)}.dcard--cream{background:var(--cream2)}.dcard--coral{background:var(--coral)}
+.dcard__k{font:600 15px/24px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.dcard__k::before{content:"";width:24px;height:4px;background:var(--brown);flex:none}
+.dcard--coral .dcard__k{color:var(--ink2)}
+.dcard__q{color:var(--ink)}
+.dcard__line{margin-top:12px;font:600 18px/28px "Sarabun",sans-serif}
+.band--teal .dcard{box-shadow:6px 6px 0 #082f2c}
+.paper{border:2px solid var(--brown)}
+
+.step3>.band+.band{margin-top:calc(-1 * var(--slant))}
+.beat{position:relative;margin-top:96px;padding-top:40px;border-top:4px solid var(--brown)}
+.beat__n{position:absolute;top:-28px;left:0;width:52px;height:52px;border-radius:50%;background:var(--brown);color:var(--gold);display:flex;align-items:center;justify-content:center;font:900 26px/26px "Afacad Flux",sans-serif}
+.beat>.sub-h{margin:16px 0 16px}
+.defn{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;max-width:760px;margin-top:40px;padding:24px;background:#fff;border:2px solid var(--brown);border-radius:0;color:var(--ink)}
+.defn__term{font:800 26px/32px "Afacad Flux",sans-serif;color:var(--brown);margin-bottom:4px}
+.modcard--blank{border-style:dashed}
+.qcard--hinge{margin:88px auto 64px}
+.dg--two{max-width:640px;margin-top:32px}
+.bb-h{margin-top:96px}
+.bb-intro{margin-top:16px;color:var(--cream2)}
+.tryit{display:flex;align-items:center;gap:12px;margin-top:32px;font:800 24px/32px "Afacad Flux",sans-serif;color:var(--gold)}
+.tryit .spark{fill:var(--gold);width:28px;height:28px}
+
+.builder{--col:400px;--gap:40px;position:relative;margin-top:24px;background:#f7f5f0;color:var(--ink);border-radius:0;padding:40px}
+.vswitch{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:32px;margin-bottom:32px;border-bottom:2px solid #e2dcd3}
+.vswitch__label{font:600 14px/24px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.vswitch__btns{display:grid;grid-template-columns:repeat(2,minmax(200px,1fr));gap:8px}
+.vbtn{min-height:64px;border:2px solid var(--brown);background:#fff;color:var(--ink);border-radius:0;padding:8px 16px;text-align:left;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-family:"Afacad Flux",sans-serif}
+.vbtn__v{font:900 24px/28px "Afacad Flux",sans-serif}
+.vbtn__s{font:600 14px/16px "Sarabun",sans-serif}
+.vbtn[aria-pressed="true"]{background:var(--brown);color:var(--cream2)}
+.vbtn:hover{border-color:var(--burnt)}
+.bwork{position:relative}
+.bwork__head{max-width:var(--col)}
+.stack__h{font:800 26px/32px "Afacad Flux",sans-serif;color:var(--brown)}
+.stack__h:focus{outline:none}
+.notes{display:grid;gap:12px;margin:12px 0 16px}
+.notes:empty{display:none}
+.stack{list-style:none;display:flex;flex-direction:column;gap:8px;max-width:var(--col);margin-top:16px}
+.mod{display:flex;flex-direction:column;gap:8px}
+.mod__tile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:var(--h);padding:8px;border:2px solid var(--edge);background:var(--fill);border-left-width:10px;border-radius:0}
+.mod--opt .mod__tile{border-style:dashed;border-left-style:solid}
+.mod--struct .mod__tile{border-left-width:2px}
+.mod.is-open .mod__tile{background:#fff;border-width:3px;border-left-width:10px;position:relative}
+.mod__open{align-self:stretch;min-height:44px;background:transparent;border:0;border-radius:0;padding:6px;text-align:left;font:600 18px/24px "Afacad Flux",sans-serif;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;cursor:pointer}
+.mod__open:hover .mod__name{text-decoration:underline;text-underline-offset:4px}
+.mod__name{flex:1 1 120px}
+.mod__caret{width:24px;height:24px;flex:none;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.mod__caret::before{content:"";width:6px;height:6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(-45deg);transition:transform .2s}
+.mod__open[aria-expanded="true"] .mod__caret::before{transform:translateX(-1px) rotate(135deg)}
+.tag-opt{font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1.5px dashed var(--ink);border-radius:0;padding:2px 6px;flex:none;background:#fff}
+.tag-struct{font:600 13px/24px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4d4038;padding:2px 10px;border:2px solid #9c8775;border-radius:0;background:#fff}
+.tag-struct--card{display:inline-block;margin-top:12px}
+.mod__cat{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:48px;min-width:168px;padding:4px 36px 4px 12px;background:#fff;border:2px solid var(--ink);border-radius:0;cursor:pointer;color:var(--ink);position:relative;text-align:left}
+.mod__cat::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}
+.mod__cat[aria-expanded="true"]::after{transform:translateY(-20%) rotate(-135deg)}
+.mod__catlabel{font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5c4334}
+.ccat{display:inline-flex;align-items:center;gap:6px;font:600 16px/24px "Afacad Flux",sans-serif;color:var(--ink)}
+.ccat .sw{width:12px;height:12px}
+.catmenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:0}
+.catopt{min-height:44px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--edge);border-radius:0;padding:4px 10px;font:600 16px/24px "Afacad Flux",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.catopt .sw{width:12px;height:12px}
+.catopt[aria-pressed="true"]{background:var(--soft);border-width:3px;font-weight:700}
+.catopt[aria-pressed="true"]::after{content:"";margin-left:auto;width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.catopt--no{background:#efebe5;border:2px dashed #6f6259;color:#3b302a;cursor:not-allowed}
+.catopt--no .sw{background:transparent!important;border:2px solid #6f6259}
+.catopt--no .catopt__t{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#3b302a}
+.catopt--no:hover{border-color:var(--burnt)}
+.mod__notes{display:grid;gap:8px}
+
+.spec{background:#fff;border:3px solid var(--edge);border-radius:0;padding:24px;color:var(--ink)}
+.spec__top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}
+.spec__name{font:800 24px/32px "Afacad Flux",sans-serif;color:var(--ink)}
+.spec__close{flex:none;min-height:32px;padding:4px 14px;border:2px solid var(--ink);background:#fff;border-radius:0;font:600 15px/20px "Afacad Flux",sans-serif;color:var(--ink);cursor:pointer}
+.spec__close:hover{background:var(--cream)}
+.spec>.note{margin-bottom:12px}
+.spec__meta{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;line-height:24px;margin-bottom:4px;padding:8px 12px;background:#f4f1ec;border-radius:0}
+.spec__meta b{font-family:"Afacad Flux",sans-serif}
+.spec__grid{display:grid;grid-template-columns:1fr;gap:8px 32px}
+.spec__f{margin-top:12px;font-size:16px;line-height:24px}
+.spec__l{font:600 15px/24px "Afacad Flux",sans-serif;letter-spacing:.02em;color:var(--ink)}
+.spec__f ul{padding-left:20px}
+.spec__f .note{margin-top:8px}
+.spec__set{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.spec__or{font:italic 400 16px/24px "Sarabun",sans-serif;color:#5c4334}
+.spec__line{font-size:16px;line-height:24px;margin-top:8px}
+.els{list-style:none;padding:0!important;display:grid;gap:8px;margin-top:4px}
+.el{padding:10px 12px;border:1.5px solid #cfc6ba;border-radius:0}
+.el--opt{border:2px dashed #8f8278}
+.el__n{font:700 16px/24px "Sarabun",sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.el__tag{font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:0;background:var(--ink);color:#fff}
+.el__tag--opt{background:#fff;color:var(--ink);border:1.5px dashed var(--ink)}
+.el__c{padding-left:20px;font-size:15px;line-height:24px;color:#4c453c}
+.bwork--wide{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:var(--gap);align-items:start}
+.bwork__side{align-self:stretch}
+.bwork__sticky{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;border-radius:0;overscroll-behavior:contain}
+.bwork--wide .mod.is-open .mod__tile{box-shadow:0 0 0 3px var(--edge)}
+@media (min-width:1280px){.spec__grid{grid-template-columns:5fr 6fr}}
+
+.note{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:14px 16px 14px 14px;border-radius:0;border:2px solid var(--ink);background:var(--lemon);color:var(--ink);font-size:15px;line-height:22px;box-shadow:4px 4px 0 var(--ink);animation:pop .22s ease-out}
+.note--warn{background:#ffe1d6}
+.note--static{animation:none}
+.note__i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--burnt);color:#fff;font:800 20px/1 "Afacad Flux",sans-serif}
+.note__i--tip{background:var(--teal)}
+.note__i svg{width:20px;height:20px;fill:var(--gold)}
+.note__b{display:grid;gap:6px;align-content:start}
+.note__k{font:600 13px/16px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.note--warn .note__k{color:#8f2f10}
+.note__src{font:600 14px/20px "Afacad Flux",sans-serif;color:#5c4334}
+.note__x{grid-column:2;justify-self:start;margin-top:4px;min-height:32px;padding:2px 14px;background:#fff;border:2px solid var(--ink);border-radius:0;font:600 14px/20px "Afacad Flux",sans-serif;color:var(--ink);cursor:pointer}
+.note__x:hover{background:var(--ink);color:#fff}
+@keyframes pop{from{transform:translateY(6px) scale(.98)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.note{animation:none}*{transition:none!important}}
+
+.spec4{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.spec4__fig .spec{--edge:#a8236f;box-shadow:8px 8px 0 var(--brown)}
+.spec4__cap{margin-top:20px;font:600 16px/24px "Afacad Flux",sans-serif;letter-spacing:.02em;color:var(--mid)}
+.spec--static .spec__grid{grid-template-columns:1fr}
+
+.derive__k{margin-top:32px!important;font:600 14px/24px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.derive{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.derive li{padding:4px 14px;border:2px solid var(--cream2);border-radius:0;font:600 16px/24px "Afacad Flux",sans-serif;color:var(--cream2)}
+.logos{margin-top:72px}
+.logos__row{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.logos__row li{height:128px;display:flex;align-items:center;justify-content:center;padding:16px;background:#082f2c;border:2px solid var(--cream2);border-radius:0}
+.logos__row img{width:100%;height:100%;object-fit:contain}
+.logos__cap{margin-bottom:16px;font:600 16px/24px "Afacad Flux",sans-serif;color:var(--cream2)}
+.dg--themes{max-width:560px}
+
+.rules2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:64px;max-width:1040px;align-items:start}
+.rules2 .note{font-size:17px;line-height:26px;padding:20px}
+.rules2 .note__k{font-size:14px}
+
+.docs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.doc__a{position:relative;display:block;height:100%;padding:28px 72px 28px 28px;background:var(--cream2);border:2px solid var(--brown);border-radius:0;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--brown);transition:transform .15s,box-shadow .15s}
+.doc__a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--burnt)}
+.doc__a:hover .doc__name{text-decoration:underline;text-underline-offset:4px}
+.doc__name{font:800 28px/32px "Afacad Flux",sans-serif;color:var(--brown);margin:0 0 8px}
+.doc__a p{font-size:18px;line-height:28px}
+.doc__arrow{position:absolute;right:24px;top:50%;width:28px;height:28px;margin-top:-14px;color:var(--burnt)}
+.more{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;margin-top:48px;padding-top:32px;border-top:2px solid var(--brown);max-width:1040px}
+.more li{font-size:17px;line-height:26px;color:var(--ink)}
+.more__n{font:600 20px/28px "Afacad Flux",sans-serif;color:var(--brown)}
+#deliverables{padding-bottom:144px}
+
+@media (max-width:1100px){
+  .hero__title{font-size:72px;line-height:72px}
+  .carts{grid-template-columns:1fr;max-width:640px;gap:64px}
+  .cart__arrow{top:auto;right:auto;bottom:-52px;left:50%;transform:translateX(-50%) rotate(90deg)}
+  .stages__list{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr}
+  .split__proof{padding:calc(72px + var(--slant)) var(--g) 72px}
+  .split__role{padding:64px var(--g) 88px}
+  .cols{grid-template-columns:1fr;grid-template-areas:"a" "q" "b";grid-template-rows:auto;row-gap:32px}
+  .cols__q{max-width:600px;margin:16px 0}
+  .cols--qfirst{grid-template-areas:"q" "a" "b"}
+  .decide{grid-template-columns:1fr;max-width:680px}
+  .spec4{grid-template-columns:1fr;max-width:720px}
+  .logos__row{grid-template-columns:repeat(3,1fr)}
+  .builder{padding:32px}
+  .bwork__head,.stack{max-width:none}
+}
+
+@media (max-width:767px){
+  :root{--slant:24px}
+  body{font-size:18px;line-height:28px}
+  .band{padding:64px 0 88px}
+  .band--slant{padding-top:calc(64px + var(--slant))}
+  .band--hero{padding:24px 0 64px}
+  .hero__title{font-size:44px;line-height:48px;margin:12px 0 24px;transform:rotate(-2deg)}
+  .deck{grid-template-columns:1fr;row-gap:0}
+  .deck__col,.deck__col:nth-child(even){padding:0 0 20px;margin:0 0 20px;border-left:0;border-top:0;border-bottom:2px solid var(--brown)}
+  .deck__col--decided,.deck__col--outcome{padding-top:0}
+  .deck__col:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .deck__text{font-size:18px;line-height:28px}
+  .deck__text--lead{font-size:19px;line-height:28px}
+  .qcard{padding:24px}
+  .qcard--blue{padding:20px;margin-top:20px}
+  .eight8{margin-top:16px;gap:6px}
+  .eight8 li{font-size:15px;padding:0 8px;gap:6px}
+  .decided li{font-size:21px;line-height:28px;column-gap:14px}
+  .decided li::before{margin-top:7px}
+  .split__proof{padding:calc(32px + var(--slant)) var(--g) 32px}
+  .split__role{padding:40px var(--g) 64px}
+  .eyebrow--h{margin-bottom:16px}
+  .covers{gap:16px}
+  .cover__label{font-size:22px;line-height:24px;margin-bottom:8px}
+  .cover__img{max-width:136px}
+  .cover__cap{font-size:15px;line-height:24px;margin-top:8px}
+  .role__sentence{font-size:20px;line-height:32px}
+  .role__line{margin-top:8px}
+  .toc a{font-size:20px}
+  .tilt{font-size:40px;line-height:44px;margin-bottom:28px}
+  .tilt--sm{font-size:36px;line-height:40px}
+  .sub-h{font-size:28px;line-height:32px}
+  .lead{font-size:19px;line-height:30px}
+  .pq{font-size:26px;line-height:36px}
+  .pq--s{font-size:22px;line-height:32px}
+  .prose--gap{margin-top:32px}
+  .stages3{grid-template-columns:1fr;gap:16px}
+  .stages,.story-intro,.parts,.decide,.qcard--wide{margin-top:64px}
+  .stages__list{grid-template-columns:1fr 1fr;gap:12px}
+  .stages__list li{font-size:16px;line-height:24px;padding:12px}
+  .carts{gap:64px}
+  .stairs--two{grid-template-columns:1fr}
+  .stairs--two .step{grid-template-columns:1fr}
+  .stairs--two .step__viz{grid-row:auto;margin-bottom:8px}
+  .dcard{padding:24px 20px}
+  .paper{padding:10px}
+  .dg--two,.dg--themes,.dg--three{gap:8px}
+  .mail__name{min-height:0}
+  .chip{padding:3px 6px}
+  .beat{margin-top:72px}
+  .defn{grid-template-columns:1fr;padding:16px}
+  .cats{grid-template-columns:1fr}
+  .aud{grid-template-columns:1fr;gap:24px;margin-top:40px}
+  .aud__col{padding:24px}
+  .tryit{font-size:21px;line-height:28px;align-items:flex-start}
+  .builder{padding:16px;margin-left:calc(-1 * var(--g) + 8px);margin-right:calc(-1 * var(--g) + 8px);border-radius:0}
+  .vswitch{gap:8px;padding-bottom:16px;margin-bottom:16px}
+  .vswitch__btns{grid-template-columns:1fr 1fr;width:100%}
+  .mod__tile{grid-template-columns:1fr}
+  .tag-struct{justify-self:start;margin-left:6px}
+  .mod__cat{width:100%;min-width:0}
+  .catmenu{grid-template-columns:1fr 1fr}
+  .spec{padding:16px}
+  .note{grid-template-columns:28px minmax(0,1fr);padding:12px}
+  .note__i{width:28px;height:28px}
+  .note__x{grid-column:1/-1}
+  .logos__row{grid-template-columns:repeat(2,1fr);gap:12px}
+  .logos__row li{height:104px}
+  .rules2{grid-template-columns:1fr;gap:24px}
+  .docs{grid-template-columns:1fr;gap:20px}
+  .doc__a{padding:24px 56px 24px 20px}
+  .doc__arrow{right:16px}
+  .more{grid-template-columns:1fr}
+}
+@media (max-width:359px){.hero__title{font-size:40px;line-height:44px}.catmenu{grid-template-columns:1fr}.vswitch__btns{grid-template-columns:1fr}}
+
+.rdec{padding-bottom:104px}
+.rdec .decisions__h{margin-top:0}
+.decisions{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;row-gap:24px;margin-top:40px}
+.decision{display:contents}
+.decision:nth-child(1)>.dcard{grid-column:1;grid-row:1}.decision:nth-child(1)>.dg{grid-column:1;grid-row:2}
+.decision:nth-child(2)>.dcard{grid-column:2;grid-row:1}.decision:nth-child(2)>.dg{grid-column:2;grid-row:2}
+.decision:nth-child(3)>.dcard{grid-column:3;grid-row:1}.decision:nth-child(3)>.dg{grid-column:3;grid-row:2}
+.rdec .dcard{padding:40px 24px 24px;border:0;box-shadow:6px 6px 0 #082f2c}
+.rdec .dcard--cream{background:var(--cream)}
+.dcard__n{position:absolute;top:-20px;left:24px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font:900 22px/22px "Afacad Flux",sans-serif}
+.rdec .dcard__q{margin-bottom:12px}
+.rdec .dcard__line{margin-top:0;font:600 17px/24px "Sarabun",sans-serif}
+.rdec .paper{border:0}
+.rdec .dg--themes{max-width:none}
+.rdec .dg--two{max-width:none;margin-top:0}
+.outcome{max-width:560px;margin-bottom:48px}
+.deck__label--gold{color:var(--brown)}
+.deck__label--gold::before{background:var(--brown)}
+
+.tipsbox{border:2px solid var(--ink);border-radius:0;background:var(--lemon);color:var(--ink)}
+.tipsbox__s{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;cursor:pointer;font:600 14px/20px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;list-style:none}
+.tipsbox__s::-webkit-details-marker{display:none}
+.tipsbox__s::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.tipsbox[open]>.tipsbox__s::before{transform:rotate(45deg)}
+.tipsbox__in{display:grid;gap:10px;padding:0 10px 12px}
+.tipsbox .note{box-shadow:none}
+.spec>.tipsbox{margin-bottom:12px}
+.spec__f .tipsbox,.el .tipsbox{margin-top:8px}
+.step3 .band--deep .decide--solo{margin-top:72px}
+.band--deep .prose.lead{color:var(--cream2)}
+@media (max-width:1100px){
+  .decisions{display:block}
+  .decision{display:grid;grid-template-columns:5fr 7fr;gap:32px;margin-top:48px;align-items:start}
+  .decision>.dcard,.decision>.dg{grid-column:auto!important;grid-row:auto!important}
+}
+@media (max-width:767px){
+  .rdec{padding-bottom:56px}
+  .decisions{margin-top:16px}
+  .decision{display:flex;flex-direction:column;gap:16px;margin-top:40px}
+  .rdec .dcard{padding:28px 20px 16px}
+  .rdec .dcard__q{margin-bottom:8px}
+  .rdec .dcard__line{font-size:16px}
+  .outcome{margin-bottom:32px}
+  
+  .cats{gap:12px}
+  .cat{padding:16px;font-size:16px;line-height:24px;border-top-width:8px}
+  .cat__name{font-size:22px;line-height:28px;margin-bottom:4px}
+  .cat__ex{margin-top:4px}
+  .stage3{padding:16px}
+  .cart{padding:16px}
+  .qcard--wide,.qcard--hinge{margin-top:48px;margin-bottom:40px}
+  .beat{margin-top:56px}
+  .band{padding-bottom:72px}
+}
+@media (max-width:767px){
+  
+  #step-2 .decide .dg--three{display:none}
+  .wf{padding:8px;gap:4px}
+  .cart__research li+li{margin-top:4px}
+  .mini-label{margin-top:16px}
+}
+
+.deck__text--lead + .deck__text{margin-top:14px}
+
+.deck__text--after{margin-top:12px;font-size:18px;line-height:28px;color:var(--ink)}
+.wrap--wide{max-width:1280px}
+
+.concept{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
+.concept__research{padding-top:16px;border-top:2px dashed #b9a694}
+.concept__research a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+.refrain{list-style:none;display:grid;gap:24px}
+.refrain__c{padding:24px;border:2px solid var(--brown);box-shadow:6px 6px 0 var(--brown);color:var(--ink)}
+.refrain__c--cream{background:var(--cream)}.refrain__c--coral{background:var(--coral)}
+.refrain__q{font-size:26px;line-height:34px;margin-bottom:8px}
+.refrain__l{font:600 17px/26px "Sarabun",sans-serif}
+
+.anat{margin-top:72px}
+.anat+.anat{margin-top:104px;padding-top:56px;border-top:4px solid var(--brown)}
+.anat__head{max-width:760px;margin-bottom:32px}
+.anat__head .sub-h{margin:0 0 8px}
+.anat__fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 0;align-items:start}
+.anat__mail{display:grid;grid-template-columns:40px 300px;position:relative}
+.anat__gut{position:relative}
+.anat__br{position:absolute;left:8px;right:8px;border:2px solid var(--brown);border-right:0;border-radius:0}
+.anat__br::after{content:"";position:absolute;left:-2px;right:-10px;top:-2px;height:2px;background:var(--brown)}
+.anat__bn{position:absolute;top:-2px;left:-10px;width:24px;height:24px;border-radius:50%;background:var(--brown);color:var(--gold);display:flex;align-items:center;justify-content:center;font:800 13px/1 "Afacad Flux",sans-serif}
+.anat__img{position:relative;box-shadow:8px 8px 0 var(--brown);background:#fff}
+.anat__img img{display:block;width:100%;height:auto}
+
+.anat__phbox{position:absolute;display:flex;align-items:center;justify-content:center;padding:4px;border:2px solid #b9a694;background:#ddd6cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23e6e0d7'/%3E%3Crect width='8' height='8' fill='%23d6cfc4'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23d6cfc4'/%3E%3C/svg%3E");text-align:center}
+.anat__phbox span{font:600 11px/14px "Afacad Flux",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#4c453c;white-space:nowrap}
+.anat__phbox--ql{padding:0 2px;border-width:1px}
+.anat__labs{list-style:none;position:relative;margin-left:24px}
+.anat__lab{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #cfc6ba}
+.anat__lab:first-child{border-top:0}
+.anat__n{width:28px;height:28px;border-radius:50%;background:var(--brown);color:var(--gold);display:flex;align-items:center;justify-content:center;font:800 14px/1 "Afacad Flux",sans-serif}
+.anat__name{font:600 20px/26px "Afacad Flux",sans-serif;color:var(--brown);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.anat__cat{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.anat__cat--none,.ccat--none{font:italic 500 15px/24px "Sarabun",sans-serif;color:#5a4e46}
+.anat__p{margin-top:4px;font-size:16px;line-height:24px;color:var(--ink);max-width:560px}
+.anat__ph{margin-top:6px;font:italic 400 15px/22px "Sarabun",sans-serif;color:#5a4e46;padding-left:10px;border-left:3px solid #b9a694}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.anat__fig.is-placed .anat__lab{position:absolute;left:0;right:0;border-top:0;padding:0}
+.anat__lead{display:none}
+.anat__fig.is-placed .anat__lead{display:block;position:absolute;left:-24px;width:20px;top:calc(13px + min(var(--lead,0px),0px));height:calc(2px - min(var(--lead,0px),0px));border-top:2px solid var(--brown);border-left:2px solid var(--brown)}
+
+#builder-sec .builder{padding:32px;margin-top:24px;display:block}
+.bsteps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:none}
+.bstep-i{display:flex;flex-direction:column;gap:6px}
+.bstep{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;background:#fff;border:2px solid var(--brown);border-radius:0;cursor:pointer;color:var(--ink);font:600 18px/22px "Afacad Flux",sans-serif;text-align:left}
+.bstep__n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--brown);display:flex;align-items:center;justify-content:center;font:900 14px/1 "Afacad Flux",sans-serif}
+.bstep[aria-pressed="true"]{background:var(--brown);color:var(--cream2)}
+.bstep[aria-pressed="true"] .bstep__n{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.bstep:hover{border-color:var(--burnt)}
+.bstep__help{font-size:14px;line-height:20px;color:#4c3d33;padding:0 4px}
+.bstep-i.is-on .bstep__help{color:var(--ink);font-weight:600}
+.bhelp{display:none}
+.bpick{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:stretch;margin:24px 0;padding:20px 0;border-top:2px solid #e2dcd3;border-bottom:2px solid #e2dcd3}
+.tswitch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1 1 640px}
+.tbtn,.lbtn{min-height:56px;border:2px solid var(--brown);background:#fff;color:var(--ink);border-radius:0;padding:6px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-family:"Afacad Flux",sans-serif}
+.tbtn__v{font:600 20px/24px "Afacad Flux",sans-serif}
+.tbtn__s{font:600 13px/16px "Sarabun",sans-serif}
+.tbtn[aria-pressed="true"],.lbtn[aria-pressed="true"]{background:var(--brown);color:var(--cream2)}
+.tbtn:hover,.lbtn:hover{border-color:var(--burnt)}
+.lswitch{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 300px}
+.lbtn{flex:1 1 120px;min-height:48px;border-style:dashed}
+.lbtn[aria-pressed="true"]{border-style:solid}
+.lbtn__a{font:600 16px/20px "Afacad Flux",sans-serif}
+.lbtn__b{font:600 13px/16px "Sarabun",sans-serif}
+.stack__info{margin-top:4px;font-size:15px;line-height:22px;color:#4c3d33}
+.stack__info--act{font:600 14px/20px "Afacad Flux",sans-serif;letter-spacing:.04em;color:var(--teal)}
+.tag-none{font:italic 500 14px/20px "Sarabun",sans-serif;color:#4d4038;padding:2px 8px;justify-self:end;text-align:right;max-width:150px}
+.mod--none .mod__tile{border-left-width:2px;border-style:solid;border-color:#b9a694}
+.mod.is-active .mod__tile{box-shadow:0 0 0 3px var(--edge)}
+.ipanel{background:#fff;border:3px solid var(--brown);border-radius:0;padding:20px;color:var(--ink);display:grid;gap:4px}
+.ipanel__h{font:800 22px/28px "Afacad Flux",sans-serif;color:var(--ink)}
+.ipanel__h span:not(.ipanel__t){display:block;font:600 14px/20px "Sarabun",sans-serif;color:#4c3d33}
+.ipanel .tipsbox{margin-top:12px}
+.slotlist{list-style:none;display:grid;gap:6px;margin-top:8px}
+.slotrow{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start}
+.slotrow__n{margin-top:10px;font:800 13px/1 "Afacad Flux",sans-serif;color:#6b4532;text-align:right}
+.slotrow__b{display:flex;flex-direction:column;gap:2px;width:100%;min-height:44px;padding:6px 10px;background:#fff;border:2px solid #cfc6ba;border-radius:0;text-align:left;cursor:pointer;color:var(--ink)}
+.slotrow__b--none{cursor:default;border-style:dashed}
+.slotrow.is-active .slotrow__b{border-color:var(--ink);background:#fffaf0}
+.slotrow__name{font:600 16px/22px "Afacad Flux",sans-serif}
+.slotrow__set{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.slotrow__set .ccat{font-size:14px;opacity:1}
+.slotrow__set .ccat.is-on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+button.slotrow__b:hover{border-color:var(--burnt)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lookbtn{height:88px;padding:10px;background:#082f2c;border:3px solid #082f2c;border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lookbtn img{width:100%;height:100%;object-fit:contain}
+.lookbtn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--brown)}
+.lookband{height:96px;max-width:var(--col);margin-top:16px;background:#082f2c;border-radius:0;display:flex;align-items:center;justify-content:center;padding:12px}
+.lookband img{height:100%;width:auto;max-width:70%;object-fit:contain}
+.ipanel--rules{gap:8px}
+.ipanel--rules .tipsbox{margin-top:0}
+.tipsbox__s{flex-wrap:wrap}
+.tipsbox__t{font:600 16px/20px "Afacad Flux",sans-serif;letter-spacing:0;text-transform:none;margin-right:4px}
+.tipsbox__n{white-space:nowrap}
+.el__tag--ed{background:#e6eef9;color:#123f8c;border:1.5px solid #123f8c}
+#builder-sec .bwork--wide{grid-template-columns:var(--col) minmax(0,1fr)}
+#builder-sec .builder{--col:420px}
+.docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1100px){
+  .concept{grid-template-columns:1fr;gap:40px}
+  .tswitch{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bwork__side{margin-bottom:16px}
+}
+@media (max-width:899px){
+  .anat__fig{grid-template-columns:1fr}
+  .anat__mail{grid-template-columns:36px minmax(0,280px)}
+  .anat__labs{margin:24px 0 0}
+}
+@media (max-width:767px){
+  #builder-sec .builder{padding:12px}
+  .bsteps{gap:4px}
+  .bstep{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;font-size:13px;line-height:16px;text-align:center}
+  .bstep__n{width:22px;height:22px;font-size:12px}
+  .bstep__help{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .bhelp{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px;line-height:22px;color:var(--ink)}
+  .bhelp__n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brown);color:var(--gold);display:flex;align-items:center;justify-content:center;font:900 12px/1 "Afacad Flux",sans-serif}
+  .bpick{margin:12px 0;padding:12px 0;gap:8px}
+  .tswitch{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}
+  .tswitch .tbtn:last-child{grid-column:1/-1}
+  .tbtn{min-height:48px;padding:4px 10px}
+  .tbtn__v{font-size:17px;line-height:20px}
+  .lswitch{flex-basis:100%}
+  .lbtn{flex:1 1 100%}
+  .ipanel{padding:14px}
+  .looks{grid-template-columns:repeat(3,1fr)}
+  .lookbtn{height:64px;padding:6px}
+  .lookband{height:72px}
+  .tag-none{justify-self:start;text-align:left;max-width:none;padding-left:6px}
+  .refrain__q{font-size:22px;line-height:30px}
+  .anat__name{font-size:18px;line-height:24px}
+  .docs{grid-template-columns:1fr}
+}
+
+.atabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;border-bottom:3px solid var(--brown)}
+.atab{min-height:52px;padding:10px 20px;border:3px solid var(--brown);border-bottom:0;border-radius:0;background:#fff8eb;color:var(--ink);font:600 19px/24px "Afacad Flux",sans-serif;cursor:pointer;margin-bottom:-3px}
+.atab[aria-selected="true"]{background:var(--brown);color:var(--cream2)}
+.atab:hover{border-color:var(--burnt)}
+.anat,.anat+.anat{margin-top:0;padding-top:24px;border-top:0}
+.anat__head{margin-bottom:20px}
+.anat__head p{font-size:18px;line-height:28px;color:var(--ink)}
+.anat__frame{height:min(1180px,calc(100vh - 140px));min-height:560px;overflow-y:auto;overscroll-behavior:auto;background:#e2dbd2;border:3px solid var(--brown);border-radius:0;padding:24px 24px 32px}
+.anat__frame:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+.anat__inner{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.anat__mail{grid-template-columns:40px 400px}
+.anat__fig{display:block}
+@media (max-width:899px){
+  .anat__inner{display:block}
+  .anat__mail{grid-template-columns:30px minmax(0,1fr)}
+  .anat__frame{height:min(78vh,720px);min-height:420px;padding:12px 12px 20px 4px}
+  .anat__labs{margin:20px 0 0}
+  .anat__img{box-shadow:4px 4px 0 var(--brown)}
+}
+@media (max-width:767px){
+  .atab{flex:1 1 0;padding:8px 10px;font-size:16px;line-height:20px}
+}
+
+#builder-sec .wrap--wide{max-width:none;padding:0 clamp(12px,2.5vw,40px)}
+#builder-sec .wrap--wide>.eyebrow,#builder-sec .wrap--wide>.tilt,#builder-sec .wrap--wide>.prose,#builder-sec .wrap--wide>.tryit{max-width:1520px;margin-left:auto;margin-right:auto}
+#builder-sec .wrap--wide>.tilt{display:block}
+#builder-sec .builder{max-width:1520px;margin:24px auto 0;padding:40px;--col:480px;border-radius:0}
+.bstep{min-height:68px;padding:10px 16px;font-size:22px;line-height:26px;gap:12px;border-width:3px}
+.bstep__n{width:34px;height:34px;font-size:16px}
+.bstep__help{font-size:15px;line-height:22px}
+.tswitch{gap:10px}
+.tbtn{min-height:76px;padding:10px 16px;border-width:3px}
+.tbtn__v{font-size:24px;line-height:28px}
+.tbtn__s{font-size:15px;line-height:20px}
+.lbtn{min-height:56px}
+.lbtn__a{font-size:18px;line-height:22px}
+.stack__h{font-size:30px;line-height:36px}
+@media (max-width:1100px){#builder-sec .builder{padding:24px}}
+@media (max-width:767px){
+  #builder-sec .builder{padding:10px;border-radius:0}
+  .bstep{min-height:60px;padding:6px 2px;font-size:14px;line-height:16px;border-width:2px}
+  .bstep__n{width:24px;height:24px;font-size:12px}
+  .tbtn{min-height:56px;padding:6px 10px;border-width:2px}
+  .tbtn__v{font-size:18px;line-height:22px}
+  .tbtn__s{font-size:13px;line-height:16px}
+  .stack__h{font-size:24px;line-height:30px}
+}
+.tswitch{flex:1 1 100%}
+.lswitch{flex:0 1 720px}
+.lbtn{flex:1 1 160px}
+
+.anat__fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start}
+.anat__frame{width:max-content;max-width:100%}
+.anat__mail{grid-template-columns:40px 400px}
+.anat__labs{list-style:none;margin:0;display:grid;gap:4px;position:sticky;top:96px}
+.anat__lab,.anat__fig.is-placed .anat__lab{position:static;display:block;padding:0;border:0}
+.anat__btn{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;min-height:44px;padding:8px 12px;text-align:left;background:transparent;border:2px solid transparent;border-radius:0;cursor:pointer;color:var(--ink);font:inherit}
+.anat__btn:hover{background:#f3eee7;border-color:#cfc6ba}
+.anat__btn[aria-current="true"]{background:#fff;border-color:var(--brown);box-shadow:4px 4px 0 var(--brown)}
+.anat__btn[aria-current="true"] .anat__n{background:var(--gold);color:var(--ink)}
+.anat__txt{display:block}
+.anat__name{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:600 18px/24px "Afacad Flux",sans-serif;color:var(--brown)}
+.anat__cat{display:flex}
+.anat__p,.anat__ph{display:none}
+.anat__btn[aria-current="true"] .anat__p,.anat__btn[aria-current="true"] .anat__ph{display:block}
+.anat__lead{display:none}
+@media (max-width:899px){
+  .anat__fig{grid-template-columns:1fr;gap:20px}
+  .anat__frame{width:auto}
+  .anat__mail{grid-template-columns:30px minmax(0,1fr)}
+  .anat__labs{position:static}
+  .anat__p,.anat__ph{display:block}
+  .anat__btn{border-color:transparent;border-top:1px solid #cfc6ba;border-radius:0;padding:10px 4px}
+  .anat__btn[aria-current="true"]{border-radius:0}
+}
+
+.atabs{border-bottom:0;align-items:flex-end;gap:6px;position:relative;z-index:1;margin-top:40px}
+.atab{min-height:48px;background:#d6d0c8;color:var(--ink);border:3px solid var(--brown);border-bottom:0;border-radius:0;margin-bottom:0}
+.atab:hover{background:#e4dfd8;border-color:var(--brown)}
+.atab[aria-selected="true"]{background:#fff;color:var(--ink);min-height:56px;margin-bottom:-3px;padding-bottom:13px}
+.atab[aria-selected="true"]:hover{background:#fff}
+.atab:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+.anat{background:#fff;border:3px solid var(--brown);border-radius:0;padding:24px 24px 28px;position:relative;z-index:0}
+.anat,.anat+.anat{margin-top:0;padding-top:24px}
+.anat[hidden]{display:none}
+@media (max-width:767px){
+  .atab{min-height:52px}
+  .atab[aria-selected="true"]{min-height:60px}
+  .anat{padding:16px 12px 20px;border-radius:0}
+}
+
+.tipgroup{display:grid;gap:10px;padding:12px;background:#efe7d6;border:2px solid #c9bba4;border-radius:0}
+.tipgroup .note{box-shadow:none}
+.note{margin:0}
+.mod__notes{display:grid;gap:8px;background:none;border:0;padding:0}
+.el{background:#f6f2ec;border-color:#d8cfc2}
+.el--opt{background:#fbf9f5}
+.els--one .el{background:transparent;border:0;padding:0}
+.spec>.tipgroup,.spec>.note{margin-bottom:12px}
+.spec__f .tipgroup,.spec__f .note,.el .note,.el .tipgroup{margin-top:8px}
+
+.rd .hero__title{margin-bottom:40px}
+.rd__grid{display:grid;grid-template-columns:6fr 5fr;gap:0}
+.rd__col{padding:0 48px 0 0}
+.rd__col+.rd__col{padding:0 0 0 48px;border-left:2px solid var(--brown)}
+.rd__dec{margin:40px 0;padding:32px 0;border-top:2px solid var(--brown);border-bottom:2px solid var(--brown)}
+.rdec3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.rdec3__i{position:relative;padding:32px 24px 24px;border:2px solid var(--brown);box-shadow:5px 5px 0 var(--brown);color:var(--ink)}
+.rdec3__i--lemon{background:var(--lemon)}.rdec3__i--cream{background:#fff8eb}.rdec3__i--coral{background:var(--coral)}
+.rdec3__n{position:absolute;top:-18px;left:20px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font:900 19px/1 "Afacad Flux",sans-serif}
+.rdec3__q{font-size:26px;line-height:34px;margin-bottom:10px}
+.rdec3__l{font:600 17px/26px "Sarabun",sans-serif}
+.rd__grid--end .rd__col--role{display:flex;flex-direction:column;gap:8px}
+.role__line--dark{margin-top:4px;color:var(--burnt);color:#8a3c00}
+.rd__role{font:400 21px/32px "Sarabun",sans-serif;color:var(--ink)}
+
+.htabs{margin-top:16px;display:flex;flex-wrap:wrap}
+.htab{display:inline-flex;align-items:center;gap:10px}
+.htab__n{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 14px/1 "Afacad Flux",sans-serif}
+.htab[aria-selected="true"] .htab__n{background:var(--gold)}
+.hpanels{background:#fff;border:3px solid var(--brown);border-radius:0;padding:32px;position:relative;z-index:0}
+.hpanel{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.hpanel[hidden]{display:none}
+.how__text .sub-h{margin:0 0 16px}
+.how__text p{font-size:19px;line-height:30px;color:var(--ink)}
+.how__text p+p{margin-top:14px}
+.how__research{padding-top:14px;border-top:2px dashed #b9a694}
+.how__research a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+.how__demo{margin:0;background:#f3efe8;border-radius:0;padding:20px}
+.how__cap{margin-top:14px;font:600 15px/22px "Afacad Flux",sans-serif;color:#5c4334}
+.tdswitch,.lkswitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tdbtn{min-height:56px;padding:6px 12px;border:2px solid var(--brown);border-radius:0;background:#fff;color:var(--ink);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.tdbtn__v{font:600 18px/22px "Afacad Flux",sans-serif}.tdbtn__s{font:600 13px/16px "Sarabun",sans-serif}
+.tdbtn[aria-pressed="true"]{background:var(--brown);color:var(--cream2)}
+.mini__h{margin:16px 0 8px;font:600 18px/24px "Afacad Flux",sans-serif;color:var(--brown)}
+.mini{list-style:none;display:grid;gap:6px}
+.mini__i{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:6px 10px;background:var(--fill);border:2px solid var(--edge);border-left-width:8px;border-radius:0;font:600 15px/20px "Afacad Flux",sans-serif;color:var(--ink)}
+.mini__i.is-shared{box-shadow:inset 0 0 0 2px #fff}
+.mini__c{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:flex-end}
+.mini__c .ccat{font-size:13px}
+.mini__c--none{font:italic 500 13px/18px "Sarabun",sans-serif;color:#4d4038}
+.sdemo2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slot__where{font:600 14px/20px "Afacad Flux",sans-serif;letter-spacing:.04em;color:#5c4334;margin-bottom:6px}
+.slot .mod,.rdemo .mod{display:flex;flex-direction:column;gap:8px}
+.mod__open--static{cursor:default}
+.mod__cat--static{cursor:default;padding-right:12px}
+.mod__cat--static::after{display:none}
+.slot .catmenu,.rdemo .catmenu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot .catopt{font-size:14px;min-height:36px}
+.cdefs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;padding:12px;background:#e6ded1;border-radius:0}
+.cdef{padding:10px 12px;background:#fff;border:2px solid transparent;border-left:6px solid var(--edge);border-radius:0;transition:background .2s}
+.cdef.is-on{background:var(--soft);border-color:var(--edge)}
+.cdef__n .ccat{font-size:15px}
+.cdef__d{margin-top:2px;font-size:14px;line-height:20px;color:var(--ink)}
+.spec--demo{border-width:3px}
+.lkbtn{height:72px;padding:8px;background:#082f2c;border:3px solid #082f2c;border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lkbtn img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.lkbtn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--brown)}
+#demo-look .tmail{max-width:360px;margin:16px auto 0;transition:background .3s}
+#demo-look .tmail__mast{height:96px}
+#demo-look .tmail__mast img{height:72px}
+#demo-look .tmail__pic{height:120px}
+.tmail--epic{--dk:#1c1446;--acc:#c79a2b;--pic:#b9a7ef}
+
+.awf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start;margin-top:32px}
+.awf__frame{width:432px;max-width:100%;height:min(1120px,calc(100vh - 140px));min-height:520px;overflow-y:auto;background:#e2dbd2;border:3px solid var(--brown);border-radius:0;padding:16px}
+.awf__frame:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+.asecs{list-style:none;display:flex;flex-direction:column;width:400px;max-width:100%;margin:0 auto;background:#fff;box-shadow:6px 6px 0 var(--brown)}
+.asec{position:relative;width:100%;overflow:hidden;cursor:pointer;outline:0}
+.asec__n{position:absolute;top:8px;left:8px;z-index:3;width:26px;height:26px;border-radius:50%;background:var(--brown);color:var(--gold);display:flex;align-items:center;justify-content:center;font:800 13px/1 "Afacad Flux",sans-serif}
+.asec.is-current::after{content:"";position:absolute;inset:0;z-index:2;border:4px solid var(--gold);box-shadow:inset 0 0 0 2px var(--brown);pointer-events:none}
+.asec__wire,.asec__real{position:absolute;inset:0}
+.asec__real[hidden]{display:none}
+.asec__real img{display:block;width:100%;height:100%}
+.asec.is-filled .asec__wire{display:none}
+.asec.is-filled .asec__real{animation:pop .3s ease-out}
+.wf2{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:40px 24px 20px;background:#f2efea;border-bottom:2px dashed #c9c0b4}
+.wf2 b{font:600 11px/14px "Afacad Flux",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#4c453c}
+.wf2__img{flex:3 1 80px;min-height:56px;display:flex;align-items:center;justify-content:center;background:#ddd6cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23e6e0d7'/%3E%3Crect width='8' height='8' fill='%23d6cfc4'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23d6cfc4'/%3E%3C/svg%3E");border:2px solid #b9a694}
+.wf2__img--logo{flex:0 0 64px;width:50%;align-self:center;border-radius:50%}
+.wf2__img--band{flex:0 0 120px}
+.wf2__head{flex:0 0 auto;padding:10px;background:#cfc6ba;border:2px solid #b9a694}
+.wf2__copy,.wf2__group{flex:1 1 60px;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:2px solid #cfc6ba}
+.wf2__copy i,.wf2__group i{display:block;height:8px;background:#ddd6cc}
+.wf2__copy i:last-child{width:60%}
+.wf2__group{border-style:solid;background:#ebe6de}
+.wf2__cta{flex:0 0 auto;align-self:center;padding:8px 24px;border:2px solid #8f8278;border-radius:0;background:#fff}
+.wf2 .is-opt{border-style:dashed}
+.wf2__bar{flex:0 0 40px;background:#cfc6ba}
+.wf2__line{flex:0 0 10px;background:#d6cfc4}
+.wf2__line--s{width:60%}
+.wf2__row{flex:0 0 48px;display:flex;justify-content:space-around;align-items:center}
+.wf2__row i{width:40px;height:40px;border-radius:50%;background:#d6cfc4}
+.wf2--mast,.wf2--foot{justify-content:center}
+.awf__cap{display:none;margin-top:16px;font:600 16px/24px "Afacad Flux",sans-serif;color:var(--brown);max-width:432px}
+#anatomy.is-done .awf__cap{display:block}
+.awf__side{position:sticky;top:96px;display:grid;gap:16px;max-width:620px}
+.adots{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.adot{width:40px;height:40px;border-radius:50%;border:2px solid var(--brown);background:#fff;color:var(--ink);font:800 15px/1 "Afacad Flux",sans-serif;cursor:pointer}
+.adot.is-filled{background:var(--brown);color:var(--gold)}
+.adot[aria-current="step"]{box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--brown)}
+.adesc{background:#fff;border:3px solid var(--brown);border-radius:0;padding:24px;color:var(--ink)}
+.adesc[hidden]{display:none}
+.adesc__step{font:600 13px/18px "Afacad Flux",sans-serif;letter-spacing:.08em;color:#6b4532}
+.adesc__name{font:800 26px/32px "Afacad Flux",sans-serif;color:var(--brown);display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 6px}
+.adesc__cat{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+.adesc__p{font-size:18px;line-height:28px}
+.adesc__k{list-style:none;display:grid;gap:6px;margin-top:14px;padding:12px;background:#f3efe8;border-radius:0}
+.adesc__k li{padding:6px 10px;background:#fff;border-left:4px solid var(--edge,#9c8775);border-radius:0;font-size:15px;line-height:22px}
+.adesc__ph{margin-top:10px;font:italic 400 15px/22px "Sarabun",sans-serif;color:#5a4e46;padding-left:10px;border-left:3px solid #b9a694}
+.adesc__acts{display:flex;flex-wrap:wrap;gap:10px}
+.abtn{min-height:48px;padding:8px 20px;border:2px solid var(--brown);border-radius:0;background:#fff;color:var(--ink);font:600 17px/22px "Afacad Flux",sans-serif;cursor:pointer}
+.abtn--main{background:var(--brown);color:var(--cream2)}
+.abtn--main[disabled]{background:#cfc6ba;border-color:#9c8775;color:#3b302a;cursor:not-allowed}
+.abtn--quiet{border-style:dashed}
+.abtn:hover:not([disabled]){border-color:var(--burnt)}
+
+#builder-sec .builder{padding:32px}
+.tinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px;margin:20px 0 28px;color:var(--ink)}
+.tinfo .spec__f{margin-top:0}
+.spec__f--why .spec__l{color:#8a3c00}
+.ltabs{margin-top:0}
+.ltab{font-size:18px}
+.bpanel{background:#fff;border:3px solid var(--brown);border-radius:0;padding:28px;position:relative;z-index:0;color:var(--ink)}
+.bpanel--solo{border-radius:0}
+.pblock{max-width:860px;margin-bottom:20px;padding-bottom:20px;border-bottom:2px solid #e2dcd3}
+.pblock__name{font:800 30px/36px "Afacad Flux",sans-serif;color:var(--brown)}
+.pblock__name:focus{outline:none}
+.pblock__tag{margin-top:4px;font:600 15px/22px "Afacad Flux",sans-serif;letter-spacing:.04em;color:var(--teal)}
+.pblock__p{margin-top:8px;font-size:18px;line-height:28px}
+.pblock__time{margin-top:8px;font:600 15px/22px "Sarabun",sans-serif;color:#4c3d33}
+.btips{margin-bottom:20px}
+.btips .tipgroup{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.notes{margin:0 0 12px}
+#builder-sec .bwork--wide{grid-template-columns:var(--col) minmax(0,1fr)}
+.bwork__sticky .spec{margin:0}
+
+.library{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:16px}
+.library--rows{grid-template-columns:1fr;margin-top:48px}
+.shelf__head{margin-bottom:16px}
+.shelf__t{font:800 26px/32px "Afacad Flux",sans-serif;color:var(--brown)}
+.shelf__l{font-size:17px;line-height:26px;color:#4c3d33}
+.books{list-style:none;display:grid;gap:20px;padding:20px;background:#efe2c9;border-radius:0;border-bottom:10px solid var(--brown)}
+.shelf--one .books{padding:0;background:none;border-radius:0;border-bottom:0}
+.shelf--few .books{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelf--big .books{grid-template-columns:repeat(4,minmax(0,1fr));padding:24px}
+.book__a{display:flex;flex-direction:column;height:100%;background:#fff;border:2px solid var(--brown);border-radius:0;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--brown);transition:transform .15s,box-shadow .15s}
+.book__a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--burnt)}
+.book__a:hover .book__t{text-decoration:underline;text-underline-offset:4px}
+.book__thumb{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid var(--brown);background:#2f1f16}
+.book__thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.book__body{display:flex;flex-direction:column;gap:8px;padding:16px}
+.book__t{font:800 21px/26px "Afacad Flux",sans-serif;color:var(--brown)}
+.book__f{font-size:15px;line-height:22px}
+.book__in{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.book__in span{padding:2px 8px;background:#f3efe8;border-radius:0;font:600 13px/20px "Afacad Flux",sans-serif;color:#4c3d33}
+@media (max-width:1100px){
+  .hpanel{grid-template-columns:1fr;gap:28px}
+  .shelf--big .books{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rdec3{grid-template-columns:1fr}
+}
+@media (max-width:899px){
+  .awf{grid-template-columns:1fr;gap:16px}
+  .awf__frame{width:auto;height:min(56vh,560px);min-height:360px;padding:8px}
+  .asecs{width:100%}
+  .awf__side{position:static}
+  .library{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .rd__grid{grid-template-columns:1fr}
+  .rd__col,.rd__col+.rd__col{padding:0 0 20px;border-left:0}
+  .rd__col+.rd__col{padding-top:20px;border-top:2px solid var(--brown)}
+  .rd__dec{margin:12px 0 24px;padding:20px 0}
+  .rdec3{gap:24px;margin-top:20px}
+  .rdec3__i{padding:26px 18px 16px}
+  .rdec3__q{font-size:22px;line-height:30px}
+  .rd__role{font-size:19px;line-height:30px}
+  .htab{flex:1 1 30%;padding:8px 6px;font-size:15px;gap:6px;justify-content:center}
+  .htab__n{width:22px;height:22px;font-size:12px}
+  .hpanels{padding:16px;border-radius:0}
+  .how__demo{padding:12px}
+  .sdemo2,.cdefs{grid-template-columns:1fr}
+  .tdswitch{grid-template-columns:1fr 1fr 1fr}
+  .tdbtn{padding:6px 8px}.tdbtn__v{font-size:15px}.tdbtn__s{font-size:12px}
+  .mini__i{flex-direction:column;align-items:flex-start}
+  .mini__c{justify-content:flex-start}
+  .awf__frame{height:52vh}
+  .adesc{padding:16px}
+  .adesc__name{font-size:22px;line-height:28px}
+  .adot{width:32px;height:32px;font-size:13px}
+  .abtn{flex:1 1 auto;padding:8px 14px;font-size:15px}
+  #builder-sec .builder{padding:10px}
+  .bpanel{padding:14px;border-radius:0}
+  .ltab{flex:1 1 0;padding:8px 6px;font-size:14px;line-height:18px}
+  .pblock__name{font-size:24px;line-height:30px}
+  .btips .tipgroup{grid-template-columns:1fr}
+  .shelf--few .books,.shelf--big .books{grid-template-columns:1fr;padding:14px}
+}
+
+.cdefs{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.slot .mod__tile,.rdemo .mod__tile{grid-template-columns:1fr}
+.slot .mod__cat,.rdemo .mod__cat{min-width:0;width:100%}
+@media (max-width:1100px){.cdefs{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.cdefs{grid-template-columns:1fr}}
+.awf__frame{position:relative}
+.btips .tipgroup{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+@media (max-width:767px){
+  .htabs{flex-wrap:nowrap;gap:3px}
+  .htab{flex:1 1 0;flex-direction:column;gap:2px;min-height:60px;padding:6px 2px;font-size:12px;line-height:14px;border-width:2px}
+  .htab[aria-selected="true"]{min-height:64px}
+  .hpanels{border-width:2px}
+}
+
+.learn-more{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:16px 18px 16px 14px;border:2px solid var(--ink);border-radius:0;
+  background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--ink);text-decoration:none;font-size:15px;line-height:22px;transition:transform .15s,box-shadow .15s}
+.learn-more__i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brown);color:var(--gold)}
+.learn-more__i svg{width:18px;height:18px}
+.learn-more__b{display:grid;gap:6px;align-content:start}
+.learn-more__k{font:600 13px/16px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a3c00}
+.learn-more__h{font:600 19px/24px "Afacad Flux",sans-serif;color:var(--brown)}
+.learn-more__p{color:var(--ink)}
+.learn-more__go{display:inline-flex;align-items:center;gap:8px;margin-top:2px;font:600 15px/20px "Afacad Flux",sans-serif;color:var(--brown)}
+.learn-more__go svg{width:18px;height:18px;transition:transform .15s}
+a.learn-more:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--burnt)}
+a.learn-more:hover .learn-more__h{text-decoration:underline;text-underline-offset:3px}
+a.learn-more:hover .learn-more__go svg{transform:translateX(3px)}
+a.learn-more:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+@media (prefers-reduced-motion:reduce){.learn-more,.learn-more__go svg{transition:none}}
+
+.hero6{padding-bottom:96px}
+.hero6 .hero__title{margin-bottom:40px}
+.hero6__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.hero6__cards{display:grid;gap:20px}
+.hcard{padding:24px 28px;border:2px solid var(--brown);border-radius:0;box-shadow:6px 6px 0 var(--brown);color:var(--ink)}
+.hcard--challenge{background:#fff8eb}
+.hcard--solution{background:var(--lemon)}
+.hcard__k{display:flex;align-items:center;gap:10px;font:600 15px/24px "Afacad Flux",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a3c00;margin-bottom:8px}
+.hcard__k::before{content:"";width:24px;height:4px;background:var(--coral);flex:none}
+.hcard__t{font:400 20px/30px "Sarabun",sans-serif}
+.hero6__q{margin:0;max-width:none}
+
+.eyn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--brown);color:var(--gold);font:900 14px/1 "Afacad Flux",sans-serif;letter-spacing:0;margin-right:2px}
+.band--deep .eyn{background:var(--gold);color:var(--ink)}
+.sec__intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start;margin-bottom:40px}
+.decide6{display:grid;gap:8px;padding:20px 24px;border:2px solid var(--brown);box-shadow:5px 5px 0 var(--brown);color:var(--ink)}
+.decide6 .pq{font-size:24px;line-height:32px}
+.decide6__l{font:400 16px/24px "Sarabun",sans-serif}
+.decide6--lemon{background:var(--lemon)}.decide6--cream{background:#fff8eb}.decide6--coral{background:var(--coral)}
+.band--deep .decide6{box-shadow:5px 5px 0 #082f2c;border-color:#082f2c}
+
+.s1__top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:40px}
+.s1__top .tilt{margin-bottom:16px}
+.s1__lm .learn-more{max-width:460px}
+.etabs{display:flex;flex-wrap:wrap}
+.epanels{background:#fff;border:3px solid var(--brown);border-radius:0;padding:32px;position:relative;z-index:0;color:var(--ink)}
+.epanel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.epanel[hidden]{display:none}
+.ep__name{font:800 28px/34px "Afacad Flux",sans-serif;color:var(--brown)}
+.ep__sum{margin-top:6px;font-size:18px;line-height:28px}
+.ep__dl{display:grid;gap:14px;margin-top:20px}
+.ep__dl dt{font:600 14px/20px "Afacad Flux",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a3c00}
+.ep__dl dd{margin:2px 0 0;font-size:17px;line-height:26px}
+.ep__stack{display:grid;gap:12px;padding:20px;background:#f3efe8;border-radius:0}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#e2dbd2;border-radius:0;justify-self:start}
+.seg__b{min-height:44px;padding:6px 16px;border:0;border-radius:0;background:transparent;color:var(--ink);font:600 15px/20px "Afacad Flux",sans-serif;cursor:pointer}
+.seg__b[aria-selected="true"]{background:var(--brown);color:var(--cream2)}
+.seg__b:hover:not([aria-selected="true"]){background:#efe9e1}
+.ep__lay[hidden]{display:none}
+.ep__layh{font:600 17px/24px "Afacad Flux",sans-serif;color:var(--brown);margin-bottom:8px}
+.rstk{max-width:none;margin-top:0;gap:6px}
+.rstk .mod__tile{min-height:48px;padding:6px 10px;grid-template-columns:minmax(0,1fr) auto}
+.rstk .mod__name{font-size:16px}
+.rstk__chips{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:flex-end;min-width:0;padding:4px 10px;min-height:0;border-width:2px}
+.rstk__chips .ccat{font-size:14px}
+.ep__cap{margin-top:10px;font:600 15px/22px "Afacad Flux",sans-serif;color:#5c4334}
+
+.slcs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px;background:#ddd3c6;border-radius:0}
+.slc{display:flex;flex-direction:column;gap:6px;padding:18px;background:#fff;border:2px solid var(--edge);border-top-width:10px;border-radius:0;color:var(--ink)}
+.slc__n{display:flex;align-items:center;gap:10px;font:800 22px/28px "Afacad Flux",sans-serif;color:var(--ink)}
+.slc__n .sw{width:14px;height:14px;background:var(--edge)}
+.slc__d{font-size:15px;line-height:22px}
+.slc__k{margin-top:6px;font:600 12px/16px "Afacad Flux",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5c4334}
+.slc__ex{padding-left:18px;font-size:14px;line-height:20px}
+.slc__o{padding:8px 10px;background:var(--soft);border-radius:0;font:400 15px/22px "Sarabun",sans-serif}
+
+#blueprints .builder6,#s3 .builder6{max-width:1520px;margin:0 auto;padding:32px;--col:480px}
+#s3 .wrap--wide>.eyebrow,#s3 .wrap--wide>.tilt,#s3 .wrap--wide>.sec__intro{max-width:1520px;margin-left:auto;margin-right:auto}
+.b6head{margin-bottom:20px}
+.b6head__t{font:800 28px/34px "Afacad Flux",sans-serif;color:var(--brown);margin-bottom:12px}
+.b6head__t:focus{outline:none}
+.b6tips .tipgroup{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.accs{display:grid;gap:8px}
+.accs--one{display:block}
+.acc{background:var(--lemon);border:2px solid var(--ink);border-radius:0;color:var(--ink)}
+.acc__b{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:48px;padding:12px 14px;background:transparent;border:0;border-radius:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.acc__h{display:grid;gap:2px}
+.acc__t{font:600 15px/22px "Sarabun",sans-serif}
+.acc__c{width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);justify-self:center;transition:transform .2s}
+.acc__b[aria-expanded="true"] .acc__c{transform:rotate(-135deg)}
+.acc__b:hover .acc__t{text-decoration:underline;text-underline-offset:3px}
+.acc__p{padding:0 16px 14px 58px;font-size:15px;line-height:22px}
+.acc__p p+p{margin-top:6px}
+.acc__p[hidden]{display:none}
+.spec .accs,.spec__f .accs,.el .accs{margin:8px 0 12px}
+@media (prefers-reduced-motion:reduce){.acc__c{transition:none}}
+
+.look{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}
+.look__pick{position:sticky;top:96px}
+.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;background:#efe2c9;border-radius:0}
+.pass{display:grid;gap:6px;padding:10px;background:#fff;border:3px solid transparent;border-radius:0;cursor:pointer;text-align:center;color:var(--ink)}
+.pass img{display:block;width:100%;height:auto}
+.pass__n{font:600 14px/20px "Afacad Flux",sans-serif}
+.pass:hover{border-color:#cfc6ba}
+.pass[aria-checked="true"]{border-color:var(--brown);box-shadow:4px 4px 0 var(--brown);background:#fffaf0}
+.pass[aria-checked="true"] .pass__n::before{content:"";display:inline-block;width:6px;height:11px;margin-right:8px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.look__cap{margin-top:12px;font:600 15px/22px "Afacad Flux",sans-serif;color:#5c4334}
+.ex{max-width:440px;margin:0 auto;background:#fff;border:3px solid var(--brown);box-shadow:8px 8px 0 var(--brown);color:#2f2a26;transition:background-color .3s}
+.ex__mast{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 16px;background:var(--pd);color:var(--pl);transition:background-color .3s,color .3s}
+.ex__globe{width:44px;height:auto}
+.ex__title{font:900 26px/30px "Afacad Flux",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.ex__img{position:relative;overflow:hidden;aspect-ratio:16/9}
+.ex__img--43{aspect-ratio:4/3;border-radius:0}
+.ex__art{position:absolute;inset:0;width:100%;height:100%}
+.ex__art *{transition:fill .3s}
+.ex__body{display:grid;gap:10px;padding:20px 24px 24px}
+.ex__h{font:800 24px/30px "Afacad Flux",sans-serif;color:var(--pd)}
+.ex__p{font-size:16px;line-height:24px}
+.ex__cta{justify-self:center;padding:10px 28px;border-radius:0;background:var(--pb);color:var(--pi);font:600 16px/20px "Afacad Flux",sans-serif;transition:background-color .3s}
+.ex__two{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px 24px;background:var(--psoft);transition:background-color .3s}
+.ex__card{display:grid;gap:8px}
+.ex__ch{font:600 15px/20px "Afacad Flux",sans-serif;color:var(--pd)}
+.ex__foot{padding:16px 24px;background:#2f2a26;color:#f3efe8;font-size:13px;line-height:20px;text-align:center;border-top:6px solid var(--pb)}
+@media (prefers-reduced-motion:reduce){.ex,.ex *{transition:none!important}}
+
+.abar{position:sticky;top:72px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:24px 0 16px;padding:10px 14px;background:#fff;border:2px solid var(--brown);border-radius:0;box-shadow:4px 4px 0 var(--brown)}
+.abar .adots{list-style:none;display:flex;gap:4px;flex-wrap:wrap}
+.abar .adot{width:28px;height:28px;border-radius:50%;border:2px solid var(--brown);display:flex;align-items:center;justify-content:center;font:800 12px/1 "Afacad Flux",sans-serif;background:#fff;color:var(--ink)}
+.abar .adot.is-filled{background:var(--brown);color:var(--gold)}
+.abar__n{font:600 16px/20px "Afacad Flux",sans-serif;color:var(--brown);margin-right:auto}
+.arows{list-style:none;display:grid;gap:0}
+.arow{display:grid;grid-template-columns:440px minmax(0,1fr);gap:40px;align-items:stretch}
+.arow .asec{width:440px;cursor:default;background:#fff;border-left:3px solid var(--brown);border-right:3px solid var(--brown)}
+.arow:first-child .asec{border-top:3px solid var(--brown)}
+.arow:last-child .asec{border-bottom:3px solid var(--brown)}
+.arow__info{position:relative}
+.arow .adesc{position:sticky;top:150px;margin:16px 0;max-width:600px}
+.arow.is-filled .adesc{background:#fbf8f3}
+.aadd{margin-top:14px}
+.aadd[disabled]{background:#cfc6ba;border-color:#9c8775;color:#3b302a;cursor:not-allowed}
+.arow.is-filled .asec__wire{display:none}
+#anatomy .awf__cap{display:none;margin-top:16px;max-width:440px}
+#anatomy.is-done .awf__cap{display:block}
+
+.dintro{max-width:760px;margin-bottom:40px;padding:24px 28px;background:#fff;border:2px solid var(--brown);border-radius:0;box-shadow:5px 5px 0 var(--brown)}
+.dintro__t{font:400 21px/32px "Sarabun",sans-serif;color:var(--ink)}
+.dintro .role__line{margin-top:12px;color:#8a3c00}
+.shelf--teal .books{background:#cfe5e1;border-bottom-color:var(--teal)}
+.shelf--coral .books{background:#ffd9d2;border-bottom-color:#c4523f}
+.shelf--gold .books{background:#ffe8a3;border-bottom-color:#a87a00}
+.shelf--plum .books{background:#e7d9ef;border-bottom-color:#6e3fa3}
+.shelf--one.shelf--teal .shelf__head,.shelf--one.shelf--coral .shelf__head{padding-left:12px;border-left:6px solid var(--teal)}
+.shelf--one.shelf--coral .shelf__head{border-left-color:#c4523f}
+.shelf--gold .shelf__head,.shelf--plum .shelf__head{padding-left:12px;border-left:6px solid #a87a00}
+.shelf--plum .shelf__head{border-left-color:#6e3fa3}
+
+@media (max-width:1100px){
+  .hero6__grid,.s1__top,.sec__intro,.look{grid-template-columns:1fr;gap:28px}
+  .epanel{grid-template-columns:1fr;gap:24px}
+  .slcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .look__pick{position:static}
+  .passes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arow{grid-template-columns:400px minmax(0,1fr);gap:24px}
+  .arow .asec{width:400px}
+}
+@media (max-width:767px){
+  .hero6{padding-bottom:64px}
+  .hcard{padding:18px}
+  .hcard__t{font-size:18px;line-height:28px}
+  .epanels{padding:14px;border-radius:0}
+  .etabs{flex-wrap:nowrap;gap:2px}
+  .etab{flex:1 1 0;padding:6px 2px;font-size:13px;line-height:16px;hyphens:manual;min-height:56px;text-align:center}
+  .etab[aria-selected="true"]{min-height:60px}
+  .ep__stack{padding:10px}
+  .rstk .mod__tile{grid-template-columns:1fr}
+  .rstk__chips{justify-content:flex-start}
+  .slcs{grid-template-columns:1fr;padding:10px}
+  #blueprints .builder6,#s3 .builder6{padding:10px}
+  .acc__p{padding-left:16px}
+  .passes{gap:8px;padding:8px}
+  .pass{padding:6px}
+  .pass__n{font-size:12px;line-height:16px}
+  .abar{top:60px;padding:8px 10px;gap:8px}
+  .abar .adots{display:none}
+  .arow{grid-template-columns:1fr;gap:0}
+  .arow__info{order:-1}
+  .arow .adesc{position:static;margin:20px 0 12px}
+  .arow .asec{width:100%;border-width:3px}
+  .dintro{padding:18px}
+  .dintro__t{font-size:18px;line-height:28px}
+}
+.hcard__more{margin-top:10px;padding-top:10px;border-top:2px dashed #b9a694;font:400 17px/26px "Sarabun",sans-serif;color:var(--ink)}
+.s1__intro p+p{margin-top:12px}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1520px;margin:0 auto 32px;padding:12px;background:#0b4555;border-radius:0}
+.ways__i{padding:16px;background:#fff8eb;border:2px solid #082f2c;border-radius:0;color:var(--ink)}
+.ways__i dt{font:600 18px/24px "Afacad Flux",sans-serif;color:var(--brown)}
+.ways__i dd{margin:6px 0 0;font-size:16px;line-height:24px}
+.b6intro{max-width:1520px;margin:0 auto 20px;color:var(--cream2)}
+.b6intro p+p{margin-top:8px}
+.ex__flinks{font-weight:600}
+@media (max-width:1100px){.ways{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.ways{grid-template-columns:1fr;padding:8px}}
+
+.edge{--tL:12px;--tR:12px;height:calc(var(--slant) + 52px);clip-path:polygon(0 var(--slant),100% 0,100% var(--tR),0 calc(var(--slant) + var(--tL)))}
+.band--slantR .edge{clip-path:polygon(0 0,100% var(--slant),100% calc(var(--slant) + var(--tR)),0 var(--tL))}
+
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis-weight:none}
+.pq,.tilt,.hero__title,.ep__name,.b6head__t,.slc__n,.ex__h,main h3,main h4{text-wrap:balance}
+main p,main li,main dd{text-wrap:pretty}
+
+.band--hero.hero6{background:var(--deep);color:var(--cream2)}
+.hero6 .eyebrow--hero{color:var(--gold)}
+.hero6 .spark{fill:var(--gold)}
+.hero6 .hero__title{color:var(--cream2);text-shadow:-3px -3px 0 var(--coral)}
+.hero6 .hcard{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink2)}
+
+.qcard--story,.decide6{border:3px solid var(--ink);box-shadow:12px 12px 0 -3px var(--back,var(--coral)),12px 12px 0 0 var(--ink)}
+.qcard--story{background:var(--gold);color:var(--ink);transform:rotate(-2deg);max-width:520px;margin-top:0}
+.qcard--story figcaption{color:var(--brown)}
+.decide6{--back:var(--coral);transform:rotate(-1.5deg);padding:24px 28px;align-self:center}
+.decide6--lemon{--back:var(--coral)}
+.decide6--coral{--back:var(--teal)}
+
+.band--deep .decide6,.decide6--gold{background:var(--gold);color:var(--ink);--back:var(--coral);border-color:var(--ink);box-shadow:12px 12px 0 -3px var(--back),12px 12px 0 0 var(--ink);transform:rotate(1.5deg)}
+.learn-more{border-width:3px}
+
+.accs{display:grid;gap:6px}
+.acc{background:var(--lemon);border:2px solid var(--ink);color:var(--ink)}
+.acc__b{grid-template-columns:24px minmax(0,1fr) 16px;gap:10px;align-items:center;min-height:44px;padding:6px 12px}
+.acc .note__i{width:24px;height:24px}
+.acc .note__i svg{width:16px;height:16px}
+.acc__h{font:600 16px/20px "Afacad Flux",sans-serif;letter-spacing:.01em}
+.acc__b:hover .acc__h{text-decoration:underline;text-underline-offset:3px}
+.acc__p{padding:0 12px 10px 46px;font-size:15px;line-height:22px}
+#stack-notes{max-width:760px;margin-top:4px}
+.spec>.accs{margin-top:20px}
+.spec .accs,.spec__f .accs,.el .accs{margin-bottom:0}
+
+.bwork__side{align-self:start}
+.bwork__side>.spec{margin:0}
+@media (max-width:767px){
+  .acc__p{padding-left:12px}
+  .decide6{padding:18px 20px}
+}
+
+.ways{padding:0;background:none;gap:16px}
+.ways__i{border:3px solid var(--ink)}
+.slcs{padding:0;background:none}
+@media (max-width:767px){.ways,.slcs{padding:0}}
+
+.book__thumb{background:#efe7d6}
+
+.mod.is-active .mod__tile,.bwork--wide .mod.is-open .mod__tile{box-shadow:5px 5px 0 var(--edge)}
+.mod__open:hover .mod__name{text-decoration:none}
+
+.catopt[data-refused]{border-color:var(--burnt);border-style:solid;outline:3px solid var(--burnt);outline-offset:2px}
+
+@font-face{font-family:"Sarabun";src:url("type/sarabun-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Sarabun";src:url("type/sarabun-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --blue:#1d63c9;--blue-t:#1a54a8;--blue-l:#8ec5ff;--blue-p:#dcebff;--blue-d:#12306b;--navy:#003242;
+  --coral:var(--blue-l);         
+  --edge-q:#d9cfc2;              
+}
+
+body{font:500 19px/30px "Sarabun",system-ui,sans-serif;letter-spacing:.01em}
+@media (max-width:767px){body{font-size:18px;line-height:28px}}
+.pq{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:26px;line-height:36px;letter-spacing:.01em;font-variation-settings:"opsz" 36}
+.decide6 .pq{font-size:26px;line-height:36px}
+.decide6__l{font:500 19px/28px "Sarabun",sans-serif;letter-spacing:.01em}
+.qcard figcaption{font:500 14px/20px "Sarabun",sans-serif;letter-spacing:.01em}
+.hcard__k,.ep__dl dt,.slc__k,.learn-more__k,.note__k,.mod__catlabel,.adesc__step,.spec__l,.eyebrow{font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow--step,.eyebrow--hero{font-size:14px;line-height:20px}
+.spec__l{text-transform:none;letter-spacing:.02em;font-size:14px;line-height:20px}
+.tag-opt,.el__tag{font:700 12px/14px "Sarabun",sans-serif;letter-spacing:.1em}
+.ep__cap,.look__cap,.book__in span,.slc__ex,.tag-none,.spec__meta,.el__c,.acc__p,.adesc__k li,.ccat{line-height:20px}
+.ep__cap,.look__cap,.book__in span{font:500 14px/20px "Sarabun",sans-serif}
+.acc__h{font:600 15px/20px "Sarabun",sans-serif;letter-spacing:.01em}
+
+.eyebrow--step,.hcard__k,.ep__dl dt,.learn-more__k,.dintro .role__line,.spec__f--why .spec__l{color:var(--blue-t)}
+.band--deep .eyebrow--step{color:var(--gold)}
+.spark,.spark--coral,.spark--sm{fill:var(--blue)}
+.hero6 .spark{fill:var(--gold)}
+.hcard__k::before{background:var(--blue)}
+.edge--coral{background:var(--blue-l)}.edge--brown{background:var(--blue-d)}
+.seg__b[aria-selected="true"]{background:var(--blue);color:#fff}
+.abtn--main{background:var(--blue);border-color:var(--blue);color:#fff}
+.abtn:hover:not([disabled]){border-color:var(--blue)}
+.pass[aria-checked="true"]{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue-l)}
+.learn-more__i{background:var(--blue);color:#fff}
+.abar .adot.is-filled{background:var(--blue);border-color:var(--blue);color:#fff}
+.shelf--coral .books{background:var(--blue-p);border-bottom-color:var(--blue)}
+.shelf--one.shelf--coral .shelf__head{border-left-color:var(--blue)}
+.mod.is-active .mod__tile,.bwork--wide .mod.is-open .mod__tile{box-shadow:5px 5px 0 var(--edge)}
+
+.callout,.qcard--story,.decide6,.learn-more{border:0;outline:8px solid #fff;padding:32px 28px;box-shadow:-12px -12px 0 var(--sh1,var(--blue-l)),16px 16px 0 var(--sh2,var(--navy))}
+.qcard--story{--sh1:var(--gold);--sh2:var(--blue-l);background:var(--deep);color:var(--cream2);transform:rotate(-2deg)}
+.qcard--story figcaption{color:var(--gold)}
+.decide6{transform:rotate(-2deg)}
+.decide6--lemon{background:#fef96c;color:var(--ink);--sh1:var(--blue-l);--sh2:var(--navy)}
+.band--deep .decide6,.decide6--gold{background:var(--gold);color:var(--ink);--sh1:var(--blue-l);--sh2:var(--navy);border:0;box-shadow:-12px -12px 0 var(--sh1),16px 16px 0 var(--sh2);transform:rotate(2deg)}
+.decide6--coral{background:var(--blue);color:#fff;--sh1:var(--gold);--sh2:var(--navy)}
+.learn-more{background:var(--cream);transform:rotate(2deg);padding:24px 28px;--sh1:var(--blue-l);--sh2:var(--blue)}
+a.learn-more:hover{transform:rotate(0deg);box-shadow:-12px -12px 0 var(--sh1),16px 16px 0 var(--sh2)}
+a.learn-more:focus-visible{outline:8px solid #fff;box-shadow:0 0 0 11px var(--ink),0 0 0 14px var(--gold)}
+
+.hero6 .hcard{border:0;box-shadow:8px 8px 0 var(--navy)}
+.etab{border:0!important}
+.etabs{gap:4px}
+.epanels{border:0;box-shadow:inset 0 0 0 1px var(--edge-q)}
+.etab[aria-selected="true"]{box-shadow:inset 1px 0 0 var(--edge-q),inset -1px 0 0 var(--edge-q),inset 0 1px 0 var(--edge-q)}
+.acc{border:1px solid #e6d98a}
+.note{border:1px solid #e6d98a}
+.note--warn{border-color:#f0b9a5}
+.spec{border-width:2px}
+.spec__close{border:1px solid #6f6259}
+.mod__cat{border:1px solid #6f6259}
+.mod__caret{border-color:#6f6259}
+.tag-opt,.el__tag--opt{border:1px dashed #6f6259}
+.el__tag{background:#4c3d33}
+.abtn{border:1px solid #6f6259}
+.abtn--quiet{border-style:dashed}
+.abar{border:0;box-shadow:0 0 0 1px var(--edge-q),4px 4px 0 var(--edge-q)}
+.abar .adot{border-color:#6f6259}
+.adesc{border:0;box-shadow:inset 0 0 0 1px var(--edge-q)}
+.arow .asec{border-left:2px solid #cfc6ba;border-right:2px solid #cfc6ba}
+.arow:first-child .asec{border-top:2px solid #cfc6ba}
+.arow:last-child .asec{border-bottom:2px solid #cfc6ba}
+.ex{border:0;box-shadow:0 0 0 1px var(--edge-q),8px 8px 0 var(--edge-q)}
+.book__a{border:0;box-shadow:0 0 0 1px var(--edge-q),5px 5px 0 var(--edge-q)}
+.book__a:hover{box-shadow:0 0 0 1px var(--blue-l),7px 7px 0 var(--blue-l)}
+.book__thumb{border-bottom:1px solid var(--edge-q)}
+.books{border-bottom-width:8px}
+.shelf--teal .books,.shelf--gold .books,.shelf--plum .books{border-bottom-width:8px}
+.dintro{border:0;box-shadow:0 0 0 1px var(--edge-q),6px 6px 0 var(--edge-q)}
+.ways__i{border:0}
+.slc{border-width:1px;border-top-width:10px}
+@media (max-width:767px){
+  .callout,.qcard--story,.decide6,.learn-more{padding:24px 20px;box-shadow:-8px -8px 0 var(--sh1,var(--blue-l)),12px 12px 0 var(--sh2,var(--navy))}
+  .band--deep .decide6{box-shadow:-8px -8px 0 var(--sh1),12px 12px 0 var(--sh2)}
+}
+
+.abar .adots li{display:block}
+.abar button.adot{padding:0;cursor:pointer;font:700 12px/1 "Sarabun",sans-serif}
+.abar button.adot:hover{background:var(--blue-p)}
+.abar button.adot.is-filled:hover{background:var(--blue-d)}
+.arow{scroll-margin-top:168px}
+.adesc__name:focus{outline:none}
+.adesc__name:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+
+.arow .wf2--foot{justify-content:flex-start;padding-top:32px}
+.arow .wf2--foot::after{content:"";flex:1 1 auto;margin-top:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='24'%3E%3Crect x='0' y='8' width='360' height='8' fill='%23d6cfc4'/%3E%3C/svg%3E") repeat-y 0 0/100% 24px}
+
+.arow .asec{aspect-ratio:auto}
+.arow .asec__wire,.arow .asec__real{position:relative;inset:auto;aspect-ratio:var(--ar)}
+.arow .asec__real img{height:100%;object-fit:cover}
+.catmenu{border:1px solid var(--edge-q)}
+
+.slc__d,.book__f,.learn-more__p,.adesc__ph,.slc__o,.ccat--none,.adesc__cat .ccat--none{font-size:14px;line-height:20px}
+.tag-opt,.el__tag,.el__tag--opt{line-height:16px}
+.ex__flinks{line-height:18px}
+.acc__p,.acc__p p,.note__b p,.spec__meta,.spec__meta span,.ex__ch{font-size:15px;line-height:20px}
+.ex__foot,.ex__foot p{line-height:18px}
+.abtn{line-height:20px}
+
+.edge--blue{background:var(--blue)}
+
+.bp__intro{max-width:760px}
+.bp__intro p+p{margin-top:12px}
+#blueprints .builder6{background:#fff;box-shadow:0 0 0 1px var(--edge-q)}
+
+.ep__res{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge-q)}
+.ep__resk{font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-t)}
+.ep__resl{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:21px}
+.ep__resgo{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 15px/20px "Sarabun",sans-serif;color:var(--blue-t);text-decoration:underline;text-underline-offset:3px}
+.ep__resgo svg{width:18px;height:18px;transition:transform .15s}
+.ep__resgo:hover svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.ep__resgo svg{transition:none}}
+
+.dcs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:8px 0 48px}
+.dc{padding-top:16px;border-top:6px solid var(--blue)}
+.dc__q{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:26px;line-height:36px;letter-spacing:.01em;color:var(--ink);text-wrap:balance}
+.dc__l{margin-top:8px;font:500 19px/28px "Sarabun",sans-serif;color:var(--brown)}
+.oc{max-width:860px;margin-bottom:72px}
+.oc__k{font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-t)}
+.oc__t{margin-top:8px;font:800 32px/40px "Afacad Flux",sans-serif;color:var(--brown);text-wrap:balance}
+.oc__facts{list-style:none;margin-top:16px;display:grid;gap:8px}
+.oc__facts li{position:relative;padding-left:24px;font:500 19px/28px "Sarabun",sans-serif;color:var(--ink)}
+.oc__facts li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;background:var(--blue)}
+.oc .role__line{margin-top:16px;font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-t)}
+.dlv__eye{margin-top:0}
+@media (max-width:1100px){.dcs{grid-template-columns:1fr;gap:24px}}
+@media (max-width:767px){.oc__t{font-size:26px;line-height:32px}.dc__q{font-size:24px;line-height:32px}}
+.mod__catlabel{font:700 11px/14px "Sarabun",sans-serif;letter-spacing:.08em}
+.el__tag--opt{background:#fff;color:var(--ink)}
+.note{box-shadow:none}
+.note--warn{box-shadow:6px 6px 0 #f0b9a5}
+
+.aadd.aadd--back{background:#fff;color:var(--blue-t);border:1px solid var(--blue)}
+.aadd.aadd--back:hover{background:var(--blue-p)}
+
+.oc__facts{list-style:square;padding-left:22px}
+.oc__facts li{padding-left:2px}
+.oc__facts li::before{content:none}
+.oc__facts li::marker{color:var(--blue)}
+
+.etabs__sub{display:flex;align-items:flex-end;gap:4px;overflow:hidden;max-width:0;opacity:0;visibility:hidden;margin-left:-4px;
+  transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .2s ease,visibility 0s linear .4s,margin .4s}
+.etabs__sub.is-open{max-width:640px;opacity:1;visibility:visible;margin-left:0;transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .25s ease .1s,visibility 0s,margin .4s}
+.etabs__sub::before{content:"";align-self:center;width:14px;height:2px;margin:0 2px 0 -2px;background:var(--blue);flex:none}
+.etab.etab--sub{min-height:38px;padding:6px 12px;font:600 15px/20px "Afacad Flux",sans-serif;white-space:nowrap;background:#e2dbd2}
+.etab.etab--sub:hover{background:#ece6de}
+.etab.etab--sub[aria-selected="true"]{min-height:44px;padding-bottom:9px;background:#fff;margin-bottom:-3px}
+.etab.is-parent{background:#f3efe8;box-shadow:inset 0 3px 0 var(--blue);min-height:53px}
+.ep__fam{font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-t);margin-bottom:6px}
+.ep__resh{margin-top:12px;font:700 15px/20px "Sarabun",sans-serif;color:var(--ink)}
+.ep__resh + .ep__resl{margin-top:4px}
+
+.c3{display:grid;gap:12px;padding:24px;background:#f3efe8}
+.c3__kick{font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-t)}
+.c3__h{font:700 22px/28px "Afacad Flux",sans-serif;color:var(--ink)}
+.c3__h--2{margin-top:8px}
+.c3__l{margin:0;padding-left:20px;display:grid;gap:4px;font-size:17px;line-height:26px}
+.c3__p{font-size:17px;line-height:26px}
+.c3__steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 0;padding:0;counter-reset:none}
+.c3__steps li{display:flex}
+.c3__step{flex:1;display:grid;grid-template-columns:auto 1fr;align-content:start;gap:2px 10px;padding:14px;border:0;background:#fff;color:var(--ink);text-align:left;cursor:pointer;box-shadow:6px 6px 0 var(--blue-l);transition:transform .15s,box-shadow .15s}
+.c3__step:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--blue)}
+.c3__step:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c3__n{grid-row:span 1;display:grid;place-items:center;width:28px;height:28px;background:var(--blue);color:#fff;font:700 15px/1 "Sarabun",sans-serif}
+.c3__name{align-self:center;font:700 17px/22px "Afacad Flux",sans-serif}
+.c3__k{grid-column:1 / -1;margin-top:8px;font:700 12px/16px "Sarabun",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-t)}
+.c3__v{grid-column:1 / -1;font-size:16px;line-height:22px}
+.c3__k + .c3__v{margin-top:0}
+.c3__step .c3__k:nth-of-type(2){margin-top:4px}
+@media (max-width:1099px){.c3__steps{grid-template-columns:1fr}}
+
+@media (max-width:1100px){
+  .etabs{flex-wrap:wrap}
+  .etabs__sub{order:9;flex:0 0 100%;margin:0;max-width:none;max-height:0;background:#fff;padding:0 8px;box-shadow:inset 1px 0 0 var(--edge-q),inset -1px 0 0 var(--edge-q);
+    transition:max-height .35s cubic-bezier(.2,.7,.2,1),opacity .2s,visibility 0s linear .35s,padding .35s}
+  .etabs__sub.is-open{max-width:none;max-height:120px;padding:10px 8px 0;transition:max-height .35s cubic-bezier(.2,.7,.2,1),opacity .25s .1s,visibility 0s,padding .35s}
+  .etabs__sub::before{display:none}
+  .etab.etab--sub{flex:1 1 0;min-height:44px;white-space:normal;font-size:13px;line-height:16px;padding:6px 4px;text-align:center}
+  .etab.etab--sub[aria-selected="true"]{min-height:48px;background:#fff;box-shadow:inset 1px 0 0 var(--edge-q),inset -1px 0 0 var(--edge-q),inset 0 1px 0 var(--edge-q)}
+  .etab.etab--sub:not([aria-selected="true"]){background:#e2dbd2}
+  .etab.is-parent{background:#fff;box-shadow:inset 1px 0 0 var(--edge-q),inset -1px 0 0 var(--edge-q),inset 0 3px 0 var(--blue);min-height:60px;margin-bottom:-3px}
+  .c3{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){.etabs__sub,.etabs__sub.is-open,.c3__step{transition:none}}
+.epanel--cart{grid-template-rows:auto 1fr}
+.epanel--cart > .ep__info{grid-column:1;grid-row:1}
+.epanel--cart > .c3{grid-column:2;grid-row:1 / span 2}
+.epanel--cart > .ep__res{grid-column:1;grid-row:2;margin-top:0}
+.c3__step{font-family:inherit}
+@media (max-width:1100px){.epanel--cart{grid-template-rows:none}.epanel--cart > .ep__info,.epanel--cart > .c3,.epanel--cart > .ep__res{grid-column:1;grid-row:auto}}
+
+.epanel--cart{row-gap:20px}
+
+.arow[data-name="Co-Branded Promo"] .asec{display:flex;flex-direction:column}
+.arow[data-name="Co-Branded Promo"] .asec__wire{flex:1 1 auto;aspect-ratio:auto;min-height:340px}
+.arow[data-name="Co-Branded Promo"] .wf2{gap:12px;padding:32px 24px 28px}
+.arow[data-name="Co-Branded Promo"] .wf2__img{flex:1 1 120px}
+.arow[data-name="Co-Branded Promo"] .wf2__cta{align-self:center}
+
+.arow.is-filled[data-name="Co-Branded Promo"] .asec{background:#f0f0f0}
+
+.arow[data-name="Co-Branded Promo"] .asec__real.cbr{flex:1 1 auto;aspect-ratio:auto;min-height:340px;display:flex;flex-direction:column;align-items:center;
+  padding:30px 12px 32px;background:#f7f7f7;font-family:"Avenir Next","Avenir","Nunito Sans",system-ui,sans-serif;color:#1a1a1a}
+.arow[data-name="Co-Branded Promo"] .asec__real.cbr[hidden]{display:none}
+.cbr__img{flex:1 1 150px;align-self:stretch;display:flex;align-items:center;justify-content:center;border:2px solid #b9a694;background:#ddd6cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23e6e0d7'/%3E%3Crect width='8' height='8' fill='%23d6cfc4'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23d6cfc4'/%3E%3C/svg%3E");
+  font:600 11px/14px "Afacad Flux",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#4c453c}
+.cbr__h{margin-top:22px;font-weight:800;font-size:25px;line-height:30px;letter-spacing:-.005em;text-align:center}
+.cbr__cta{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;min-width:178px;height:52px;padding:0 24px;border:2px solid #2063a5;
+  border-radius:999px;background:#fff;color:#1366b8;font-weight:600;font-size:17px}
+.arow.is-filled[data-name="Co-Branded Promo"] .asec{background:#f0f0f0}
+
+.totop{position:fixed;right:max(16px,calc(50vw - 944px));bottom:20px;z-index:40;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;
+  background:#35231a;color:#ffebc7;box-shadow:0 0 0 3px #ffebc7,4px 5px 0 3px #122728}
+.totop[hidden]{display:none}
+.totop svg{width:30px;height:30px}
+.totop:hover{background:#f57c33;color:#22140d}
+.totop:focus-visible{outline:3px solid #fffaba;outline-offset:5px}
+@media print{.totop{display:none}}
+
+.epanel--cart{grid-template-rows:none}
+.epanel--cart > .c3{grid-row:auto}
+.c3 > .ep__resgo{margin-top:4px}
+
+@media (max-width:1100px){
+  .etab.etab--sub[aria-selected="true"]{min-height:44px}
+  .etab.is-parent{min-height:56px}
+}
+@media (max-width:767px){.etab.is-parent{min-height:60px}}
+
+#blueprints .bp__intro{max-width:none;margin-top:8px}
+#blueprints .bp__lead{max-width:640px;font-size:21px;line-height:32px}
+.bp__parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:32px 0 48px}
+.bp__parts > div{padding-top:12px;border-top:3px solid var(--blue)}
+.bp__parts dt{font:700 13px/16px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-t)}
+.bp__parts dd{margin:6px 0 0;font-size:17px;line-height:26px;color:var(--ink)}
+#blueprints .builder6{margin-top:0}
+@media (max-width:1100px){.bp__parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bp__parts{grid-template-columns:1fr;gap:16px;margin:24px 0 32px}}
+.sec__intro--one{grid-template-columns:minmax(0,760px)}
+
+.hero6 .hero__title{text-shadow:-3px -3px 0 #ff43b3}
+
+.bwork__side>.spec.spec--beside{position:relative}
+.bwork__side>.spec.spec--beside::before,.bwork__side>.spec.spec--beside::after{content:"";position:absolute;right:100%;width:0;height:0;border-style:solid;border-color:transparent}
+.bwork__side>.spec.spec--beside::before{top:calc(var(--ny,32px) - 13px);border-width:13px 14px 13px 0;border-right-color:var(--edge);margin-right:0}
+.bwork__side>.spec.spec--beside::after{top:calc(var(--ny,32px) - 10px);border-width:10px 11px 10px 0;border-right-color:#fff;margin-right:-1px}
+
+.gh__star img{width:auto}
+
+.book{max-width:720px}
+
+.hero6 .hero__title{margin-bottom:16px}
+.hero__role{margin:0 0 40px;font:700 13px/20px "Sarabun",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream2)}

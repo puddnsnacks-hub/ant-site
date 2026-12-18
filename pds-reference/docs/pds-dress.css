@@ -1,0 +1,105 @@
+/* PDS dress for the AODS documentation format. The format, its layout and its order are AODS's; this file
+   only dresses it in PDS: the display face on headings, the hero title on the cover, one slanted edge under the cover,
+   a weighted Why line, the copy buttons, the swatch label tag and the scroll margin under the sticky header.
+   Tokens only, no literals. */
+.doc-head h1, .doc-section > h2, .doc-section h3, .entry h3, .g-heading, .g-card h3, .tier h3, .family h3 {
+  font-family: var(--pds-s-font-display); font-feature-settings: var(--pds-s-font-display-features); font-weight: var(--pds-s-weight-heading);
+}
+.doc-head h1 { font-size: var(--pds-s-type-h2-size); line-height: var(--pds-s-type-h2-line); }
+/* the cover title is the PDS hero title (pds-components.css), on the cover's hero ground */
+.g-cover .g-title.pds-hero__title { font-family: var(--pds-c-hero-title-font); font-weight: var(--pds-c-hero-title-weight);
+  font-size: var(--pds-c-hero-title-size); line-height: var(--pds-c-hero-title-line); color: var(--pds-c-hero-ink); }
+.g-cover { padding-bottom: var(--pds-s-space-48); }
+.g-cover .g-what { max-width: var(--pds-s-measure-lead); }
+/* one slanted edge under the cover, the system's own divider */
+.g-cover-edge.pds-band { padding: 0; min-height: calc(var(--pds-c-band-slant) + var(--pds-s-space-24)); background: none; }
+/* the ground starts under the divider, never on the slanted cut itself, so no light line shows along the slant */
+.g-cover-edge.pds-band::before { content: ""; position: absolute; inset: 0; background: var(--pds-c-page-ground);
+  clip-path: polygon(0 calc(var(--pds-c-band-slant) + var(--pds-s-space-8)), 100% var(--pds-s-space-8), 100% 100%, 0 100%); }
+/* a specimen keeps a card's width so its tilt reads as a card */
+.spec .pds-callout, .g-demo .pds-callout { max-width: var(--pds-s-measure-lead); }
+/* the Why line carries weight */
+.g-why, .rules .law-why { display: block; margin: var(--pds-s-space-8) 0 0; padding-inline-start: var(--pds-s-space-12);
+  border-inline-start: var(--pds-s-width-3) solid var(--pds-c-divider-accent); color: var(--pds-s-color-ink-body);
+  font-size: var(--pds-s-type-body-sm-size); line-height: var(--pds-s-type-body-sm-line); }
+.g-why b, .rules .law-why b { color: var(--pds-s-color-accent-text); text-transform: uppercase; letter-spacing: var(--pds-s-tracking-label); font-size: var(--pds-s-type-label-size); margin-inline-end: var(--pds-s-space-6); }
+/* copy */
+.pds-copy { font: inherit; font-size: var(--pds-s-type-label-size); line-height: var(--pds-s-type-label-line); padding: 0 var(--pds-s-space-6);
+  min-height: var(--pds-s-space-24); margin-inline-start: var(--pds-s-space-6); cursor: pointer; vertical-align: baseline;
+  color: var(--pds-s-color-ink); background-color: var(--pds-s-color-surface); border: var(--pds-s-width-1) solid var(--pds-s-color-edge-control); border-radius: var(--pds-s-radius); }
+.pds-copy:focus-visible { outline: var(--pds-s-width-2) solid var(--pds-s-color-focus); outline-offset: var(--pds-s-width-2); }
+/* a swatch whose label cannot reach 4.5:1 keeps its color; the label sits on a page-ground tag inside it */
+.g-swatch.g-swatch--tag > span, .swatch.swatch--tag > b, .swatch.swatch--tag > span { background-color: var(--pds-s-color-ground); color: var(--pds-s-color-ink);
+  padding: 0 var(--pds-s-space-4); align-self: flex-start; width: max-content; max-width: 100%; }
+/* a jump lands below the sticky header (its height is measured by doc-header.js) */
+[id] { scroll-margin-top: calc(var(--doc-chrome-h, 0px) + var(--pds-s-space-16)); }
+/* the chapter links stick under the header, not over it */
+.g-bar { top: var(--doc-chrome-h, 0px); }
+.g-section, .g-row, .g-cover { scroll-margin-top: calc(var(--doc-chrome-h, 0px) + var(--pds-s-space-72)); }
+/* Copy is a PDS control: the accent fill, its own ink, the theme's radius */
+.pds-copy { color: var(--pds-s-color-accent-ink); background-color: var(--pds-s-color-accent-base); border: 0; font-family: var(--pds-s-font-ui); font-weight: var(--pds-s-weight-ui); padding: 0 var(--pds-s-space-8); }
+/* a specimen stage carries its ground, not the full band padding a page section needs */
+.spec > .pds-band, .spec > .pds-hero, .g-demo > .pds-band, .g-demo > .pds-hero, .lead-specimen > .pds-hero { padding-block: var(--pds-s-space-32); }
+.spec .pds-tips, .spec .pds-decisions, .spec .pds-decision { min-height: 0; margin-block: 0; }
+/* the reference's first screen carries one live specimen */
+.lead-specimen { margin-block: var(--pds-s-space-24); max-width: 100%; }
+/* plain words first, the RULES.md wording behind a toggle */
+.law-text, .g-lawtext { margin-top: var(--pds-s-space-6); font-size: var(--pds-s-type-small-size); }
+.law-text summary, .g-lawtext summary { cursor: pointer; color: var(--pds-s-color-accent-text); }
+.spec > .pds-band--slant, .g-demo > .pds-band--slant { padding-top: calc(var(--pds-c-band-slant) + var(--pds-s-space-32)); }
+
+/* Try a theme: the pickers sit right above the thing they change */
+.try { margin-top: var(--pds-s-space-32); }
+.doc .try__h { margin: 0; padding: 0; border: 0; font-family: var(--pds-s-font-display); font-feature-settings: var(--pds-s-font-display-features);
+  font-weight: var(--pds-s-weight-heading); font-size: var(--pds-s-type-h3-size); line-height: var(--pds-s-type-h3-line); color: var(--pds-s-color-ink); }
+.try__p { margin: var(--pds-s-space-8) 0 0; max-width: var(--pds-s-measure-lead); }
+.try__controls { display: flex; flex-wrap: wrap; gap: var(--pds-s-space-16); margin-top: var(--pds-s-space-16); }
+.g-cover .g-note { margin-top: var(--pds-s-space-24); }
+.try__controls .doc-theme.doc-theme { margin: 0; font-size: var(--pds-s-type-16-size, 1rem); display: grid; gap: var(--pds-s-space-4); font-family: var(--pds-s-font-ui); font-weight: var(--pds-s-weight-ui); color: var(--pds-s-color-ink); }
+.try__controls .doc-theme__select { min-height: var(--pds-s-touch); min-width: calc(var(--pds-s-touch) * 4); max-width: 100%; padding: 0 var(--pds-s-space-12); font: inherit;
+  color: var(--pds-s-color-ink); background-color: var(--pds-s-color-surface); border: var(--pds-s-width-2) solid var(--pds-s-color-edge-control); border-radius: var(--pds-s-radius); }
+/* the cover's callout stands on the page with room for its tilt and its shadow: nothing clips it */
+.g-live { display: grid; justify-items: start; gap: var(--pds-s-space-48); padding: var(--pds-s-space-40) var(--pds-s-space-24) var(--pds-s-space-16); overflow: visible; }
+.g-live.pds-main { max-width: none; }
+.g-live p { margin: 0; }
+.g-live .pds-callout { max-width: var(--pds-s-measure-lead); }
+/* a tilted or shadowed specimen needs clear space inside its frame */
+.g-demo > .pds-page > .pds-band { padding-inline: var(--pds-s-space-32); }
+/* focus is always visible, on every page */
+:is(a, button, summary, select, input, textarea, [tabindex]):focus-visible { outline: var(--pds-s-width-3) solid var(--pds-s-color-focus); outline-offset: var(--pds-s-width-2); }
+:is(.aods-header__utility, .aods-header__bar, .g-cover) :is(a, button, summary, select, input):focus-visible { outline-color: var(--pds-s-color-focus-halo); }
+main:focus-visible { outline: 0; }
+/* the top bar folds on a phone, so the title is near the top */
+.doc-picks { display: contents; }
+.doc-fold, .g-chapters { display: none; }
+.g-links { display: contents; }
+@media (max-width: 800px) {
+  .doc-wide { display: none; }
+  .doc-fold, .g-chapters { display: inline-flex; align-items: center; gap: var(--pds-s-space-8); min-height: var(--pds-s-touch); padding: 0 var(--pds-s-space-4);
+    font: inherit; font-family: var(--pds-s-font-ui); font-weight: var(--pds-s-weight-ui); color: inherit; background: none; border: 0; cursor: pointer; }
+  .doc-fold::after, .g-chapters::after { content: ""; width: var(--pds-s-space-8); height: var(--pds-s-space-8); border: solid currentColor; border-width: 0 var(--pds-s-width-2) var(--pds-s-width-2) 0; transform: translateY(-25%) rotate(45deg); }
+  .doc-fold[aria-expanded="true"]::after, .g-chapters[aria-expanded="true"]::after { transform: translateY(25%) rotate(225deg); }
+  .doc-fold { margin-inline-start: auto; color: var(--pds-s-color-ink-on-dark); }
+  .aods-header__utility .aods-header__content { justify-content: flex-start; }
+  .doc-picks { display: none; }
+  .doc-fold[aria-expanded="true"] + .doc-picks { display: grid; gap: var(--pds-s-space-8); flex-basis: 100%; padding-bottom: var(--pds-s-space-12); }
+  .doc-picks .doc-theme.doc-theme { margin: 0; display: grid; grid-template-columns: 5em minmax(0, 1fr); }
+  .doc-picks .doc-theme .doc-theme__select { min-height: var(--pds-s-touch); }
+  .g-bar { position: static; }
+  .g-bar .g-wrap { padding-block: 0; gap: 0 var(--pds-s-space-16); justify-content: space-between; }
+  .g-bar .g-back { display: inline-flex; align-items: center; min-height: var(--pds-s-touch); }
+  .g-bar .g-ver, .g-links { display: none; }
+  .g-chapters[aria-expanded="true"] + .g-links { display: grid; grid-template-columns: 1fr 1fr; flex-basis: 100%; padding-bottom: var(--pds-s-space-12); }
+  .g-links a { display: flex; align-items: center; min-height: var(--pds-s-touch); }
+  .g-cover { padding-block: var(--pds-s-space-32); }
+  .g-section { padding-block: var(--pds-s-space-40); }
+}
+
+/* the Contents bar scrolls with the page on a phone, so it never covers the header */
+.doc-bar { position: static; }
+
+/* the header has no elevation of its own here, so it is set: over every specimen, under the Contents drawer (80) */
+.aods-header { z-index: 70; }
+
+/* a specimen frame is narrower than the window, so the site footer takes the three columns it uses at that width */
+@media (min-width: 1100px) { :is(.g-demo, .spec) .pds-gf__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

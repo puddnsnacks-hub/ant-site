@@ -1,298 +1,250 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="puddn">
 <head>
 <script src="gate-config.js"></script><script src="gate.js"></script>
 <meta charset="utf-8">
 <script src="pp/focus-style.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dreadnought · Michael Lombardi</title>
-<meta name="description" content="Dreadnought looked and felt like two different games on PlayStation and PC. One menu architecture, where every direction has one job, made it one game for every hand.">
-<link rel="stylesheet" href="pp/system.css">
-<style>
-  /* Per-project hooks. */
-  :root{ --accent:#3cc3d6; --accent-text:#00677a; }
-  /* Page-specific */
-  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .hero__grid{grid-template-columns:minmax(0,1fr)}
-  .hero__text{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 var(--s8);align-items:end}
-  .hero__text>*+*{margin-top:0}
-  .hero .eyebrow,.hero__title{grid-column:1}
-  .hero__title{margin-top:var(--s2)}
-  .hero__lede,.hero .actions,.hero__note{grid-column:2}
-  .hero__lede{grid-row:2;align-self:end}
-  .hero .actions{margin-top:var(--s4)}
-  .hero__note{margin-top:var(--s2)}
-  .hero__fig{margin-top:var(--s8)}
-  .hero__fig figcaption{padding-inline:0}
-  .quote--solo{max-width:36rem}
-  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5) var(--s4);align-items:start;margin-left:calc((var(--rail) + var(--s5)) * -1)}
-  .duo--rule{margin-left:0;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-  .duo--icons{margin-left:0;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}
-  .duo__h{font:600 var(--t-h3)/var(--lh-h3) var(--f-ui);max-width:var(--measure);padding-top:var(--s2);border-top:2px solid var(--rule)}
-  .sec__body>.duo__h+.duo{margin-top:var(--s3)}
-  .cmd{width:100%;border-collapse:collapse;font:400 1rem/1.5rem var(--f-ui)}
-  .cmd caption{text-align:left;font:600 var(--t-eyebrow)/1.5rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-bottom:var(--s1)}
-  .cmd th,.cmd td{text-align:left;padding:12px var(--s2) 12px 0;border-bottom:1px solid rgba(255,248,235,.3);vertical-align:top}
-  .cmd thead th{font-weight:600;border-bottom:2px solid var(--paper)}
-  .cmd tbody th{font-weight:600;color:var(--gold)}
-  @media (max-width:899px){
-    .hero__text{display:contents}
-    .hero__title{margin-top:0}
-    .hero .eyebrow,.hero__title,.hero__lede,.hero .actions,.hero__note{grid-column:auto;grid-row:auto}
-    .hero .actions,.hero__note,.hero__fig{margin-top:0}
-    .hero__fig figcaption{padding-inline:var(--gutter)}
-    .duo,.duo--rule,.duo--icons{grid-template-columns:minmax(0,1fr);margin-left:0}
-    .fig--map img{max-width:420px;margin-inline:auto}
-  }
-</style>
-<style id="xframe">.xframe{margin-top:var(--s6,48px)}.xframe iframe{display:block;width:100%;height:560px;border:0;background:#fff8eb}</style>
-<link rel="stylesheet" href="pp/chrome.css">
-<style id="thread">html:root{--accent:#4db5ff;--accent-text:#0a5a99;--gold:#4db5ff;--teal:#452f23;--teal-deep:#22140d;--ph-fill:#5c4a3d}</style>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/dreadnought.html">
+<meta name="description" content="Dreadnought, a AAA spaceship game from Six Foot, looked like two different games on PlayStation 4 and PC. One menu design made it one game.">
+<meta property="og:title" content="Dreadnought · Michael Lombardi">
+<meta property="og:description" content="Dreadnought, a AAA spaceship game from Six Foot, looked like two different games on PlayStation 4 and PC. One menu design made it one game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://puddnsnacks.com/dreadnought.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/dreadnought.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/dreadnought/page.css">
 </head>
-<body id="top">
-<header class="gh gh--std" style="--acc:#4db5ff;--acc-ink:#22140d;--acc-on-dark:#4db5ff">
-  <a class="gh__skip" href="#main">Skip to content</a>
-  <div class="gh__strip" aria-hidden="true"></div>
-  <div class="gh__bar">
-    <div class="gh__who"><a class="gh__home" href="index.html" aria-label="Story" title="Story"><img src="assets/hatlamp-mark@2x.png" srcset="assets/hatlamp-mark@2x.png 2x, assets/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="gh__btn gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
-      <div class="gh__panel gh__panel--who" id="gh-name"><ul><li><span class="gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
-    <button class="gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
-    <nav class="gh__nav" id="gh-nav" aria-label="Site"><ul class="gh__list">
-      <li><a class="gh__link" href="index.html">Story</a></li>
-      <li><button class="gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured">Featured</button><span class="gh__glabel">Featured</span><div class="gh__panel" id="gh-featured"><p class="gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html">Style Guide</a></li><li><a href="aods-reference/templates/index.html">Page Templates</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div></li>
-      <li><button class="gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases"><span class="gh__star" aria-hidden="true"><img src="assets/hatlamp-star@2x.png" srcset="assets/hatlamp-star@2x.png 2x, assets/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Case Studies</button><span class="gh__glabel">Case Studies</span><div class="gh__panel" id="gh-cases"><ul><li><a href="universal-email.html">Universal Email Design System (EDS)</a></li><li><a href="universal-design-system.html">Universal Design System</a></li><li><a href="agid-data-explorer.html">AGID Data Explorer</a></li><li><a href="dreadnought.html" aria-current="page">Dreadnought</a></li><li><a href="personal-websites.html">Personal Websites</a></li></ul></div></li>
-      <li><button class="gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks">Snacks</button><span class="gh__glabel">Snacks</span><div class="gh__panel" id="gh-snacks"><ul><li><a href="intro-characterstudy.html">Character Study</a></li><li><a href="intro-qr-manager.html">QR Manager</a></li><li><a href="lyric-video-studio.html">Lyric Video Studio</a></li></ul></div></li>
-      <li><a class="gh__link" href="resume.html">Résumé</a></li>
+<body class="pds-page" data-subject="dreadnought" data-variant="alt" id="top">
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured">Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought" aria-current="page">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks">Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
     </ul></nav>
   </div>
 </header>
+<main id="main" class="pds-main dn-st">
 
-<main id="main">
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="eyebrow">Case study · Six Foot · PC and PlayStation</p>
-        <h1 class="hero__title" id="hero-title">One menu <span class="turn">for any input.</span></h1>
-        <p class="lede hero__lede">Dreadnought, a AAA game from Six Foot, looked and felt like two different games on PlayStation and PC. I designed every screen of the game, and one menu architecture for both.</p>
-        <div class="actions">
-          <a class="btn" href="#problem">See the idea
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-          <a class="btn btn--quiet" href="https://www.behance.net/gallery/76474081/Dreadnought-Menu-Flow-Chart" target="_blank" rel="noopener">The full menu map<span class="vh"> on Behance (opens a new tab)</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-        </div>
-        <p class="hero__note">Shipped on PC and PlayStation, after internal QA and a worldwide beta.</p>
-      </div>
-      <figure class="hero__fig fig">
-        <picture>
-          <source media="(max-width:899px)" srcset="pp/img/dreadnought/ship-hero-phone.jpg">
-          <img src="pp/img/dreadnought/ship-hero.jpg" width="1600" height="671" alt="Dreadnought’s ship customization screen. A battleship fills the upper frame. Below it, Loadouts, Appearance and Details tabs sit over three groups of slots: Vanity, Ship Components with Hull selected, and Captain Customization.">
-        </picture>
-        <figcaption><b>Ship customization.</b> The menu sits below the ship, and every choice is one direction away.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="problem" aria-labelledby="s1">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The problem</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s1">One game, <span class="turn">played as two.</span></h2>
-        <div class="prose">
-          <p>The PlayStation release was optimized for a controller and the PC release for a keyboard and mouse, so one game looked and felt like two.</p>
-        </div>
-        <blockquote class="quote quote--solo">
-          <p>PS4 and PC ship customization is too divergent in both styles and interactions.</p>
-          <footer>Michael Lombardi</footer>
-        </blockquote>
-        <ul class="features">
-          <li class="feature"><h3>A controller</h3><p>Players on PS4.</p></li>
-          <li class="feature"><h3>A mouse and keyboard</h3><p>Players on a PC.</p></li>
-          <li class="feature"><h3>Both</h3><p>Players on a PC who switch hands in the middle of a session, so neither device could be the afterthought.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec--dark sec--tilt" aria-labelledby="s2">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The rule</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s2">Every direction <span class="turn">has one job.</span></h2>
-        <div class="prose">
-          <p>The goal was a single design that works well for both input devices, with one look and feel. The controller has the fewest inputs, so the strategy started there and the keyboard followed the controller’s map. The pointer can still select anything on the screen.</p>
-        </div>
-        <ul class="features">
-          <li class="feature"><h3>Left and right pick a section</h3><p>One axis moves between the parts of the ship.</p></li>
-          <li class="feature"><h3>Up and down pick its option</h3><p>The options for that part rise in a row above its slot.</p></li>
-          <li class="feature"><h3>Action and Back do the rest</h3><p>Primary controller actions stop at the D-pad, an action button and a back button.</p></li>
-        </ul>
-        <div class="duo duo--rule">
-          <table class="cmd">
-            <caption>One command, two inputs</caption>
-            <thead><tr><th scope="col">Command</th><th scope="col">Controller</th><th scope="col">Keyboard and mouse</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Section</th><td>D-pad left, right</td><td>← → keys, or click</td></tr>
-              <tr><th scope="row">Option</th><td>D-pad up, down</td><td>↑ ↓ keys, or click</td></tr>
-              <tr><th scope="row">Action</th><td>Action button</td><td>Left click, Enter</td></tr>
-              <tr><th scope="row">Back</th><td>Back button</td><td>Esc</td></tr>
-              <tr><th scope="row">Menu</th><td>L1, R1 bumpers</td><td>Click a tab</td></tr>
-            </tbody>
-          </table>
-          <figure class="fig">
-            <picture>
-              <source media="(max-width:899px)" srcset="pp/img/dreadnought/select-manufacturer-phone.jpg">
-              <img src="pp/img/dreadnought/select-manufacturer.jpg" width="1600" height="900" alt="Dreadnought’s Select Manufacturer screen on PlayStation: three manufacturer crests in a row, an Owned Ships button in focus below them, and a prompt bar along the bottom reading Select, Back and Home.">
-            </picture>
-            <figcaption><b>The same few commands on every screen.</b> The prompt bar names them: select, back, home.</figcaption>
-          </figure>
-        </div>
-        <figure class="fig fig--bleed">
-          <picture>
-            <source media="(max-width:899px)" srcset="pp/img/dreadnought/ship-appearance-phone.jpg">
-            <img src="pp/img/dreadnought/ship-appearance.jpg" width="1600" height="900" alt="Dreadnought’s revised ship appearance screen: the ship above, slots along the bottom, and a row of pattern options rising above the selected Pattern slot, with a details panel open over it.">
-          </picture>
-          <figcaption><b>The rule on screen.</b> Slots along the bottom, options in a row above them, and the menu below the ship so the ship stays in view. The details panel text is a placeholder.</figcaption>
-        </figure>
-      </div>
-    </div>
-  <div class="wrap xframe"><iframe data-x="x-dreadnought.html" src="x-dreadnought.html" title="Try the rule: dress the ship with a controller or a keyboard"></iframe></div>
+<section class="pds-hero dn-hero" aria-labelledby="h1">
+<div class="pds-wrap">
+<p class="pds-eyebrow">Dreadnought · Six Foot</p>
+<h1 id="h1" class="pds-hero__title dn-hero__t"><span>Multiple personalities.</span> <span>Re-ordered.</span></h1>
+<div class="dn-hero__row">
+<p class="pds-hero__meta dn-hero__role"><span>Senior UX/UI Designer at Six Foot, 2017 to 2019</span> <span>Led UX/UI platform alignment initiative</span></p>
+<p class="dn-hero__lede">Dreadnought is a AAA spaceship game from Six Foot, and it was designed for two separate devices. The result was two very different looking and feeling games. I proposed uniting them into one UX and UI.</p>
+</div>
+</div>
+<div class="dn-band" role="group" aria-label="Ship customization before the redesign, PlayStation 4 and PC">
+<div class="dn-band__in">
+<div class="dn-band__pics">
+<a class="dn-band__a" href="work/dreadnought/assets/full/before-ps4.jpg" target="_blank" rel="noopener"><span class="dn-band__lab" aria-hidden="true">PS4</span><img src="work/dreadnought/assets/before-ps4.webp" width="1600" height="900" alt="PlayStation 4 ship customization before the redesign: a ship in the hangar, a list of commands at the left and a row of large appearance slots along the bottom." decoding="async" fetchpriority="high"><span class="pds-vh"> (full size, opens a new tab)</span></a>
+<a class="dn-band__a" href="work/dreadnought/assets/full/before-pc.jpg" target="_blank" rel="noopener"><span class="dn-band__lab" aria-hidden="true">PC</span><img src="work/dreadnought/assets/before-pc.webp" width="1600" height="900" alt="PC ship customization before the redesign: tabs across the top, a ship in the hangar, a stats panel at the bottom left and small weapon, module and officer slots at the bottom right." decoding="async"><span class="pds-vh"> (full size, opens a new tab)</span></a>
+</div>
+<p class="dn-band__cap">Before the redesign, platform determined appearance.</p>
+</div>
+</div>
 </section>
 
-  <section class="sec" aria-labelledby="s3">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">Two builds</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s3">Same screen, <span class="turn">different hands.</span></h2>
-        <h3 class="duo__h">Where the hardware is the same, the screen is the same.</h3>
-        <div class="duo">
-          <figure class="fig">
-            <picture>
-              <source media="(max-width:899px)" srcset="pp/img/dreadnought/audio-ps4-phone.jpg">
-              <img src="pp/img/dreadnought/audio-ps4.jpg" width="1600" height="849" alt="PlayStation Audio tab: L1 and R1 prompts beside the tabs, rows for master, music, effect and dialog volume, voice chat and the controller speaker, and Apply and Cancel on the face buttons.">
-            </picture>
-            <figcaption><b>PlayStation.</b> Shoulder buttons turn the tabs, and face buttons apply or cancel.</figcaption>
-          </figure>
-          <figure class="fig">
-            <picture>
-              <source media="(max-width:899px)" srcset="pp/img/dreadnought/audio-pc-phone.jpg">
-              <img src="pp/img/dreadnought/audio-pc.jpg" width="1600" height="849" alt="PC Audio tab: the same four tabs without prompts, rows for speaker setup and the volume levels, and Reset Hotkeys, Cancel and Apply buttons.">
-            </picture>
-            <figcaption><b>PC.</b> The pointer clicks the same tabs, and buttons replace the prompts.</figcaption>
-          </figure>
-        </div>
-        <h3 class="duo__h">Where the hardware differs, the content differs and the frame stays.</h3>
-        <div class="duo">
-          <figure class="fig">
-            <picture>
-              <source media="(max-width:899px)" srcset="pp/img/dreadnought/controls-ps4-phone.jpg">
-              <img src="pp/img/dreadnought/controls-ps4.jpg" width="1600" height="745" alt="PlayStation Controls tab: a controller diagram labeled Layout 1, with zoom, descend, fire, ascend, weapon and module commands drawn on its buttons, beside settings for controller layout, camera and movement inversion, light bar and vibration.">
-            </picture>
-            <figcaption><b>PlayStation.</b> Two layouts, drawn on the controller itself.</figcaption>
-          </figure>
-          <figure class="fig">
-            <picture>
-              <source media="(max-width:899px)" srcset="pp/img/dreadnought/controls-pc-phone.jpg">
-              <img src="pp/img/dreadnought/controls-pc.jpg" width="1600" height="745" alt="PC Controls tab: general settings for camera sensitivity and inversion, then a list of hotkeys for moving forward, backward, turning and rising.">
-            </picture>
-            <figcaption><b>PC.</b> General settings and a list of hotkeys, in the same tabs and frame.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="notes" class="pds-band pds-band--slant" data-ground="alt" aria-labelledby="notes-h">
+<div class="pds-edge" aria-hidden="true"></div>
+<div class="pds-wrap">
+<p class="pds-eyebrow">1 · The graybox</p>
+<h2 class="pds-tilt" id="notes-h">Five notes, five fixes</h2>
+<p class="pds-lead">I built ship customization as a clickable graybox prototype in Axure first. The feedback came back as notes, and each one improved the design.</p>
 
-  <section class="sec sec--dark sec--tilt" aria-labelledby="s4">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The way back</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s4">One map, <span class="turn">one way back.</span></h2>
-        <div class="prose">
-          <p>The menu is one tree, from Home to Play, Fleet, Manufacturer and Captain Progression. Shared screens such as Ship Details and Edit Loadout appear under each path that reaches them, so Back always returns a player the way they came.</p>
-        </div>
-        <figure class="fig fig--bleed fig--map">
-          <picture>
-            <source media="(max-width:899px)" srcset="pp/img/dreadnought/flow-chart-phone.jpg">
-            <img src="pp/img/dreadnought/flow-chart.jpg" width="2000" height="1096" alt="Flow chart of Dreadnought’s menus. Home sits at the top and branches into Play, Play-Manage Fleet, Fleet, Manufacturer and Captain Progression, each fanning out into ship details, ability tree, edit loadout, ship appearance, vanity, components and module details screens.">
-          </picture>
-          <figcaption><b>The whole menu as one map.</b> Each path keeps its own branch, so Back always knows where to go.</figcaption>
-        </figure>
-        <div class="prose">
-          <p>The header carries the path as a breadcrumb beside the Esc prompt, so the way back is always on screen. Its alerts and invites bring their own actions.</p>
-        </div>
-        <figure class="fig fig--bleed">
-          <picture>
-            <source media="(max-width:899px)" srcset="pp/img/dreadnought/header-states-phone.jpg">
-            <img src="pp/img/dreadnought/header-states.jpg" width="1600" height="752" alt="Three header states: Fleet, Recruit with a squad invite and its Reject, Details and Accept buttons; Home, Recruit, Edit Loadout as a breadcrumb; and Market. Each has an Esc prompt on the left and the captain panel on the right. Below, the header buttons in idle and focused states.">
-          </picture>
-          <figcaption><b>The header.</b> The path, the way back, an invite with its own buttons, and one idle and one focused state for each button.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+<div class="dn-lo" id="lo" data-plat="pc" data-cur="1">
+<div class="dn-lo__side">
+<p class="dn-lo__how">Switch on a note to apply its fix.</p>
+<ol class="dn-notes" role="list">
+<li class="dn-note" data-row="1"><button type="button" class="dn-lo__sw" data-note="1" aria-pressed="false" aria-describedby="nf-1 ns-1"><b aria-hidden="true">1</b><span class="dn-lo__nm">Horizontal row</span><span class="dn-lo__st" aria-hidden="true"></span></button>
+<p class="dn-note__f" id="nf-1"><span class="pds-vh">Feedback: </span>Vertical selection of options is less scalable.</p><p class="dn-note__s" id="ns-1"><span class="pds-vh">Solution: </span>Stack options above sections horizontally.</p></li>
+<li class="dn-note" data-row="2"><button type="button" class="dn-lo__sw" data-note="2" aria-pressed="false" aria-describedby="nf-2 ns-2"><b aria-hidden="true">2</b><span class="dn-lo__nm">Higher menu</span><span class="dn-lo__st" aria-hidden="true"></span></button>
+<p class="dn-note__f" id="nf-2"><span class="pds-vh">Feedback: </span>Loadout is separate from appearance and details - put them together.</p><p class="dn-note__s" id="ns-2"><span class="pds-vh">Solution: </span>Add a higher level menu to select loadout, appearance, and details.</p></li>
+<li class="dn-note" data-row="3"><button type="button" class="dn-lo__sw" data-note="3" aria-pressed="false" aria-describedby="nf-3 ns-3"><b aria-hidden="true">3</b><span class="dn-lo__nm">Bumpers</span><span class="dn-lo__st" aria-hidden="true"></span></button>
+<p class="dn-note__f" id="nf-3"><span class="pds-vh">Feedback: </span>Allow for quicker navigation between sections for PS4.</p><p class="dn-note__s" id="ns-3"><span class="pds-vh">Solution: </span>Use the L/R bumpers on the controller to jump between subsections and higher level menu.</p></li>
+<li class="dn-note" data-row="4"><button type="button" class="dn-lo__sw" data-note="4" aria-pressed="false" aria-describedby="nf-4 ns-4"><b aria-hidden="true">4</b><span class="dn-lo__nm">Below the ship</span><span class="dn-lo__st" aria-hidden="true"></span></button>
+<p class="dn-note__f" id="nf-4"><span class="pds-vh">Feedback: </span>Modules are blocking the ship.</p><p class="dn-note__s" id="ns-4"><span class="pds-vh">Solution: </span>Put the menu below the ship.</p></li>
+<li class="dn-note" data-row="5"><button type="button" class="dn-lo__sw" data-note="5" aria-pressed="false" aria-describedby="nf-5 ns-5"><b aria-hidden="true">5</b><span class="dn-lo__nm">Info button</span><span class="dn-lo__st" aria-hidden="true"></span></button>
+<p class="dn-note__f" id="nf-5"><span class="pds-vh">Feedback: </span>Add a way to get to item details page.</p><p class="dn-note__s" id="ns-5"><span class="pds-vh">Solution: </span>Add info button above the selected item to link to details.</p></li>
+</ol>
+<div class="dn-lo__step" role="group" aria-label="Choose a note"><button type="button" class="dn-lo__btn" id="lo-prev"><span aria-hidden="true">&larr;</span><span class="pds-vh">Previous note</span></button><p id="lo-n" aria-live="polite">Note 1 of 5</p><button type="button" class="dn-lo__btn" id="lo-next">Next note <span aria-hidden="true">&rarr;</span></button></div>
+<div class="dn-lo__acts"><button type="button" class="dn-lo__btn" id="lo-all">Apply all five</button><button type="button" class="dn-lo__btn" id="lo-reset">Reset</button></div>
+</div>
+<div class="dn-lo__main">
+<div class="dn-lo__stage" id="lo-stage" tabindex="0" role="application" aria-roledescription="wireframe" aria-label="Ship customization wireframe" aria-describedby="lo-status">
+  <div class="lo-top"><p class="lo-crumb"><span>Play</span> <b>Recruit</b> <span>Any</span></p><p class="lo-esc"><span class="lo-kbd">ESC</span> Back</p><div class="lo-friends" aria-hidden="true"><span></span><span></span><i>Friends</i></div></div>
+  <p class="lo-name"><span class="lo-tier">II</span> LONGSHIPNAME</p>
+  <img class="lo-ship" src="work/dreadnought/assets/lo/ship.webp" width="1486" height="574" alt="" decoding="async" loading="lazy">
+  <div class="lo-menu" id="lo-menu"></div>
+  <div class="lo-col" id="lo-col" hidden></div>
+  <div class="lo-det" id="lo-det" hidden></div>
+  <p class="lo-prompt" aria-hidden="true"><span class="lo-g lo-g--x"></span> Select <span class="lo-g lo-g--o"></span> Back</p>
+</div>
+<div class="dn-lo__foot">
+<p class="dn-lo__status" id="lo-status" aria-live="polite"></p>
+<div class="dn-lo__plat" role="group" aria-label="Show the wireframe for"><button type="button" class="dn-lo__btn dn-lo__pb" data-plat="pc" aria-pressed="true">PC</button><button type="button" class="dn-lo__btn dn-lo__pb" data-plat="ps4" aria-pressed="false"><span class="dn-long">PlayStation 4</span><span class="dn-short" aria-hidden="true">PS4</span></button></div>
+</div>
+<div class="dn-lo__foot">
+<div class="dn-lo__pad" role="group" aria-label="Controller">
+<button type="button" class="dn-lo__k" data-k="ArrowLeft" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="dn-lo__k" data-k="ArrowUp" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="dn-lo__k" data-k="ArrowDown" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="dn-lo__k" data-k="ArrowRight" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button type="button" class="dn-lo__k dn-lo__k--w" data-k="Enter">Select</button><button type="button" class="dn-lo__k dn-lo__k--w" data-k="Escape">Back</button>
+</div>
+<p class="dn-lo__keys">Or use the arrow keys, Enter and Esc on the wireframe.</p>
+</div>
+<p class="pds-vh" id="lo-read" aria-live="polite"></p>
+</div>
+</div>
+<div class="dn-lo__after">
+<blockquote class="pds-pq">The visual upgrades were the biggest sellers, so you had to let the player see the ship.</blockquote>
+<p>The horizontal row shipped. Names and numbers in the wireframe are placeholders, as in my Axure file. <a class="pds-textlink" href="https://zj2qcr.axshare.com/#g=1&amp;p=home" target="_blank" rel="noopener">Open the original wireframe<span class="pds-vh"> (opens a new tab)</span></a></p>
+</div>
+</div>
+</section>
 
-  <section class="sec" aria-labelledby="s5">
-    <div class="wrap sec__grid">
-      <div class="sec__rail"><p class="sec__label">The parts</p></div>
-      <div class="sec__body">
-        <h2 class="sec__title" id="s5">One tile, <span class="turn">every state.</span></h2>
-        <div class="prose">
-          <p>Every ship is one tile that takes its tier’s color and marks each state, from unowned to fully researched.</p>
-        </div>
-        <figure class="fig fig--wide">
-          <picture>
-            <source media="(max-width:899px)" srcset="pp/img/dreadnought/tile-states-phone.jpg">
-            <img src="pp/img/dreadnought/tile-states.jpg" width="2000" height="787" alt="The states sheet for the ship tile: columns for unowned, unowned hover, claimable, claimable hover, owned, owned hover, equipped, equipped hover and fully researched, with a row for each tier color.">
-          </picture>
-          <figcaption><b>One tile master</b> carries its tier color through every state.</figcaption>
-        </figure>
-        <div class="duo duo--icons">
-          <div class="prose">
-            <p>Module icons were displayed from 32 × 32 px to 256 × 256 px. Each one is a white silhouette on the same teal tile, drawn to read at the smallest size.</p>
-          </div>
-          <figure class="fig">
-            <picture>
-              <source media="(max-width:899px)" srcset="pp/img/dreadnought/module-icons-phone.jpg">
-              <img src="pp/img/dreadnought/module-icons.jpg" width="1600" height="500" alt="Rows of square module icons, each a white silhouette on a teal tile: armor, shields, missiles, lightning bolts, repair crosses, skulls and bursts.">
-            </picture>
-            <figcaption><b>If it reads at 32 pixels,</b> it reads at 256.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="identity" class="pds-band pds-band--slant pds-band--r" data-ground="warm" aria-labelledby="identity-h">
+<div class="pds-edge" data-color="deep" aria-hidden="true"></div>
+<div class="pds-wrap">
+<p class="pds-eyebrow">2 · The pitch</p>
+<h2 class="pds-tilt" id="identity-h">Identity is singular</h2>
+<div class="dn-pitch">
+<div>
+<p class="pds-lead">When I saw the two versions side by side, I was dumbfounded that they were different. I am a student of brand identity, and identity is singular.</p>
+<p class="pds-prose dn-prose">Both versions needed work. Instead of fixing each one separately, I proposed uniting them into one UX and UI, which would improve the experience and strengthen the brand. I presented it to the Game Design Lead, the VP of Games and the Art Director, and got the go-ahead. One design also meant far fewer assets to create and manage.</p>
+</div>
+<figure class="pds-callout pds-callout--quote"><blockquote class="pds-pq">It is one game that looks like two. It is a confused, and thus confusing, product.</blockquote></figure>
+</div>
+</div>
+</section>
 
-  <section class="close" aria-labelledby="close-title">
-    <div class="wrap">
-      <h2 class="close__title" id="close-title">One menu. Every hand.</h2>
-      <div class="actions">
-        <a class="btn" href="mailto:mccabelombardi@gmail.com">Email Michael</a>
-        <a class="btn btn--quiet" href="https://www.behance.net/gallery/76474081/Dreadnought-Menu-Flow-Chart" target="_blank" rel="noopener">The full menu map<span class="vh"> on Behance (opens a new tab)</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      </div>
+<section id="rule" class="pds-band pds-band--slant" data-ground="paper" aria-labelledby="rule-h">
+<div class="pds-edge" aria-hidden="true"></div>
+<div class="pds-wrap">
+<p class="pds-eyebrow">3 · The rule</p>
+<h2 class="pds-tilt" id="rule-h">Three buttons do everything</h2>
+<div class="dn-two">
+<div>
+<p class="pds-lead dn-rule__l">Limit primary controller actions to <span class="dn-nw">D-pad</span>, action button, and back button.</p>
+<p class="pds-prose dn-prose">Other buttons did things, but a player could do everything with those three. Dreadnought has so much depth that it can be daunting. Simple controls lower the barrier to entry.</p>
+</div>
+<table class="dn-map">
+<caption class="pds-label">The same three commands on both platforms</caption>
+<thead><tr><th scope="col"><span class="pds-vh">Command</span></th><th scope="col">PlayStation 4</th><th scope="col">PC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Move</th><td data-k="PlayStation 4"><span class="dn-key dn-key--pad" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="currentColor"/></svg></span>D-pad</td><td data-k="PC"><span class="dn-key" aria-hidden="true">↑↓</span>Arrow keys or the pointer</td></tr>
+<tr><th scope="row">Select</th><td data-k="PlayStation 4"><span class="dn-key dn-key--btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>Action button</td><td data-k="PC"><span class="dn-key" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v14a6 6 0 0 1-12 0z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 3h6v8H6z" fill="currentColor"/></svg></span>Left click</td></tr>
+<tr><th scope="row">Back</th><td data-k="PlayStation 4"><span class="dn-key dn-key--btn" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></span>Back button</td><td data-k="PC"><span class="dn-key dn-key--txt" aria-hidden="true">Esc</span>Esc</td></tr>
+</tbody>
+</table>
+</div>
+<div class="dn-ctl" role="group" aria-label="The Controls tab on both platforms">
+<figure class="pds-figure dn-fig"><p class="dn-plat">PlayStation 4</p><picture><source media="(max-width: 600px)" srcset="work/dreadnought/assets/controls-ps4-phone.webp" width="1040" height="870"><img src="work/dreadnought/assets/controls-ps4.webp" width="1600" height="745" alt="The PlayStation 4 Controls tab: a line drawing of the controller with every button labeled (Zoom, Descend, Fire, Ascend, Settings, Modules 1 to 4, Movement and Camera), beside the layout and invert settings, with Apply and Cancel prompts." loading="lazy" decoding="async"></picture></figure>
+<figure class="pds-figure dn-fig"><p class="dn-plat">PC</p><picture><source media="(max-width: 600px)" srcset="work/dreadnought/assets/controls-pc-phone.webp" width="800" height="740"><img src="work/dreadnought/assets/controls-pc.webp" width="1600" height="745" alt="The PC Controls tab: camera settings under General, then Hotkeys (Move Forward W, Move Backward S, Turn Right D, Turn Left A, Up Space Bar), with Reset Hotkeys, Cancel and Apply buttons." loading="lazy" decoding="async"></picture></figure>
+<p class="dn-vs__cap"><span>One Controls tab: a map of the controller on PlayStation 4, a list of hotkeys on PC.</span> <a class="pds-textlink" href="work/dreadnought/assets/full/controls-ps4.jpg" target="_blank" rel="noopener">PlayStation 4 full size<span class="pds-vh"> (opens a new tab)</span></a> · <a class="pds-textlink" href="work/dreadnought/assets/full/controls-pc.jpg" target="_blank" rel="noopener">PC full size<span class="pds-vh"> (opens a new tab)</span></a></p>
+</div>
+<details class="dn-mapd" id="map">
+<summary>See the whole menu map</summary>
+<div class="dn-mapd__in">
+<p>One menu map served both platforms. The same ship pages open from Play, from Fleets and from Manufacturer.</p>
+<div class="dn-mapd__g">
+<div><p class="pds-label">Home</p><ul class="dn-tree"><li><span class="dn-n">Play</span><ul><li><span class="dn-n">Select fleet</span><ul><li><span class="dn-n">Select game mode</span></li><li><span class="dn-n dn-n--s">Fleet</span></li><li><span class="dn-n dn-n--s">Manage fleet</span></li></ul></li></ul></li><li><span class="dn-n">Fleets</span><ul><li><span class="dn-n">Select fleet</span><ul><li><span class="dn-n dn-n--s">Fleet management</span></li></ul></li></ul></li><li><span class="dn-n">Manufacturer</span><ul><li><span class="dn-n dn-n--s">Tech tree</span></li><li><span class="dn-n">About JA</span></li><li><span class="dn-n">About AV</span></li><li><span class="dn-n">About OB</span></li><li><span class="dn-n">Owned ships</span></li></ul></li><li><span class="dn-n">Captain progression</span></li><li><span class="dn-n">Market</span></li><li><span class="dn-n">Statistics</span><ul><li><span class="dn-n">Ribbons</span></li></ul></li><li><span class="dn-n">Social</span><ul><li><span class="dn-n">Social statistics</span></li></ul></li></ul></div>
+<div class="dn-mapd__ship"><p class="pds-label"><span class="dn-mark" aria-hidden="true"></span>The ship pages</p><ul class="dn-tree dn-tree--ship"><li><span class="dn-n">Ship details</span><ul><li><span class="dn-n">Ability tree</span></li></ul></li><li><span class="dn-n">Edit loadout</span><ul><li><span class="dn-n">Module details</span></li></ul></li><li><span class="dn-n">Ship appearance</span><ul><li><span class="dn-n">Vanity</span></li><li><span class="dn-n">Components</span></li></ul></li><li><span class="dn-n">Add ship to fleet</span></li></ul><p class="dn-small">Every page marked with a square opens these. The tech tree opens all but Add ship to fleet.</p></div>
+</div>
+</div>
+</details>
+</div>
+</section>
+
+<section id="finish" class="pds-band pds-band--slant pds-band--r" data-ground="dark" aria-labelledby="finish-h">
+<div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+<div class="pds-wrap">
+<p class="pds-eyebrow">4 · The finish</p>
+<h2 class="pds-tilt" id="finish-h">Couch or desk, one hangar</h2>
+<p class="pds-lead">The finished screens follow one map and the same three commands on both platforms. PlayStation 4 adds a prompt bar and the L1 and R1 bumpers to jump between sections. On PC, the mouse can also point at anything directly.</p>
+<p class="dn-try">Pick a platform, then press the outlined control or Next.</p>
+<div class="dn-wt" id="wt" data-step="0">
+  <div class="dn-wt__bar">
+    <p class="dn-wt__where" aria-live="polite"><span class="dn-wt__n" id="wt-n">1 / 7</span> <span id="wt-name">Home</span></p>
+    <div class="dn-wt__views" role="group" aria-label="Show the screen as">
+      <button type="button" class="dn-wt__view" data-view="ps4" aria-pressed="true"><span class="dn-long">PlayStation 4</span><span class="dn-short" aria-hidden="true">PS4</span></button>
+      <button type="button" class="dn-wt__view" data-view="pc" aria-pressed="false">PC</button>
+      <button type="button" class="dn-wt__view" data-view="proto" aria-pressed="false">Prototype</button>
     </div>
-  </section>
+  </div>
+  <div class="dn-wt__screen" id="wt-screen">
+    <img id="wt-img" src="work/dreadnought/assets/w/home-ps4.webp" width="1600" height="900" alt="" decoding="async" loading="lazy">
+    <div class="dn-wt__hots" id="wt-hots"></div>
+  </div>
+  <div class="dn-wt__foot">
+    <p class="dn-wt__cap" id="wt-cap"></p>
+    <div class="dn-wt__nav">
+      <button type="button" class="dn-wt__btn" id="wt-prev"><span aria-hidden="true">&larr;</span> Previous</button>
+      <button type="button" class="dn-wt__btn" id="wt-next">Next <span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </div>
+  <ol class="dn-wt__steps" id="wt-steps" aria-label="Steps"></ol>
+  <p class="dn-wt__full">Final design comps, with placeholder names. <a class="pds-textlink" id="wt-full" href="work/dreadnought/assets/full/w/home-ps4.jpg" target="_blank" rel="noopener">Open this screen full size<span class="pds-vh"> (opens a new tab)</span></a></p>
+</div>
+
+<div class="dn-parts" role="group" aria-labelledby="parts-h">
+<p class="pds-label dn-parts__k" id="parts-h">Component states</p>
+<figure class="pds-figure dn-fig dn-parts__icons"><img src="work/dreadnought/assets/sys-icons.webp" width="960" height="435" alt="Eighteen module icons in teal on dark tiles." loading="lazy" decoding="async"><figcaption>Module icons, displayed at every size from 32 to 256 pixels.</figcaption></figure>
+<figure class="pds-figure dn-fig dn-parts__tiles"><img src="work/dreadnought/assets/sys-tiles-b.webp" width="1600" height="560" alt="Ship tiles in five columns: owned, owned hover, equipped, equipped hover and fully researched. Equipped adds a check mark, fully researched adds a medal, and hover adds a cyan frame." loading="lazy" decoding="async"><figcaption>One tile for every ship: owned and equipped, each with its hover state, and fully researched. The tier sets its color. <a class="pds-textlink" href="work/dreadnought/assets/full/sys-tiles.jpg" target="_blank" rel="noopener">Open the full sheet<span class="pds-vh"> (opens a new tab)</span></a></figcaption></figure>
+<figure class="pds-figure dn-fig dn-parts__btns"><img src="work/dreadnought/assets/sys-buttons.webp" width="1460" height="190" alt="Two rows of header buttons, idle above and focused below: Reject, Details, Accept, Become Elite and two Add Elite Days icons. The focused row is brighter and outlined." loading="lazy" decoding="async"><figcaption>A focused state for every header button, so a controller always shows where it is. <a class="pds-textlink" href="work/dreadnought/assets/full/header-sheet.jpg" target="_blank" rel="noopener">Open the header sheet<span class="pds-vh"> (opens a new tab)</span></a></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="launch" class="pds-band pds-band--slant" data-ground="warm" aria-labelledby="launch-h">
+<div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+<div class="pds-wrap">
+<p class="pds-eyebrow">5 · The launch</p>
+<h2 class="pds-tilt" id="launch-h">Cleared for launch</h2>
+<div class="dn-end">
+<div>
+<p class="pds-lead">The new menus went live on PC with the game's full release on Steam on October 14, 2018. PlayStation 4 got the same update about two weeks later.</p>
+<p class="pds-prose dn-prose">I designed the menus so a player could reach everything, the store included, and learn the game on three buttons without losing sight of the ship. Before any of it was built, our internal QA team and beta testers around the world tested the design.</p>
+<p class="pds-prose dn-prose">Russian and simplified Chinese arrived on PC with that update. One menu meant localizing once.</p>
+</div>
+<figure class="pds-figure dn-fig dn-end__fig"><picture><source media="(max-width: 600px)" srcset="work/dreadnought/assets/loadout-final-ps4-phone.webp" width="900" height="506"><img src="work/dreadnought/assets/loadout-final-ps4.webp" width="1600" height="900" alt="The finished PlayStation 4 loadout: the ship above, the Loadouts menu below it with L1 at its edge, weapon, module and officer briefing slots, one module's options open in a row above its slot with an info button and a stats card, and the prompt bar with Select, Back, Home and Cancel Matchmaking along the bottom." loading="lazy" decoding="async"></picture><figcaption>Every fix on one finished screen. <a class="pds-textlink" href="work/dreadnought/assets/full/ps4-2018-05-info.jpg" target="_blank" rel="noopener">Open full size<span class="pds-vh">: the finished loadout (opens a new tab)</span></a></figcaption></figure>
+</div>
+<p class="dn-last">Be more fun first, the profit will follow.</p>
+<p class="dn-credit">I designed every screen of the redesign: the menus, the wireframes and their parts. The before screens and all ship art, the 3D renders included, are Six Foot's.</p>
+</div>
+</section>
 
 </main>
 
-
-<footer class="gf gf--std" style="--acc:#4db5ff;--acc-ink:#22140d;--acc-on-dark:#4db5ff">
-  <div class="gf__wrap">
-    <div class="gf__map">
-      <div class="gf__me" id="contact" tabindex="-1"><p class="gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
-      <nav class="gf__cols" aria-label="Site map">
-        <div class="gf__solo"><p class="gf__h"><a href="index.html">Story</a></p></div>
-        <div><p class="gf__h">Featured</p><p class="gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html">Style Guide</a></li><li><a href="aods-reference/templates/index.html">Page Templates</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
-        <div><p class="gf__h">Case Studies</p><ul><li><a href="universal-email.html">Universal Email Design System (EDS)</a></li><li><a href="universal-design-system.html">Universal Design System</a></li><li><a href="agid-data-explorer.html">AGID Data Explorer</a></li><li><a href="dreadnought.html" aria-current="page">Dreadnought</a></li><li><a href="personal-websites.html">Personal Websites</a></li></ul></div>
-        <div><p class="gf__h">Snacks</p><ul><li><a href="intro-characterstudy.html">Character Study</a></li><li><a href="intro-qr-manager.html">QR Manager</a></li><li><a href="lyric-video-studio.html">Lyric Video Studio</a></li></ul></div>
-        <div class="gf__solo"><p class="gf__h"><a href="resume.html">Résumé</a></p></div>
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought" aria-current="page">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
       </nav>
     </div>
-    <div class="gf__base"><a href="#top">Back to top</a></div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
   </div>
 </footer>
-<script src="pp/system.js"></script>
-<script>addEventListener('message',function(e){var d=e.data;if(!d||!d.xframe)return;var f=document.querySelector('iframe[data-x="'+d.xframe+'"]');if(f)f.style.height=Math.ceil(d.h)+'px'});</script>
-<script src="pp/chrome.js"></script>
+<script src="work/dreadnought/page.js" defer></script>
+<script src="pds/pds.js" defer></script>
 </body>
 </html>

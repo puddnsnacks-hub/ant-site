@@ -9,7 +9,7 @@
 (function () {
   /* Set from the sheet "Portfolio page locks", Dec 10 2026. Every page not listed here is locked. */
   var OPEN = [
-    "index.html", "accessibility.html", "resume.html", "personal-websites.html", "intro-characterstudy.html", "intro-qr-manager.html", "lyric-video-studio.html",
+    "index.html", "riffbox.html", "five-word-fortune.html", "blind-agent-trials.html", "how-a-machine-reads.html", "three-writers.html", "pds-reference/docs/guide/color.html", "pds-reference/docs/guide/components.html", "pds-reference/docs/guide/index.html", "pds-reference/docs/guide/layout.html", "pds-reference/docs/guide/motion.html", "pds-reference/docs/guide/rules.html", "pds-reference/docs/guide/space.html", "pds-reference/docs/guide/typography.html", "pds-reference/docs/index.html", "pds-reference/index.html", "accessibility.html", "resume.html", "personal-websites.html", "intro-characterstudy.html", "intro-qr-manager.html", "lyric-video-studio.html",
     "aods-reference/docs/figma.html",
     "aods-reference/docs/guide/color.html",
     "aods-reference/docs/guide/components.html",

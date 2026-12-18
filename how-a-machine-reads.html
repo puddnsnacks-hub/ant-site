@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="puddn">
+<head>
+<script src="gate-config.js"></script><script src="gate.js"></script>
+<meta charset="utf-8">
+<script src="pp/focus-style.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a machine reads · Michael Lombardi</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/how-a-machine-reads.html">
+<meta name="description" content="The system still worked. It now had a reader it was not written for.">
+<meta property="og:title" content="How a machine reads · Michael Lombardi">
+<meta property="og:description" content="The system still worked. It now had a reader it was not written for.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://puddnsnacks.com/how-a-machine-reads.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/how-a-machine-reads.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A robot in a kitchen squints hard, one eyebrow down and its mouth twisted.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/how-a-machine-reads/page.css">
+</head>
+<body class="pds-page" data-subject="universal-ds" id="top">
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases">Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks">Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main" class="pds-main">
+<header class="hm-hero" data-view="machine" aria-labelledby="h1">
+  <div class="hm-face">
+    <picture><source media="(max-width:900px)" srcset="work/how-a-machine-reads/img/robot-squint-phone.webp" width="860" height="691"><img src="work/how-a-machine-reads/img/robot-squint.webp" width="1000" height="1339" fetchpriority="high" alt="A robot in a kitchen squints hard, one eyebrow down and its mouth twisted."></picture>
+    <picture class="hm-face__glad" aria-hidden="true"><source media="(max-width:900px)" srcset="work/how-a-machine-reads/img/robot-glad-phone.webp" width="841" height="698"><img src="work/how-a-machine-reads/img/robot-glad.webp" width="771" height="1029" alt=""></picture>
+  </div>
+  <div class="hm-hero__in pds-wrap">
+    <div class="hm-hero__txt">
+      <p class="pds-eyebrow">Chapter 1</p>
+      <h1 id="h1" class="pds-hero__title pds-hero__title--calm">How a machine reads</h1>
+      <p class="pds-hero__statement">The system still worked. It now had a reader it was not written for.</p>
+    </div>
+    <div class="hm-toy">
+      <div class="pds-choices" role="radiogroup" aria-label="Ways to read one line of a component description">
+        <button type="button" class="pds-choice" role="radio" aria-checked="false" data-view="person">Read it like a person</button>
+        <button type="button" class="pds-choice" role="radio" aria-checked="true" data-view="machine">Read it like a machine</button>
+        <button type="button" class="pds-choice" role="radio" aria-checked="false" data-view="keys">Write it as keys</button>
+      </div>
+      <div class="hm-sheet">
+        <p class="hm-line" data-for="person" hidden><span>aliases: light -&gt; core/color/harbor/60</span><span>· dark -&gt; core/color/harbor/30</span></p>
+        <p class="hm-line" data-for="machine"><span>aliases: <button type="button" class="hm-g" data-g="0" aria-pressed="true">light</button> <button type="button" class="hm-g" data-g="1" aria-pressed="false">-&amp;gt;</button> core<button type="button" class="hm-g" data-g="2" aria-pressed="false" aria-label="slash">/</button>color/harbor/<button type="button" class="hm-g" data-g="3" aria-pressed="false">60</button></span><span><button type="button" class="hm-g" data-g="4" aria-pressed="false" aria-label="middle dot">·</button> dark <button type="button" class="hm-g" data-g="5" aria-pressed="false">-&amp;gt;</button> core/color/harbor/30</span></p>
+        <p class="hm-line" data-for="keys" hidden><span><button type="button" class="hm-g" data-g="5" aria-pressed="false">alias</button>.<button type="button" class="hm-g" data-g="0" aria-pressed="true">light</button><button type="button" class="hm-g" data-g="1" aria-pressed="false" aria-label="colon">:</button> core<button type="button" class="hm-g" data-g="2" aria-pressed="false">.color</button>.harbor.<button type="button" class="hm-g" data-g="3" aria-pressed="false">60</button></span><span><button type="button" class="hm-g" data-g="4" aria-pressed="false">alias.dark</button>: core.color.harbor.30</span></p>
+        <div class="hm-read" aria-live="polite">
+          <p class="hm-n"><b>6</b><span>places a machine has to guess</span></p>
+          <div>
+            <p class="hm-ask">Is “light” a setting (light or dark mode), or a folder on the way to the color?</p>
+            <p class="hm-ab"><span>The light-mode setting</span><i>or</i><span>One folder in the path</span></p>
+            <button type="button" class="hm-next">See the next guess</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hm-cap">One line, two ways. As prose it leaves a machine six places to guess. As keys, none.</p>
+  </div>
+</header>
+
+<section class="pds-band pds-band--slant" data-ground="paper" aria-labelledby="reader-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <h2 id="reader-h" class="pds-tilt tl-h">A new reader arrives</h2>
+    <figure class="tl-q tl-q--big"><blockquote>“A traditional design system that had the unfortunate (or fortunate) timing of being irrelevant at release - because AI had completely changed the game”</blockquote><figcaption>Michael Lombardi</figcaption></figure>
+    <div class="tl-two tl-two--top hm-on">
+      <div class="tl-copy">
+        <p>The design file was the source, and the rules were prose for the developers who would build from it.</p>
+        <p>Then the builders changed. The people building from it began handing that work to AI build agents.</p>
+        <p>So I set out to make the system something an AI build agent could build from correctly, without guessing, and to prove that it could.</p>
+      </div>
+      <figure class="tl-q"><blockquote>“There were no manuals, nothing to look up as to how to do that”</blockquote><figcaption>Michael Lombardi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band tl-band--pic" data-ground="alt" aria-labelledby="studio-h">
+  <picture class="tl-wide"><source media="(max-width:599px)" srcset="work/how-a-machine-reads/img/print-room-phone.webp" width="900" height="701"><img src="work/how-a-machine-reads/img/print-room.webp" width="2200" height="943" loading="lazy" decoding="async" alt="A print studio with open drums of yellow, orange, teal and brown ink, and blank sheets pegged on a line to dry."></picture>
+  <div class="pds-wrap">
+    <div class="tl-two hm-studio">
+      <div class="tl-copy">
+        <h2 id="studio-h" class="pds-tilt tl-h">A studio of nine agents</h2>
+        <p>My first answer was to staff the work like the studios I knew.</p>
+        <p>On August 10 I started the system over and set it up that way: agent seats with contracts, from a program manager to builders, writing letters to each other.</p>
+        <p>On August 12 four seats audited the project blind to each other, each with its own plan. Then they read each other's proposals. I thought they would mix and match, take the best parts of each and move forward in agreement.</p>
+        <p>That was not the case. Each one hardened its position and poked holes in the others. It was like an office with a malformed company culture. I could blame the PM, but that is on me for pushing it to be a stickler.</p>
+      </div>
+      <div class="hm-tattle">
+        <figure class="tl-frame"><img src="work/how-a-machine-reads/img/robot-shrug.webp" width="900" height="1206" loading="lazy" decoding="async" alt="A robot stands in a kitchen with both palms up, looking away."></figure>
+        <figure class="pds-callout pds-callout--quote hm-pm"><blockquote class="pds-pq">the PM was so annoying and the other agents all started tattling on each other.</blockquote></figure>
+      </div>
+    </div>
+    <div class="hm-judge">
+      <div><h3>Judge Claude</h3><p>Began outside the project. I handed it four competing plans and it ruled from the papers alone.</p></div>
+      <figure class="tl-q"><blockquote>“Every serious contradiction in the four audits had one anatomy: a fact with more than one home, and nothing keeping the copies equal.”</blockquote><figcaption>The judge, in its ruling</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band tl-band--pic" data-ground="dark" aria-labelledby="lied-h">
+  <picture class="tl-wide"><source media="(max-width:599px)" srcset="work/how-a-machine-reads/img/type-above-phone.webp" width="900" height="753"><img src="work/how-a-machine-reads/img/type-above.webp" width="2200" height="943" loading="lazy" decoding="async" alt="From above, a robot hand sets metal type one letter at a time. Every letter faces backward."></picture>
+  <div class="pds-wrap">
+    <h2 id="lied-h" class="pds-tilt tl-h">The day the source lied</h2>
+    <div class="tl-two tl-two--top">
+      <div class="tl-copy">
+        <p>On August 11 I made each component's description field the single source of truth. The next day the agent writing the documentation, soon named TBT, found arrows in them stored as escaped code, took them for sloppy writing and repaired them.</p>
+        <p>The repair made them worse. That is how it learned the bridge into the design file escaped every description on write, where no person could see it.</p>
+        <p>That day I gave the agent a handle: the bot talker. TBT for short.</p>
+      </div>
+      <figure class="tl-q"><blockquote>“A repair that makes corruption worse is not a repair failing. It is the corruption telling you where it lives.”</blockquote><figcaption>TBT, August 12, in the study it wrote the day it was named</figcaption></figure>
+    </div>
+    <div class="hm-four">
+      <p class="tl-copy">We were using the only field one reader could access, for the other reader who never did. Or as TBT put it:</p>
+      <figure class="tl-q tl-q--big hm-four__q"><blockquote><span>“One field.</span> <span>One reader who never opens it,</span> <span>and one reader who can read nothing else.</span> <span>We have been writing for the wrong one.”</span></blockquote><figcaption>TBT, in the two-audiences proposal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band tl-band--pic" data-ground="warm" aria-labelledby="ask-h">
+  <picture class="tl-wide"><source media="(max-width:599px)" srcset="work/how-a-machine-reads/img/recipe-hands-phone.webp" width="900" height="622"><img src="work/how-a-machine-reads/img/recipe-hands.webp" width="2200" height="943" loading="lazy" decoding="async" alt="A person's hand holds out a handwritten recipe card while a robot hand stirs the bowl."></picture>
+  <div class="pds-wrap">
+    <h2 id="ask-h" class="pds-tilt tl-h">Asking the reader</h2>
+    <p class="tl-copy">I asked how it read my component blueprints- the order, the information hierarchy, the tokens, etc.</p>
+    <div class="hm-turn">
+      <figure class="tl-q tl-q--big"><blockquote>“Agents need to write the code that agents read.”</blockquote><figcaption>Michael Lombardi</figcaption></figure>
+    </div>
+    <div class="tl-two tl-two--top">
+      <div class="tl-copy">
+        <p>The prose became data. Nothing a builder needs was taken out. It moved into keys a machine can read once and check.</p>
+      </div>
+      <figure class="tl-q"><blockquote>“The descriptions are not prose - they are a key-value contract.”</blockquote><figcaption>TBT, August 20</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant pds-band--r" data-ground="paper" aria-labelledby="habits-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <h2 id="habits-h" class="pds-tilt tl-h">Habits that began as mistakes</h2>
+    <figure class="tl-q"><blockquote>“Every one of these was learned by getting it wrong first.”</blockquote><figcaption>The project’s rules</figcaption></figure>
+    <ul class="hm-habits">
+      <li>Measure, do not assume.</li>
+      <li>A token name may never be a prefix of another token name.</li>
+      <li>Assume the inverse side of anything is unbuilt until it has rendered.</li>
+    </ul>
+    <p class="tl-copy hm-on"><a class="pds-textlink" href="blind-agent-trials.html">The build agent trials</a> put those rules to work: hand the system to a builder who cannot reach in, and keep the list of what it could not do.</p>
+  </div>
+</section>
+
+<section class="tl-close" aria-labelledby="close-h">
+  <div class="pds-wrap">
+    <nav class="ch-nav" aria-label="Chapters">
+      <ol>
+        <li><a href="how-a-machine-reads.html" aria-current="page"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>1</span><span class="ch-nav__t">How a machine reads</span></a></li>
+        <li><a href="blind-agent-trials.html"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>2</span><span class="ch-nav__t">Builders who get no answers</span></a></li>
+        <li><a href="three-writers.html"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>3</span><span class="ch-nav__t">Three writers, one source</span></a></li>
+      </ol>
+    </nav>
+    <p class="pds-eyebrow">Agent Optimized Design System</p>
+    <h2 id="close-h" class="tl-close__h">AODS</h2>
+    <p>A design system optimized for AI build agents.</p>
+    <p class="tl-close__btns"><a class="pds-cta" href="aods-reference/docs/index.html">Documentation</a><a class="pds-textlink" href="index.html">Back to the story</a></p>
+  </div>
+</section>
+
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+</main>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
+      </nav>
+    </div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+<script src="pds/pds.js" defer></script>
+<script src="work/how-a-machine-reads/page.js" defer></script>
+</body>
+</html>

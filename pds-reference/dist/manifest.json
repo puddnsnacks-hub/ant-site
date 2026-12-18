@@ -1,0 +1,3361 @@
+{
+ "name": "PDS",
+ "version": "1.8.1",
+ "generated": "2026-12-18",
+ "tokens": {
+  "format": "css",
+  "version": "custom properties"
+ },
+ "tiers": {
+  "g": "Global. Only global tokens hold literal values.",
+  "s": "Semantic. A semantic token names a role and points at a global token.",
+  "c": "Component. A component token points at a semantic token. Components take color and type from component tokens. Spacing, widths, offsets and icon sizes may come from the semantic tier."
+ },
+ "themes": {
+  "scopeElement": "html",
+  "attribute": "data-theme",
+  "default": "puddn",
+  "themes": [
+   {
+    "id": "puddn",
+    "name": "Story"
+   },
+   {
+    "id": "snacks",
+    "name": "Snacks"
+   }
+  ],
+  "subjects": [
+   "universal-email",
+   "demo-plum",
+   "personal-websites",
+   "qr-manager",
+   "character-study",
+   "lyric-video-studio",
+   "agid",
+   "dreadnought",
+   "five-word-fortune",
+   "five-word-fortune-orange",
+   "riffbox",
+   "universal-ds",
+   "verizon-ntv"
+  ],
+  "subjectNames": {
+   "universal-email": "Universal Email",
+   "demo-plum": "Demo plum",
+   "personal-websites": "Personal Websites",
+   "qr-manager": "QR Manager",
+   "character-study": "Character Study",
+   "lyric-video-studio": "Lyric Video Studio",
+   "agid": "AGID",
+   "dreadnought": "Dreadnought",
+   "five-word-fortune": "Five Word Fortune",
+   "five-word-fortune-orange": "Five Word Fortune, orange",
+   "riffbox": "Riffbox",
+   "universal-ds": "Universal Design System",
+   "verizon-ntv": "Verizon NTV"
+  },
+  "mapping": "light = theme puddn, dark = theme snacks"
+ },
+ "color": {
+  "families": {
+   "white": "1 hex step. 5 theme roles point here, also used by agid, character-study, demo-plum, dreadnought, five-word-fortune, five-word-fortune-orange, lyric-video-studio, personal-websites, qr-manager, riffbox, universal-ds, universal-email.",
+   "cream": "5 hex steps. 11 theme roles point here, also used by verizon-ntv.",
+   "linen": "7 hex steps. 7 theme roles point here.",
+   "brown": "7 hex steps. 11 theme roles point here, also used by qr-manager.",
+   "lemon": "2 hex steps. 4 theme roles point here.",
+   "gold": "1 hex step. 5 theme roles point here, also used by agid.",
+   "orange": "1 hex step. 1 theme role point here.",
+   "burnt": "1 hex step. No role points here yet.",
+   "coral": "1 hex step. 2 theme roles point here.",
+   "teal": "5 hex steps. 7 theme roles point here.",
+   "ue-blue": "Subject ramp: universal-email. 6 hex steps.",
+   "demo-plum": "Subject ramp: demo-plum. 6 hex steps.",
+   "agid-blue": "Subject ramp: agid. 6 hex steps.",
+   "dn-blue": "Subject ramp: dreadnought. 10 hex steps.",
+   "fwf-pink": "Subject ramp: five-word-fortune, five-word-fortune-orange. 6 hex steps.",
+   "fwf-orange": "Subject ramp: five-word-fortune-orange. 6 hex steps.",
+   "rb-copper": "Subject ramp: riffbox. 8 hex steps.",
+   "uds-gold": "Subject ramp: universal-ds. 7 hex steps.",
+   "ntv-route": "6 hex steps. 2 theme roles point here, also used by verizon-ntv.",
+   "cs-orange": "Subject ramp: character-study. 6 hex steps.",
+   "lvs-green": "Subject ramp: lyric-video-studio. 6 hex steps.",
+   "qr-green": "Subject ramp: qr-manager. 6 hex steps.",
+   "pw-orange": "Subject ramp: personal-websites. 8 hex steps."
+  },
+  "lawTopics": [
+   "color"
+  ],
+  "subjects": {
+   "ids": [
+    "universal-email",
+    "demo-plum",
+    "personal-websites",
+    "qr-manager",
+    "character-study",
+    "lyric-video-studio",
+    "agid",
+    "dreadnought",
+    "five-word-fortune",
+    "five-word-fortune-orange",
+    "riffbox",
+    "universal-ds",
+    "verizon-ntv"
+   ],
+   "rungs": [
+    [
+     "10",
+     "--pds-s-color-accent-pale"
+    ],
+    [
+     "30",
+     "--pds-s-color-accent-light"
+    ],
+    [
+     "50",
+     "--pds-s-color-accent-base"
+    ],
+    [
+     "60",
+     "--pds-s-color-accent-text"
+    ],
+    [
+     "80",
+     "--pds-s-color-accent-deep"
+    ],
+    [
+     "90",
+     "--pds-s-color-accent-shadow"
+    ],
+    [
+     "hero",
+     "--pds-s-color-hero-ground"
+    ],
+    [
+     "shadow",
+     "--pds-s-color-hero-title-shadow"
+    ]
+   ]
+  },
+  "pairs": {
+   "labels": [
+    [
+     "white ink on rung 50",
+     4.5
+    ],
+    [
+     "rung 60 on the page",
+     4.5
+    ],
+    [
+     "hero ink on the hero",
+     4.5
+    ],
+    [
+     "name block ink",
+     4.5
+    ],
+    [
+     "accent on the chrome",
+     3.0
+    ]
+   ],
+   "rows": [
+    {
+     "scope": "theme default",
+     "theme": "puddn",
+     "cells": [
+      8.85,
+      8.64,
+      7.82,
+      8.85,
+      8.55
+     ]
+    },
+    {
+     "scope": "universal-email",
+     "theme": "puddn",
+     "cells": [
+      5.71,
+      6.91,
+      7.82,
+      5.71,
+      6.88
+     ]
+    },
+    {
+     "scope": "demo-plum",
+     "theme": "puddn",
+     "cells": [
+      6.85,
+      7.87,
+      13.09,
+      6.85,
+      6.3
+     ]
+    },
+    {
+     "scope": "personal-websites",
+     "theme": "puddn",
+     "cells": [
+      5.08,
+      6.29,
+      9.43,
+      5.08,
+      7.7
+     ]
+    },
+    {
+     "scope": "qr-manager",
+     "theme": "puddn",
+     "cells": [
+      5.21,
+      8.02,
+      16.93,
+      12.24,
+      8.22
+     ]
+    },
+    {
+     "scope": "character-study",
+     "theme": "puddn",
+     "cells": [
+      5.22,
+      6.44,
+      15.98,
+      6.73,
+      4.64
+     ]
+    },
+    {
+     "scope": "lyric-video-studio",
+     "theme": "puddn",
+     "cells": [
+      6.25,
+      7.47,
+      17.83,
+      16.61,
+      11.0
+     ]
+    },
+    {
+     "scope": "agid",
+     "theme": "puddn",
+     "cells": [
+      6.14,
+      7.78,
+      12.46,
+      6.14,
+      5.89
+     ]
+    },
+    {
+     "scope": "dreadnought",
+     "theme": "puddn",
+     "cells": [
+      4.54,
+      6.19,
+      17.53,
+      4.54,
+      8.75
+     ]
+    },
+    {
+     "scope": "five-word-fortune",
+     "theme": "puddn",
+     "cells": [
+      5.47,
+      6.74,
+      17.79,
+      4.98,
+      6.03
+     ]
+    },
+    {
+     "scope": "five-word-fortune-orange",
+     "theme": "puddn",
+     "cells": [
+      5.12,
+      6.44,
+      17.79,
+      5.12,
+      5.28
+     ]
+    },
+    {
+     "scope": "riffbox",
+     "theme": "puddn",
+     "cells": [
+      4.89,
+      6.45,
+      13.39,
+      4.89,
+      5.28
+     ]
+    },
+    {
+     "scope": "universal-ds",
+     "theme": "puddn",
+     "cells": [
+      5.93,
+      7.95,
+      15.29,
+      5.93,
+      8.01
+     ]
+    },
+    {
+     "scope": "verizon-ntv",
+     "theme": "puddn",
+     "cells": [
+      5.36,
+      6.8,
+      13.94,
+      5.36,
+      6.12
+     ]
+    },
+    {
+     "scope": "theme default",
+     "theme": "snacks",
+     "cells": [
+      8.85,
+      8.64,
+      11.8,
+      8.85,
+      8.55
+     ]
+    },
+    {
+     "scope": "universal-email",
+     "theme": "snacks",
+     "cells": [
+      5.71,
+      6.91,
+      7.82,
+      5.71,
+      6.88
+     ]
+    },
+    {
+     "scope": "demo-plum",
+     "theme": "snacks",
+     "cells": [
+      6.85,
+      7.87,
+      13.09,
+      6.85,
+      6.3
+     ]
+    },
+    {
+     "scope": "personal-websites",
+     "theme": "snacks",
+     "cells": [
+      5.08,
+      6.29,
+      9.43,
+      5.08,
+      7.7
+     ]
+    },
+    {
+     "scope": "qr-manager",
+     "theme": "snacks",
+     "cells": [
+      5.21,
+      8.02,
+      16.93,
+      12.24,
+      8.22
+     ]
+    },
+    {
+     "scope": "character-study",
+     "theme": "snacks",
+     "cells": [
+      5.22,
+      6.44,
+      15.98,
+      6.73,
+      4.64
+     ]
+    },
+    {
+     "scope": "lyric-video-studio",
+     "theme": "snacks",
+     "cells": [
+      6.25,
+      7.47,
+      17.83,
+      16.61,
+      11.0
+     ]
+    },
+    {
+     "scope": "agid",
+     "theme": "snacks",
+     "cells": [
+      6.14,
+      7.78,
+      12.46,
+      6.14,
+      5.89
+     ]
+    },
+    {
+     "scope": "dreadnought",
+     "theme": "snacks",
+     "cells": [
+      4.54,
+      6.19,
+      17.53,
+      4.54,
+      8.75
+     ]
+    },
+    {
+     "scope": "five-word-fortune",
+     "theme": "snacks",
+     "cells": [
+      5.47,
+      6.74,
+      17.79,
+      4.98,
+      6.03
+     ]
+    },
+    {
+     "scope": "five-word-fortune-orange",
+     "theme": "snacks",
+     "cells": [
+      5.12,
+      6.44,
+      17.79,
+      5.12,
+      5.28
+     ]
+    },
+    {
+     "scope": "riffbox",
+     "theme": "snacks",
+     "cells": [
+      4.89,
+      6.45,
+      13.39,
+      4.89,
+      5.28
+     ]
+    },
+    {
+     "scope": "universal-ds",
+     "theme": "snacks",
+     "cells": [
+      5.93,
+      7.95,
+      15.29,
+      5.93,
+      8.01
+     ]
+    },
+    {
+     "scope": "verizon-ntv",
+     "theme": "snacks",
+     "cells": [
+      5.36,
+      6.8,
+      13.94,
+      5.36,
+      6.12
+     ]
+    }
+   ],
+   "fails": 0
+  }
+ },
+ "about": "PDS is the design system this portfolio is built on.",
+ "laws": {
+  "topics": [
+   {
+    "id": "a",
+    "gloss": "Setup"
+   },
+   {
+    "id": "b",
+    "gloss": "Tokens (three tiers, global, semantic, component)"
+   },
+   {
+    "id": "c",
+    "gloss": "Look (the Story theme)"
+   },
+   {
+    "id": "d",
+    "gloss": "Structure"
+   },
+   {
+    "id": "e",
+    "gloss": "Accessibility (a rule, not a pass)"
+   }
+  ],
+  "laws": [
+   {
+    "id": "1",
+    "topic": "a",
+    "law": "Copy ds/ into your page folder as pds/ (tokens, components, js, fonts/, img/, chrome/, tools/) and never edit those files. Re-copy whenever CHANGELOG.md moves; the first line of each runtime file and the --pds-version token say which version you have.",
+    "gate": [
+     "1"
+    ],
+    "kind": "structural",
+    "why": "Every page shares one system, and a local edit or a stale copy forks it.",
+    "plain": "Every page carries its own copy of the system and never edits it. When the system moves, the page takes the new copy.",
+    "area": "chrome"
+   },
+   {
+    "id": "2",
+    "topic": "a",
+    "law": "Load in this order: pds/pds-tokens.css, pds/pds-components.css, your page.css, then <script src=\"pds/pds.js\" defer></script> at the end of body.",
+    "gate": [
+     "2"
+    ],
+    "kind": "structural",
+    "why": "A page may extend the system, and the system never overrides the page.",
+    "plain": "A page loads the tokens, then the components, then its own styles, then the script.",
+    "area": "content"
+   },
+   {
+    "id": "3",
+    "topic": "a",
+    "law": "Put data-theme=\"puddn\" (story and case studies) or data-theme=\"snacks\" (snack pages) on <html>, and class=\"pds-page\" data-subject=\"<your-subject>\" on <body>.",
+    "gate": [
+     "3"
+    ],
+    "kind": "structural",
+    "why": "The theme sets fonts, colors and shape, and the subject sets the one accent.",
+    "plain": "Each page names its theme on html and its subject on body.",
+    "area": "content"
+   },
+   {
+    "id": "4",
+    "topic": "a",
+    "law": "Wrap the page content in <main id=\"main\" class=\"pds-main\">.",
+    "gate": [
+     "4"
+    ],
+    "kind": "structural",
+    "why": "The base resets and the focus ring stay inside the content, so the header and footer keep their own look.",
+    "plain": "Page content sits in one main region, so the resets and the focus ring never reach the header or footer.",
+    "area": "content"
+   },
+   {
+    "id": "5",
+    "topic": "a",
+    "law": "Never hand-copy the chrome or restyle it: its faces are pinned (Afacad Flux and Sarabun) and never follow a page or subject face. Stamp it: python3 pds/tools/apply-chrome.py index.html --page <slug>. It writes the canonical header and footer from pds/chrome/, marks the current page and places the star (Case Studies in the Story theme, Snacks in the Snacks theme, none on the story). The lint checks the chrome is byte-identical to the stamp.",
+    "gate": [
+     "5"
+    ],
+    "kind": "structural",
+    "why": "A hand-copied header drifts, with old site maps and a star on the wrong section.",
+    "plain": "The header and footer are stamped from one source, never copied by hand, and keep their own faces.",
+    "area": "chrome"
+   },
+   {
+    "id": "5c",
+    "topic": "a",
+    "law": "The canonical site map: Story · Featured (Agent Optimized Design System (AODS): Documentation, Style Guide, Page Templates, Accessibility) · Case Studies (Universal Email Design System (EDS), Verizon NTV, AGID Data Explorer, Universal Design System, Dreadnought) · Snacks (RiffBox, Character Study, Lyric Video Studio, Five Word Fortune, QR Manager, Personal Websites) · Résumé. Personal Websites is the last Snacks entry. It lives in tools/build-chrome.py only.",
+    "gate": [
+     "5c"
+    ],
+    "kind": "structural",
+    "why": "One site map in one file keeps every menu the same.",
+    "plain": "One site map feeds every menu: Story, Featured, Case Studies, Snacks and Résumé.",
+    "area": "chrome"
+   },
+   {
+    "id": "5d",
+    "topic": "a",
+    "law": "Run python3 pds/tools/pds-lint.py index.html before handing in; zero failures except the ones it marks heuristic.",
+    "gate": [
+     "5d"
+    ],
+    "kind": "structural",
+    "why": "Most drift can be caught by a machine.",
+    "plain": "Every page runs the lint before it ships.",
+    "area": "content"
+   },
+   {
+    "id": "5a",
+    "topic": "a",
+    "law": "The header star (<span class=\"pds-gh__star\">) sits inside the nav button of the section that holds the current page: Case Studies on a case study, Snacks on a snack, Featured on a featured page; on the story page it is left out.",
+    "gate": [
+     "5a"
+    ],
+    "kind": "structural",
+    "why": "The star tells the reader where they are.",
+    "plain": "A star in the header sits on the section that holds the page.",
+    "area": "chrome"
+   },
+   {
+    "id": "6",
+    "topic": "b",
+    "law": "Global tokens --pds-g-* hold every literal value (colors, faces, sizes, space, offsets, angles); nothing else may hold a literal.",
+    "gate": [
+     "6"
+    ],
+    "kind": "structural",
+    "why": "A value changes in one place.",
+    "plain": "Only global tokens hold literal values.",
+    "area": "color"
+   },
+   {
+    "id": "7",
+    "topic": "b",
+    "law": "Semantic tokens --pds-s-* name a role and point only at a --pds-g-* token.",
+    "gate": [
+     "7"
+    ],
+    "kind": "structural",
+    "why": "Themes swap meaning, not values.",
+    "plain": "A semantic token names a role and points at a global token.",
+    "area": "content"
+   },
+   {
+    "id": "8",
+    "topic": "b",
+    "law": "Component tokens --pds-c-* point only at a --pds-s-* token.",
+    "gate": [
+     "8"
+    ],
+    "kind": "structural",
+    "why": "The chain never breaks.",
+    "plain": "A component token points at a semantic token.",
+    "area": "content"
+   },
+   {
+    "id": "9",
+    "topic": "b",
+    "law": "In CSS, colors and type always come from a --pds-c-* token; spacing, widths, offsets and icon sizes may come from --pds-s-space-*, --pds-s-width-*, --pds-s-offset-*, --pds-s-icon-*.",
+    "gate": [
+     "9"
+    ],
+    "kind": "structural",
+    "why": "Color and type need the component layer so a theme can change them.",
+    "plain": "Components take color and type from component tokens. Spacing, widths, offsets and icon sizes may come from the semantic tier.",
+    "area": "color"
+   },
+   {
+    "id": "10",
+    "topic": "b",
+    "law": "Your page.css defines only --page-* tokens, never --pds-* (copies of folded ramps get deleted). It follows the same rule: no hex, rgb or px literal for a color or type size; if you need a new value, request a global token and use a local --page-* token pointing at an existing --pds-s-* until it lands.",
+    "gate": [
+     "10"
+    ],
+    "kind": "structural",
+    "why": "The token structure stays comparable across pages.",
+    "plain": "A page defines only its own page tokens, with no typed colors or type sizes. A new value is requested from the system.",
+    "area": "color"
+   },
+   {
+    "id": "10a",
+    "topic": "b",
+    "law": "Rebuilt product screens and artwork may hold their own colors as --page-screen-* tokens, declared once in a commented block at the top of page.css (/* page-screen: colors of the rebuilt <product> screens; not decoration */), and read only inside the rebuilt screen or artwork. The lint exempts them.",
+    "gate": [
+     "10a"
+    ],
+    "kind": "structural",
+    "why": "A faithful rebuild needs the product's own colors, and the page around it still uses the system.",
+    "plain": "A rebuilt product screen may keep its own colors, declared once and used only inside that screen.",
+    "area": "color"
+   },
+   {
+    "id": "11",
+    "topic": "b",
+    "law": "A subject's rung 50 is at least 30 degrees of hue from every other subject in the same menu. A subject is a full ramp (rungs 10, 30, 50, 60, 80, 90) plus a hero ground and a hero-title shadow; it repoints only the --pds-s-color-accent-* and --pds-s-color-hero-* tokens.",
+    "gate": [
+     "11"
+    ],
+    "kind": "structural",
+    "why": "Inside a theme only the accent varies, so neighbors in a menu stay easy to tell apart.",
+    "plain": "A subject is a full ramp with a hero ground and a title shadow, and its rung 50 must sit at least 30 degrees of hue from every other subject in the same menu.",
+    "area": "color"
+   },
+   {
+    "id": "12",
+    "topic": "b",
+    "law": "Rung 50 carries white ink at 4.5:1 or better; rung 60 is the label and link color on light grounds; rung 30 is for dark grounds and shadows.",
+    "gate": [
+     "12"
+    ],
+    "kind": "structural",
+    "why": "The rung carries the contrast, so no subject needs its own check.",
+    "plain": "Rung 50 carries white text at 4.5:1 or better. Rung 60 is for labels and links on light grounds. Rung 30 is for dark grounds and shadows.",
+    "area": "color"
+   },
+   {
+    "id": "13",
+    "topic": "b",
+    "law": "Never rename or remove a token or class after v1; only add.",
+    "gate": [
+     "13"
+    ],
+    "kind": "structural",
+    "why": "Many pages build on the system at once.",
+    "plain": "A token or class is never renamed or removed. The system only adds.",
+    "area": "content"
+   },
+   {
+    "id": "14",
+    "topic": "c",
+    "law": "Corners are square; circles only for round things (icon buttons, number dots, swatches, back to top).",
+    "gate": [
+     "14"
+    ],
+    "kind": "look",
+    "why": null,
+    "plain": "Corners are square. Circles are for round things: icon buttons, number dots, swatches and back to top.",
+    "area": "shape"
+   },
+   {
+    "id": "15",
+    "topic": "c",
+    "law": "No gradients and no black strokes; colors meet on hard edges, and ordinary containers are borderless or carry the quiet edge (--pds-c-tab-edge, --pds-c-book-edge).",
+    "gate": [
+     "15"
+    ],
+    "kind": "look",
+    "why": null,
+    "plain": "No gradients and no black strokes. Colors meet on hard edges, and ordinary containers have no border or a quiet edge.",
+    "area": "color"
+   },
+   {
+    "id": "16",
+    "topic": "c",
+    "law": "The story callout (.pds-callout, .pds-learn) is the only tilted card: no border, an 8 px white ring, two hard offset shadows, a 2 degree tilt. Use it for one pull quote per page, a decision callout at most once per section, and learn-more links.",
+    "gate": [
+     "16"
+    ],
+    "kind": "look",
+    "why": "The tilted card stops being special when it is everywhere.",
+    "plain": "The tilted callout is the one special card: one pull quote per page, at most one decision callout per section, and learn-more links.",
+    "area": "shape"
+   },
+   {
+    "id": "17",
+    "topic": "c",
+    "law": "Body is Sarabun 19/30 at 500 (18/28 on phones); lead 21/32; pull quotes Fraunces italic 26/36 at 600; labels Sarabun 13/16 at 700, caps, 0.14em; headings Afacad Flux 900.",
+    "gate": [
+     "17"
+    ],
+    "kind": "look",
+    "why": null,
+    "plain": "Body text is Sarabun, quotes are Fraunces italic and headings are Afacad Flux, at the story page's sizes.",
+    "area": "type"
+   },
+   {
+    "id": "18",
+    "topic": "c",
+    "law": "Every weight used is loaded (pds-tokens.css loads Sarabun 400, 500, 600, 700, Afacad Flux and Fraunces variable), and font-synthesis-weight: none is on.",
+    "gate": [
+     "18"
+    ],
+    "kind": "look",
+    "why": "The browser must never fake a bold.",
+    "plain": "Every weight in use is loaded, and font synthesis is off.",
+    "area": "type"
+   },
+   {
+    "id": "19",
+    "topic": "c",
+    "law": "Never stretch an image: fixed aspect-ratio boxes with object-fit: cover or contain.",
+    "gate": [
+     "19"
+    ],
+    "kind": "look",
+    "why": "I never stretch an image.",
+    "plain": "Every image sits in a fixed-ratio box, cropped or fitted, never stretched.",
+    "area": "image"
+   },
+   {
+    "id": "20",
+    "topic": "c",
+    "law": "Category or data colors are never decoration; a subject's ramp is the only decorative color it adds. The accent fill is allowed on the name block, dividers, footer frame, CTA, rules and one callout; never as a band ground, and never as heading or paragraph text color beyond the H1's shadow.",
+    "gate": [
+     "20"
+    ],
+    "kind": "look",
+    "why": "Color must mean something, and a little accent goes far.",
+    "plain": "A subject's ramp is the only decorative color a subject adds. The accent fills the name block, dividers, footer frame, button, rules and one callout, never a band ground, and never heading or paragraph text.",
+    "area": "color"
+   },
+   {
+    "id": "20a",
+    "topic": "c",
+    "law": "Fonts are set per theme, with one exception: in the Snacks theme a subject may carry the display and body faces its live product uses today, folded into the DS globals as subject-level tokens (QR Manager: Boldonse display, Libertinus Serif body). Label and chrome faces stay the theme's.",
+    "gate": [
+     "20a"
+    ],
+    "kind": "look",
+    "why": "A snack is a doorway to its product, and the faces it uses today are part of how it feels.",
+    "plain": "A snack may keep the faces its live product uses. Labels and the chrome stay the theme's.",
+    "area": "chrome"
+   },
+   {
+    "id": "20b",
+    "topic": "c",
+    "law": "Radius is a theme value: the Snacks theme rounds cards, frames, buttons and tabs by 6 px through --pds-s-radius; the Story theme is square. Never set a radius in page.css.",
+    "gate": [
+     "20b"
+    ],
+    "kind": "look",
+    "why": "The story page is square, and the live snack apps are rounded.",
+    "plain": "The Snacks theme rounds cards, frames, buttons and tabs by 6 px. The Story theme stays square.",
+    "area": "shape"
+   },
+   {
+    "id": "20c",
+    "topic": "c",
+    "law": "Exception to 20 for snack pages built as ads: in the Snacks theme a page may run one full-bleed band whose ground is a rung of its subject's ramp, with every text and ground pair on it meeting WCAG AA: 4.5:1, or 3:1 for large text (24 px and up, or 18.66 px and up at bold weight). Build it with .pds-band--loud (rung 50 with the accent ink) or .pds-band--bright (the subject's bright with the hero ground as ink) instead of a local rule. The Story theme keeps rule 20 with no exception, and pds-lint.py flags a ramp band there.",
+    "gate": [
+     "20c"
+    ],
+    "kind": "look",
+    "why": "A snack built as an ad can be loud once, and one band is what the five snack pages use.",
+    "plain": "A snack built as an ad may run one loud band in its own ramp, with every text on it at WCAG AA.",
+    "area": "color"
+   },
+   {
+    "id": "20d",
+    "topic": "c",
+    "law": "Errors and \"don't\" examples use the error red (--pds-c-error-edge for edges and rules, --pds-c-error-ink for text, 4.5:1 or better on the page, alt and warm grounds). Gold and the highlight stay for good things and the warning coral stays for warnings.",
+    "gate": [
+     "20d"
+    ],
+    "kind": "look",
+    "why": "Red means stop, and gold stays for good things.",
+    "plain": "Errors and don'ts are red. Gold and the highlight mean good, and coral means warning.",
+    "area": "color"
+   },
+   {
+    "id": "20e",
+    "topic": "c",
+    "law": "A live type specimen or demo sets its faces through --pds-s-font-specimen-* and --pds-s-weight-specimen-*, never through --pds-g-*, and never uses them for page text.",
+    "gate": [
+     "20e"
+    ],
+    "kind": "look",
+    "why": "A specimen shows the face itself, and the token chain stays intact.",
+    "plain": "A type specimen sets its faces through specimen tokens, and page text never uses them.",
+    "area": "type"
+   },
+   {
+    "id": "21",
+    "topic": "d",
+    "law": "Sections are .pds-band with a tapered divider (.pds-edge); alternate pds-band--r on every other band, and let pds.js set the thickness.",
+    "gate": [
+     "21"
+    ],
+    "kind": "structural",
+    "why": null,
+    "plain": "Each section is a band that opens on a tapered divider, alternating sides.",
+    "area": "layout"
+   },
+   {
+    "id": "22",
+    "topic": "d",
+    "law": "Band grounds alternate paper, alt, warm, with at most two dark bands on a page.",
+    "gate": [
+     "22"
+    ],
+    "kind": "structural",
+    "why": "Rhythm without noise.",
+    "plain": "Band grounds alternate paper, alt and warm, with at most two dark bands on a page.",
+    "area": "layout"
+   },
+   {
+    "id": "23",
+    "topic": "d",
+    "law": "A container holding a group of items has a fill different from the items (.pds-group); a single item gets no wrapper.",
+    "gate": [
+     "23"
+    ],
+    "kind": "structural",
+    "why": "A different fill shows what belongs together, and a lone item needs no box.",
+    "plain": "A group of items gets a fill different from the items. A single item gets no box.",
+    "area": "layout"
+   },
+   {
+    "id": "24",
+    "topic": "d",
+    "law": "Folder tabs (.pds-tabs) are for parallel options only, never a sequence; the selected tab joins its white panel.",
+    "gate": [
+     "24"
+    ],
+    "kind": "structural",
+    "why": "Tabs say the options are equal. A sequence takes the stepper.",
+    "plain": "Folder tabs hold parallel options, never a sequence.",
+    "area": "content"
+   },
+   {
+    "id": "25",
+    "topic": "d",
+    "law": "Tips (.pds-tip) start collapsed, one open at a time, click an open tip to close it, label \"Tip · Category\", no dismiss button.",
+    "gate": [
+     "25"
+    ],
+    "kind": "structural",
+    "why": "The reasoning is there for a reader who wants it and out of the way for one who does not.",
+    "plain": "Tips start closed, one opens at a time, and a second click closes it.",
+    "area": "type"
+   },
+   {
+    "id": "26",
+    "topic": "d",
+    "law": "Nothing sticky except the header, no inner scroll areas, no autoscroll.",
+    "gate": [
+     "26"
+    ],
+    "kind": "structural",
+    "why": "Content moves with the page, so nothing hides text or traps the reader.",
+    "plain": "Nothing sticks but the header, and nothing scrolls inside its own box.",
+    "area": "chrome"
+   },
+   {
+    "id": "27",
+    "topic": "d",
+    "law": "Any link that leaves the portfolio opens in a new tab (target=\"_blank\" rel=\"noopener\").",
+    "gate": [
+     "27"
+    ],
+    "kind": "structural",
+    "why": "The reader keeps their place in the portfolio.",
+    "plain": "A link that leaves the portfolio opens a new tab.",
+    "area": "content"
+   },
+   {
+    "id": "27a",
+    "topic": "d",
+    "law": "A product visual that a control swaps goes in .pds-stage (set --pds-ratio); a phone screen or live app goes in .pds-frame.",
+    "gate": [
+     "27a"
+    ],
+    "kind": "structural",
+    "why": "An image is never stretched, and the effect lands where the reader is.",
+    "plain": "A visual that a control swaps sits in a stage. A phone screen sits in a frame.",
+    "area": "layout"
+   },
+   {
+    "id": "27b",
+    "topic": "d",
+    "law": "The header name block reads --pds-s-color-accent-chrome; a bright-seed snack may set it to its bright rung with dark -chrome-ink (4.5:1 checked).",
+    "gate": [
+     "27b"
+    ],
+    "kind": "structural",
+    "why": "A bright seed reads well in the name block with dark ink.",
+    "plain": "A bright subject may fill the header name block with its bright rung and dark ink.",
+    "area": "color"
+   },
+   {
+    "id": "27c",
+    "topic": "d",
+    "law": "The challenge and the solution are both stated on the first screen, either as cards (.pds-hcard, .pds-hcard--alt) or, when the hero carries a full illustration or a live product visual, as a statement (.pds-hero__statement: one or two plain sentences under the title, lead size, no box).",
+    "gate": [
+     "27c"
+    ],
+    "kind": "structural",
+    "why": "A boxed card beside a rich visual makes the hero heavier than the page.",
+    "plain": "The challenge and the solution are both on the first screen, as two cards or one plain statement.",
+    "area": "content"
+   },
+   {
+    "id": "27d",
+    "topic": "d",
+    "law": "Never state the challenge more than once on a page.",
+    "gate": [
+     "27d"
+    ],
+    "kind": "structural",
+    "why": "Repetition reads as padding.",
+    "plain": "The challenge is stated once.",
+    "area": "content"
+   },
+   {
+    "id": "27e",
+    "topic": "d",
+    "law": "The hero ends with one quiet meta line (.pds-hero__meta). Its first part is the kind of work, \"Client work\" or \"Personal project\", never \"Case study\" or \"Snack\": kind of work · client or \"Personal project\" · role · year (a snack: \"Personal project\" · year · where it is live), each part from facts.md. No role block and no \"what I did\" section; the fuller role and outcome stay near the end.",
+    "gate": [
+     "27e"
+    ],
+    "kind": "structural",
+    "why": null,
+    "plain": "The hero ends on a quiet meta line: the kind of work, the client or project, the role and the year.",
+    "area": "layout"
+   },
+   {
+    "id": "27f",
+    "topic": "d",
+    "law": "An outcome appears only when facts.md has one, as sourced; otherwise the page ends at what was delivered or shipped.",
+    "gate": [
+     "27f"
+    ],
+    "kind": "structural",
+    "why": "A claimed result needs a source.",
+    "plain": "An outcome appears only when a source holds it.",
+    "area": "content"
+   },
+   {
+    "id": "27g",
+    "topic": "d",
+    "law": "Use .pds-hcard--flat (no shadow) when the hero ground is dark and the subject's rung-90 shadow sits close to it; otherwise keep the default card.",
+    "gate": [
+     "27g"
+    ],
+    "kind": "structural",
+    "why": "On a dark hero a close shadow reads as a mistake.",
+    "plain": "A hero card drops its shadow on a dark hero where the shadow sits too close.",
+    "area": "color"
+   },
+   {
+    "id": "27h",
+    "topic": "d",
+    "law": "Use .pds-hero__title--calm when the hero's first read is a product visual, illustration or live proof that already tilts, layers or carries strong color, so the title supports it; use the default tilted title when the title is the hero's main event (cards or statement heroes). The calm title keeps the full hero title size (88 px, 44 on phones); never shrink it. Before v1.6 the rule read: use .pds-hero__title--calm (no tilt, no shadow) only when the hero already carries a strong visual (illustration, live product); the default tilted, shadowed title stays everywhere else.",
+    "gate": [
+     "27h"
+    ],
+    "kind": "structural",
+    "why": "A tilted title beside a rich visual reads heavy.",
+    "plain": "The title sits level when the hero's picture already carries the energy. Otherwise it tilts.",
+    "area": "color"
+   },
+   {
+    "id": "27i",
+    "topic": "d",
+    "law": "The Snacks theme draws callouts and cards lighter through its tokens (4 px ring, about half the offsets); do not restyle them in page.css.",
+    "gate": [
+     "27i"
+    ],
+    "kind": "structural",
+    "why": "A short page needs less weight.",
+    "plain": "Snack callouts and cards are lighter, through the theme's tokens alone.",
+    "area": "shape"
+   },
+   {
+    "id": "27j",
+    "topic": "d",
+    "law": "The back-to-top button shows only at 768 px and wider; on phones the footer's \"Back to top\" link and the sticky header do the job, so nothing covers text at 390. Never put a fixed control over content on phones.",
+    "gate": [
+     "27j"
+    ],
+    "kind": "structural",
+    "why": "A fixed button covers text on a phone.",
+    "plain": "Back to top shows on wide screens only. On a phone, nothing fixed covers the text.",
+    "area": "chrome"
+   },
+   {
+    "id": "27k",
+    "topic": "d",
+    "law": "The hero meta line (.pds-hero__meta) is the last line of the hero text column, in sentence case, once per page; never repeated in a closing band.",
+    "gate": [
+     "27k"
+    ],
+    "kind": "structural",
+    "why": null,
+    "plain": "The meta line appears once, as the last line of the hero.",
+    "area": "layout"
+   },
+   {
+    "id": "27l",
+    "topic": "d",
+    "law": "Eyebrows: a case-study hero eyebrow is the project name; a snack hero eyebrow is \"Snack · <name>\". Case-study sections are numbered (\"n · Name\"); snack sections carry one unnumbered eyebrow. One eyebrow line per section.",
+    "gate": [
+     "27l"
+    ],
+    "kind": "structural",
+    "why": "One pattern per template.",
+    "plain": "One eyebrow per section. Case studies number their sections, and snacks do not.",
+    "area": "layout"
+   },
+   {
+    "id": "27m",
+    "topic": "d",
+    "law": "Section 1 is never named problem, challenge or issue: the hero already holds the challenge (27d).",
+    "gate": [
+     "27m"
+    ],
+    "kind": "structural",
+    "why": "The hero already holds the challenge.",
+    "plain": "Section 1 is never called problem, challenge or issue.",
+    "area": "layout"
+   },
+   {
+    "id": "27n",
+    "topic": "d",
+    "law": "One primary .pds-cta per band; a second action is a text link (.pds-textlink). Never build a local button.",
+    "gate": [
+     "27n"
+    ],
+    "kind": "structural",
+    "why": "One clear action per band, and every button comes from the system.",
+    "plain": "One primary button per band. A second action is a text link.",
+    "area": "layout"
+   },
+   {
+    "id": "27o",
+    "topic": "d",
+    "law": "A snack ends with .pds-close: one heading, one sentence, one .pds-cta (new tab); the standard ground, accent only on the button, no meta.",
+    "gate": [
+     "27o"
+    ],
+    "kind": "structural",
+    "why": "Every snack ends the same way, with the accent only on the button.",
+    "plain": "A snack ends on one closing band: a heading, a sentence and the way into the app.",
+    "area": "color"
+   },
+   {
+    "id": "27p",
+    "topic": "d",
+    "law": "The hero's composition is the page's own: cards, statement, product-first or live-proof. Do not reuse the reference composition unchanged (dark ground, tilted title, cream card over yellow card), and neighbors in the menu use different compositions.",
+    "gate": [
+     "27p"
+    ],
+    "kind": "structural",
+    "why": "Neighbors in the menu should not look alike.",
+    "plain": "Each hero has its own composition, and menu neighbors never share one.",
+    "area": "shape"
+   },
+   {
+    "id": "28",
+    "topic": "e",
+    "law": "Focus is visible on everything (the system ring: 3 px ink outline plus a gold halo).",
+    "gate": [
+     "28"
+    ],
+    "kind": "structural",
+    "why": "Keyboard users need to see where they are.",
+    "plain": "Focus is visible on everything.",
+    "area": "color"
+   },
+   {
+    "id": "29",
+    "topic": "e",
+    "law": "Tabs and radios use roles, roving tabindex and arrow keys (pds.js does it when the markup matches reference.html).",
+    "gate": [
+     "29"
+    ],
+    "kind": "structural",
+    "why": "Assistive technology knows what each control is and how to move through it.",
+    "plain": "Tabs and radios have their roles and move with the arrow keys.",
+    "area": "content"
+   },
+   {
+    "id": "30",
+    "topic": "e",
+    "law": "Text contrast is 4.5:1 or better (3:1 for text 24 px and up or 19 px bold).",
+    "gate": [
+     "30"
+    ],
+    "kind": "structural",
+    "why": "The text meets WCAG AA.",
+    "plain": "Text meets 4.5:1, or 3:1 when it is large.",
+    "area": "color"
+   },
+   {
+    "id": "31",
+    "topic": "e",
+    "law": "Reduced motion is respected (pds-components.css turns transitions off).",
+    "gate": [
+     "31"
+    ],
+    "kind": "structural",
+    "why": "Some readers get sick from motion.",
+    "plain": "With reduced motion on, nothing moves.",
+    "area": "motion"
+   },
+   {
+    "id": "32",
+    "topic": "e",
+    "law": "No sideways scroll at 390, 1024, 1440 or 1920.",
+    "gate": [
+     "32"
+    ],
+    "kind": "structural",
+    "why": "A reader on a phone never pans sideways.",
+    "plain": "No page scrolls sideways, from a phone to a wide screen.",
+    "area": "layout"
+   }
+  ]
+ },
+ "layout": {
+  "grounds": [
+   {
+    "id": "paper",
+    "attr": "no data-ground (the default)",
+    "token": "--pds-c-band-ground-paper",
+    "puddn": "#fff8eb",
+    "snacks": "#fff8eb"
+   },
+   {
+    "id": "warm",
+    "attr": "data-ground=\"warm\"",
+    "token": "--pds-c-band-ground-warm",
+    "puddn": "#ffebc7",
+    "snacks": "#ffebc7"
+   },
+   {
+    "id": "alt",
+    "attr": "data-ground=\"alt\"",
+    "token": "--pds-c-band-ground-alt",
+    "puddn": "#eae3db",
+    "snacks": "#eae3db"
+   },
+   {
+    "id": "dark",
+    "attr": "data-ground=\"dark\"",
+    "token": "--pds-c-band-ground-dark",
+    "puddn": "#00566b",
+    "snacks": "#452f23"
+   },
+   {
+    "id": "loud",
+    "attr": ".pds-band--loud (rule 20c, Snacks theme only)",
+    "token": "--pds-c-band-ground-loud",
+    "puddn": "#005167",
+    "snacks": "#005167"
+   },
+   {
+    "id": "bright",
+    "attr": ".pds-band--bright (rule 20c, Snacks theme only)",
+    "token": "--pds-c-band-ground-bright",
+    "puddn": "#ffd051",
+    "snacks": "#ffd051"
+   }
+  ],
+  "edges": {
+   "note": "thick side right, right, left, left, repeating; thin end 16; thick end 24 to 48 in steps of 4, ranked by section height; phones 16 to 32",
+   "deterministic": "Deterministic. The sizes depend only on the settled layout: ranked by each section's height, ties broken by document order, recomputed after fonts, window load and images in the bands decode, and again (debounced) whenever a section changes size. A pass that would give the same sizes writes nothing, and nothing animates.",
+   "colors": [
+    "accent",
+    "deep",
+    "highlight",
+    "light"
+   ],
+   "source": "pds.js"
+  },
+  "measures": [
+   {
+    "token": "--pds-s-gutter",
+    "puddn": "clamp(16px,5.5vw,80px)",
+    "snacks": "clamp(16px,5.5vw,80px)",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-page",
+    "puddn": "1200px",
+    "snacks": "1200px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-chrome",
+    "puddn": "1440px",
+    "snacks": "1440px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-lead",
+    "puddn": "760px",
+    "snacks": "760px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-slant",
+    "puddn": "48px",
+    "snacks": "24px",
+    "phone": "24px"
+   },
+   {
+    "token": "--pds-s-band-pad-top",
+    "puddn": "96px",
+    "snacks": "72px",
+    "phone": "64px"
+   },
+   {
+    "token": "--pds-s-band-pad-bottom",
+    "puddn": "128px",
+    "snacks": "96px",
+    "phone": "80px"
+   },
+   {
+    "token": "--pds-s-measure-outcome",
+    "puddn": "860px",
+    "snacks": "860px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-title",
+    "puddn": "1040px",
+    "snacks": "1040px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-heading",
+    "puddn": "960px",
+    "snacks": "960px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-card",
+    "puddn": "460px",
+    "snacks": "460px",
+    "phone": null
+   },
+   {
+    "token": "--pds-s-measure-frame",
+    "puddn": "402px",
+    "snacks": "402px",
+    "phone": null
+   }
+  ],
+  "phoneBreakpoint": "767px",
+  "chrome": {
+   "header": "chrome/header.html",
+   "footer": "chrome/footer.html",
+   "tokens": [
+    "--pds-s-color-chrome-ground",
+    "--pds-s-color-chrome-deep",
+    "--pds-s-color-chrome-ink",
+    "--pds-s-color-chrome-link",
+    "--pds-s-color-chrome-strip",
+    "--pds-s-color-chrome-rule",
+    "--pds-s-color-chrome-rule-2",
+    "--pds-s-chrome-totop-inset",
+    "--pds-s-chrome-offscreen",
+    "--pds-s-chrome-nav-gap",
+    "--pds-s-chrome-name-min",
+    "--pds-s-chrome-home-x",
+    "--pds-s-chrome-home-y",
+    "--pds-s-chrome-home-w",
+    "--pds-s-chrome-home-x-sm",
+    "--pds-s-chrome-home-y-sm",
+    "--pds-s-chrome-home-w-sm",
+    "--pds-s-chrome-name-pad-sm",
+    "--pds-s-chrome-panel-min",
+    "--pds-s-chrome-panel-who",
+    "--pds-s-chrome-toggle-min",
+    "--pds-s-chrome-bar-h",
+    "--pds-s-chrome-footer-h",
+    "--pds-s-chrome-scroll-pad",
+    "--pds-s-chrome-star-w",
+    "--pds-s-chrome-star-h",
+    "--pds-s-chrome-star-sh"
+   ]
+  }
+ },
+ "motion": {
+  "durations": {
+   "fast": ".15s",
+   "mid": ".2s"
+  },
+  "moves": [
+   {
+    "selector": ".pds-learn,.pds-learn__go svg",
+    "property": "transform",
+    "duration": "--pds-s-duration-fast"
+   },
+   {
+    "selector": ".pds-tip__c",
+    "property": "transform",
+    "duration": "--pds-s-duration-mid"
+   },
+   {
+    "selector": ".pds-book__a",
+    "property": "transform",
+    "duration": "--pds-s-duration-fast"
+   },
+   {
+    "selector": ".pds-book__a",
+    "property": "box-shadow",
+    "duration": "--pds-s-duration-fast"
+   },
+   {
+    "selector": ".pds-gh__link,.pds-gh__btn",
+    "property": "color",
+    "duration": "--pds-s-duration-fast"
+   }
+  ],
+  "animations": 0,
+  "keyframes": [],
+  "reduce": ".pds-page *,.pds-page *::before,.pds-page *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}",
+  "noPreferenceBlocks": 4,
+  "reducedMotionBlocks": 1
+ },
+ "layers": [],
+ "families": {
+  "order": [
+   "page",
+   "type",
+   "hero",
+   "story",
+   "choosing",
+   "library",
+   "actions",
+   "chrome"
+  ],
+  "gloss": {
+   "page": "the user reads inside it",
+   "type": "the user reads",
+   "hero": "the user meets the project",
+   "story": "the user follows the argument",
+   "choosing": "the user switches what they see",
+   "library": "the user opens the documents",
+   "actions": "the user goes somewhere",
+   "chrome": "the user finds their way around the portfolio"
+  },
+  "members": {
+   "page": [
+    "page",
+    "main",
+    "wrap",
+    "band",
+    "edge",
+    "vh",
+    "figure",
+    "stage",
+    "frame"
+   ],
+   "type": [
+    "eyebrow",
+    "label",
+    "tilt",
+    "h3",
+    "lead",
+    "prose",
+    "pq",
+    "textlink",
+    "role",
+    "spark"
+   ],
+   "hero": [
+    "hero",
+    "hcard"
+   ],
+   "story": [
+    "callout",
+    "key",
+    "group",
+    "tips",
+    "tip",
+    "decisions",
+    "decision",
+    "outcome"
+   ],
+   "choosing": [
+    "tabs",
+    "tab",
+    "panels",
+    "panel",
+    "choices",
+    "choice",
+    "stepper",
+    "step"
+   ],
+   "library": [
+    "learn",
+    "library",
+    "shelf",
+    "books",
+    "book"
+   ],
+   "actions": [
+    "cta",
+    "close",
+    "totop"
+   ],
+   "chrome": [
+    "gh",
+    "gf"
+   ]
+  }
+ },
+ "components": {
+  "page": {
+   "id": "page",
+   "family": "page",
+   "class": "pds-page",
+   "summary": "Each page names its theme on html and its subject on body. (rule 3)",
+   "laws": [
+    "3"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "body",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "band",
+    "book",
+    "books",
+    "callout",
+    "choice",
+    "choices",
+    "close",
+    "cta",
+    "decision",
+    "decisions",
+    "edge",
+    "eyebrow",
+    "figure",
+    "frame",
+    "gf",
+    "gh",
+    "group",
+    "hcard",
+    "hero",
+    "key",
+    "label",
+    "lead",
+    "learn",
+    "library",
+    "main",
+    "outcome",
+    "panel",
+    "panels",
+    "pq",
+    "prose",
+    "role",
+    "shelf",
+    "spark",
+    "stage",
+    "step",
+    "stepper",
+    "tab",
+    "tabs",
+    "tilt",
+    "tip",
+    "tips",
+    "totop",
+    "vh",
+    "wrap"
+   ],
+   "html": "",
+   "tokens": [
+    "--pds-c-page-ground",
+    "--pds-c-page-ink",
+    "--pds-c-page-font",
+    "--pds-c-page-weight",
+    "--pds-c-page-size",
+    "--pds-c-page-line",
+    "--pds-c-page-tracking"
+   ],
+   "font": "Sarabun",
+   "block": "7 c- tokens"
+  },
+  "main": {
+   "id": "main",
+   "family": "page",
+   "class": "pds-main",
+   "summary": "Page content sits in one main region, so the resets and the focus ring never reach the header or footer. (rule 4)",
+   "laws": [
+    "4"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "main",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "band",
+    "book",
+    "books",
+    "callout",
+    "choice",
+    "choices",
+    "close",
+    "cta",
+    "decision",
+    "decisions",
+    "edge",
+    "eyebrow",
+    "figure",
+    "frame",
+    "group",
+    "hcard",
+    "hero",
+    "key",
+    "label",
+    "lead",
+    "learn",
+    "library",
+    "outcome",
+    "panel",
+    "panels",
+    "pq",
+    "prose",
+    "role",
+    "shelf",
+    "spark",
+    "stage",
+    "step",
+    "stepper",
+    "tab",
+    "tabs",
+    "tilt",
+    "tip",
+    "tips",
+    "totop",
+    "vh",
+    "wrap"
+   ],
+   "html": "",
+   "tokens": [
+    "--pds-c-focus-ring",
+    "--pds-c-focus-halo",
+    "--pds-c-band-pad-bottom"
+   ],
+   "font": "inherits",
+   "block": "3 c- tokens"
+  },
+  "wrap": {
+   "id": "wrap",
+   "family": "page",
+   "class": "pds-wrap",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "callout",
+    "eyebrow",
+    "hcard",
+    "hero",
+    "pq",
+    "spark"
+   ],
+   "html": "<div class=\"pds-wrap\">\n<p class=\"pds-eyebrow\">v1.8 · Loud band, theme snacks only</p>\n<h2 class=\"pds-tilt\" id=\"v18l-h\">pds-band--loud</h2>\n<p class=\"pds-lead\">Rung 50 with the accent ink. One per snack page at most (rule 20c). Never in theme puddn.</p>\n</div>",
+   "tokens": [
+    "--pds-c-page-measure",
+    "--pds-c-page-gutter"
+   ],
+   "font": "inherits",
+   "block": "2 c- tokens"
+  },
+  "band": {
+   "id": "band",
+   "family": "page",
+   "class": "pds-band",
+   "summary": "Each section is a band that opens on a tapered divider, alternating sides. (rule 21)",
+   "laws": [
+    "21"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "section",
+   "parts": [],
+   "props": {
+    "modifier": [
+     "bright",
+     "loud",
+     "r",
+     "slant"
+    ],
+    "data-ground": [
+     "alt",
+     "dark",
+     "warm"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "choice",
+    "choices",
+    "edge",
+    "eyebrow",
+    "label",
+    "lead",
+    "learn",
+    "panel",
+    "panels",
+    "prose",
+    "tab",
+    "tabs",
+    "tilt",
+    "tip",
+    "tips",
+    "wrap"
+   ],
+   "html": "<section aria-labelledby=\"v18b-h\" class=\"pds-band pds-band--slant pds-band--bright\">\n<div aria-hidden=\"true\" class=\"pds-edge\"></div>\n<div class=\"pds-wrap\">\n<p class=\"pds-eyebrow\">v1.8 · Bright band, theme snacks only</p>\n<h2 class=\"pds-tilt\" id=\"v18b-h\">pds-band--bright</h2>\n<p class=\"pds-lead\">The subject's bright with the hero ground as ink. It counts toward the same limit of one.</p>\n</div>\n</section>",
+   "tokens": [
+    "--pds-c-band-pad-top",
+    "--pds-c-band-pad-bottom",
+    "--pds-c-band-ground-paper",
+    "--pds-c-band-ground-warm",
+    "--pds-c-band-ground-alt",
+    "--pds-c-band-ground-dark",
+    "--pds-c-band-ink-dark",
+    "--pds-c-band-slant",
+    "--pds-c-eyebrow-ink-dark",
+    "--pds-c-tilt-ink-dark",
+    "--pds-c-band-ground-loud",
+    "--pds-c-band-ink-loud",
+    "--pds-c-band-ground-bright",
+    "--pds-c-band-ink-bright",
+    "--pds-c-page-ink"
+   ],
+   "font": "inherits",
+   "block": "15 c- tokens"
+  },
+  "edge": {
+   "id": "edge",
+   "family": "page",
+   "class": "pds-edge",
+   "summary": "Each section is a band that opens on a tapered divider, alternating sides. (rule 21)",
+   "laws": [
+    "21"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {
+    "data-color": [
+     "deep",
+     "highlight",
+     "light"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "html": "<div aria-hidden=\"true\" class=\"pds-edge\"></div>",
+   "tokens": [
+    "--pds-c-band-slant",
+    "--pds-c-divider-accent",
+    "--pds-c-divider-light",
+    "--pds-c-divider-deep",
+    "--pds-c-divider-highlight"
+   ],
+   "font": "inherits",
+   "block": "5 c- tokens"
+  },
+  "vh": {
+   "id": "vh",
+   "family": "page",
+   "class": "pds-vh",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "span",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<span class=\"pds-vh\">Back to top</span>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "figure": {
+   "id": "figure",
+   "family": "page",
+   "class": "pds-figure",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "figure",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "stage"
+   ],
+   "html": "<figure class=\"pds-figure\"><div class=\"pds-frame\" style=\"--pds-ratio:402/600;max-width:280px\"><img alt=\"A screen inside the phone frame\" height=\"450\" src=\"img/doc-research-package.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></div><figcaption>.pds-frame: a plain phone frame</figcaption></figure>",
+   "tokens": [
+    "--pds-c-shelf-note-ink"
+   ],
+   "font": "inherits",
+   "block": "1 c- tokens"
+  },
+  "stage": {
+   "id": "stage",
+   "family": "page",
+   "class": "pds-stage",
+   "summary": "A visual that a control swaps sits in a stage. A phone screen sits in a frame. (rule 27a)",
+   "laws": [
+    "27a"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {
+    "modifier": [
+     "crop"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "html": "<div class=\"pds-stage\" style=\"--pds-ratio:16/10\"><img alt=\"A rebuilt blueprint document, shown in a fixed-ratio stage\" height=\"450\" src=\"img/doc-welcome-blueprint.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></div>",
+   "tokens": [
+    "--pds-c-group-ground",
+    "--pds-c-book-edge",
+    "--pds-c-card-radius"
+   ],
+   "font": "inherits",
+   "block": "3 c- tokens"
+  },
+  "frame": {
+   "id": "frame",
+   "family": "page",
+   "class": "pds-frame",
+   "summary": "A visual that a control swaps sits in a stage. A phone screen sits in a frame. (rule 27a)",
+   "laws": [
+    "27a"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<div class=\"pds-frame\" style=\"--pds-ratio:402/600;max-width:280px\"><img alt=\"A screen inside the phone frame\" height=\"450\" src=\"img/doc-research-package.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></div>",
+   "tokens": [
+    "--pds-c-book-ground",
+    "--pds-c-book-edge",
+    "--pds-c-card-radius"
+   ],
+   "font": "inherits",
+   "block": "3 c- tokens"
+  },
+  "eyebrow": {
+   "id": "eyebrow",
+   "family": "type",
+   "class": "pds-eyebrow",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "p",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "spark"
+   ],
+   "html": "<p class=\"pds-eyebrow\">Deliverables</p>",
+   "tokens": [
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-eyebrow-size",
+    "--pds-c-eyebrow-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-eyebrow-ink",
+    "--pds-c-eyebrow-ink-dark",
+    "--pds-c-band-ink-loud",
+    "--pds-c-band-ink-bright"
+   ],
+   "font": "Sarabun",
+   "block": "9 c- tokens"
+  },
+  "label": {
+   "id": "label",
+   "family": "type",
+   "class": "pds-label",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "span",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<span class=\"pds-label\">Theme</span>",
+   "tokens": [
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-label-ink"
+   ],
+   "font": "Sarabun",
+   "block": "6 c- tokens"
+  },
+  "tilt": {
+   "id": "tilt",
+   "family": "type",
+   "class": "pds-tilt",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "h2",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<h2 class=\"pds-tilt\">What I delivered</h2>",
+   "tokens": [
+    "--pds-c-tilt-font",
+    "--pds-c-tilt-features",
+    "--pds-c-tilt-weight",
+    "--pds-c-tilt-size",
+    "--pds-c-tilt-line",
+    "--pds-c-tilt-ink",
+    "--pds-c-tilt-angle",
+    "--pds-c-tilt-measure",
+    "--pds-c-tilt-ink-dark",
+    "--pds-c-band-ink-loud",
+    "--pds-c-band-ink-bright"
+   ],
+   "font": "Afacad Flux",
+   "block": "11 c- tokens"
+  },
+  "h3": {
+   "id": "h3",
+   "family": "type",
+   "class": "pds-h3",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "",
+   "tokens": [
+    "--pds-c-tilt-font",
+    "--pds-c-tilt-features",
+    "--pds-c-outcome-title-size",
+    "--pds-c-outcome-title-line"
+   ],
+   "font": "Afacad Flux",
+   "block": "4 c- tokens"
+  },
+  "lead": {
+   "id": "lead",
+   "family": "type",
+   "class": "pds-lead",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "p",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<p class=\"pds-lead\">The decision callout sits on the highlight ground; the accent callout takes the subject.</p>",
+   "tokens": [
+    "--pds-c-lead-size",
+    "--pds-c-lead-line",
+    "--pds-c-lead-ink",
+    "--pds-c-lead-measure",
+    "--pds-c-band-ink-dark",
+    "--pds-c-band-ink-loud",
+    "--pds-c-band-ink-bright"
+   ],
+   "font": "inherits",
+   "block": "7 c- tokens"
+  },
+  "prose": {
+   "id": "prose",
+   "family": "type",
+   "class": "pds-prose",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "lead"
+   ],
+   "html": "<div class=\"pds-prose\"><p class=\"pds-lead\">One lead paragraph, at most 760 px wide. It states the idea of the section in plain words.</p><p>Body copy is Sarabun 19/30 at 500. A second paragraph follows the lead when the idea needs it.</p></div>",
+   "tokens": [
+    "--pds-c-lead-measure"
+   ],
+   "font": "inherits",
+   "block": "1 c- tokens"
+  },
+  "pq": {
+   "id": "pq",
+   "family": "type",
+   "class": "pds-pq",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "p",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<p class=\"pds-pq\">“Everything is a sea of blue.”</p>",
+   "tokens": [
+    "--pds-c-quote-font",
+    "--pds-c-quote-weight",
+    "--pds-c-quote-size",
+    "--pds-c-quote-line",
+    "--pds-c-page-tracking",
+    "--pds-c-quote-variation"
+   ],
+   "font": "Fraunces",
+   "block": "6 c- tokens"
+  },
+  "textlink": {
+   "id": "textlink",
+   "family": "type",
+   "class": "pds-textlink",
+   "summary": "One primary button per band. A second action is a text link. (rule 27n)",
+   "laws": [
+    "27n"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "",
+   "tokens": [
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-label-ink"
+   ],
+   "font": "Afacad Flux",
+   "block": "3 c- tokens"
+  },
+  "role": {
+   "id": "role",
+   "family": "type",
+   "class": "pds-role",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "p",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<p class=\"pds-role\">Client work · Sole designer · Dates</p>",
+   "tokens": [
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-label-ink"
+   ],
+   "font": "Sarabun",
+   "block": "6 c- tokens"
+  },
+  "spark": {
+   "id": "spark",
+   "family": "type",
+   "class": "pds-spark",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "svg",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<svg aria-hidden=\"true\" class=\"pds-spark\" focusable=\"false\" viewbox=\"0 0 40 40\"><path d=\"M20 0 L23.5 16.5 L40 20 L23.5 23.5 L20 40 L16.5 23.5 L0 20 L16.5 16.5Z\"></path></svg>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "hero": {
+   "id": "hero",
+   "family": "hero",
+   "class": "pds-hero",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "section",
+   "parts": [
+    "cards",
+    "grid",
+    "meta",
+    "statement",
+    "title"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "callout",
+    "eyebrow",
+    "hcard",
+    "pq",
+    "spark",
+    "wrap"
+   ],
+   "html": "<section aria-labelledby=\"spec-hero-h\" class=\"pds-hero\">\n<div class=\"pds-wrap\">\n<p class=\"pds-eyebrow\">Verizon Network Topology Visualizer (NTV)</p>\n<h3 class=\"pds-hero__title pds-hero__title--calm\" id=\"spec-hero-h\">Common ground.</h3>\n<p class=\"pds-hero__statement\">Verizon’s network tools spoke only to specialists, so I made the map the way in, one map that executives, managers and technicians could all read.</p>\n<p class=\"pds-hero__meta\">Client work · Verizon · Lead Product Designer · Managed two contributors · 2024 to 2025</p>\n</div>\n</section>",
+   "tokens": [
+    "--pds-c-eyebrow-ink-dark",
+    "--pds-c-hero-ground",
+    "--pds-c-hero-ink",
+    "--pds-c-hero-title-font",
+    "--pds-c-hero-title-features",
+    "--pds-c-hero-title-weight",
+    "--pds-c-hero-title-size",
+    "--pds-c-hero-title-line",
+    "--pds-c-hero-title-shadow",
+    "--pds-c-hero-title-tilt",
+    "--pds-c-hero-title-measure",
+    "--pds-c-lead-measure",
+    "--pds-c-lead-size",
+    "--pds-c-lead-line",
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-hero-eyebrow",
+    "--pds-c-page-tracking"
+   ],
+   "font": "Afacad Flux, Sarabun",
+   "block": "21 c- tokens"
+  },
+  "hcard": {
+   "id": "hcard",
+   "family": "hero",
+   "class": "pds-hcard",
+   "summary": "The challenge and the solution are both on the first screen, as two cards or one plain statement. (rule 27c)",
+   "laws": [
+    "27c"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [
+    "k",
+    "t"
+   ],
+   "props": {
+    "modifier": [
+     "alt",
+     "flat"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "html": "<div class=\"pds-hcard\"><h2 class=\"pds-hcard__k\">The challenge</h2><p class=\"pds-hcard__t\">The challenge card: one or two plain sentences that state the problem the project solved.</p></div>",
+   "tokens": [
+    "--pds-c-hcard-ground",
+    "--pds-c-hcard-ink",
+    "--pds-c-hcard-shadow-offset",
+    "--pds-c-hcard-shadow",
+    "--pds-c-hcard-ground-alt",
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-hcard-key",
+    "--pds-c-hcard-key-bar",
+    "--pds-c-card-radius"
+   ],
+   "font": "Sarabun",
+   "block": "13 c- tokens"
+  },
+  "callout": {
+   "id": "callout",
+   "family": "story",
+   "class": "pds-callout",
+   "summary": "The tilted callout is the one special card: one pull quote per page, at most one decision callout per section, and learn-more links. (rule 16)",
+   "laws": [
+    "16"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "figure",
+   "parts": [
+    "cite",
+    "l"
+   ],
+   "props": {
+    "modifier": [
+     "accent",
+     "alt",
+     "decide",
+     "quote"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "pq"
+   ],
+   "html": "<p class=\"pds-callout pds-callout--accent\"><span class=\"pds-pq\">The look sits on top of the structure.</span><span class=\"pds-callout__l\">The accent callout, in the subject's rung 50.</span></p>",
+   "tokens": [
+    "--pds-c-callout-radius",
+    "--pds-c-callout-ring-width",
+    "--pds-c-callout-ring",
+    "--pds-c-callout-tilt",
+    "--pds-c-callout-decide-ground",
+    "--pds-c-callout-decide-ink",
+    "--pds-c-callout-decide-sh1",
+    "--pds-c-callout-decide-sh2",
+    "--pds-c-callout-near",
+    "--pds-c-callout-far",
+    "--pds-c-callout-tilt-alt",
+    "--pds-c-callout-quote-ground",
+    "--pds-c-callout-quote-ink",
+    "--pds-c-callout-quote-sh1",
+    "--pds-c-callout-quote-sh2",
+    "--pds-c-callout-accent-ground",
+    "--pds-c-callout-accent-ink",
+    "--pds-c-callout-accent-sh1",
+    "--pds-c-callout-accent-sh2",
+    "--pds-c-callout-quote-cite",
+    "--pds-c-page-size"
+   ],
+   "font": "inherits",
+   "block": "21 c- tokens"
+  },
+  "key": {
+   "id": "key",
+   "family": "story",
+   "class": "pds-key",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "dl",
+   "parts": [
+    "k",
+    "v"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<dl class=\"pds-key\"><div><dt>Block page</dt><dd>Why the block exists and what it holds.</dd></div><div><dt>Rules</dt><dd>What the content team may change.</dd></div><div><dt>Tips</dt><dd>The reasoning, collapsed.</dd></div><div><dt>Example</dt><dd>One filled issue.</dd></div></dl>",
+   "tokens": [
+    "--pds-c-key-rule",
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-key-label",
+    "--pds-c-key-ink"
+   ],
+   "font": "Sarabun",
+   "block": "8 c- tokens"
+  },
+  "group": {
+   "id": "group",
+   "family": "story",
+   "class": "pds-group",
+   "summary": "A group of items gets a fill different from the items. A single item gets no box. (rule 23)",
+   "laws": [
+    "23"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "dl",
+   "parts": [
+    "d",
+    "i",
+    "t"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<dl class=\"pds-group\"><div class=\"pds-group__i\"><dt class=\"pds-group__t\">Optional element</dt><dd class=\"pds-group__d\">An item in a group.</dd></div><div class=\"pds-group__i\"><dt class=\"pds-group__t\">Optional module</dt><dd class=\"pds-group__d\">The group's fill differs from its items.</dd></div><div class=\"pds-group__i\"><dt class=\"pds-group__t\">Repeatable group</dt><dd class=\"pds-group__d\">A single item gets no wrapper.</dd></div><div class=\"pds-group__i\"><dt class=\"pds-group__t\">Substitution</dt><dd class=\"pds-group__d\">Containers are added sparingly.</dd></div></dl>",
+   "tokens": [
+    "--pds-c-group-ground",
+    "--pds-c-group-item",
+    "--pds-c-key-ink",
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-card-radius"
+   ],
+   "font": "Afacad Flux",
+   "block": "6 c- tokens"
+  },
+  "tips": {
+   "id": "tips",
+   "family": "story",
+   "class": "pds-tips",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "tip"
+   ],
+   "html": "<div class=\"pds-tips\">\n<div class=\"pds-tip\"><button aria-controls=\"tip-1\" aria-expanded=\"false\" class=\"pds-tip__b\" type=\"button\"><span aria-hidden=\"true\" class=\"pds-tip__i\"><svg focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"></path></svg></span><span class=\"pds-tip__h\">Tip · Lead with value</span><span aria-hidden=\"true\" class=\"pds-tip__c\"></span></button><div class=\"pds-tip__p\" hidden=\"\" id=\"tip-1\"><p>Tips are the reasoning. They start collapsed, one opens at a time, and clicking an open tip closes it.</p></div></div>\n<div class=\"pds-tip\"><button aria-controls=\"tip-2\" aria-expanded=\"false\" class=\"pds-tip__b\" type=\"button\"><span aria-hidden=\"true\" class=\"pds-tip__i\"><svg focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"></path></svg></span><span class=\"pds-tip__h\">Tip · Module count</span><span aria-hidden=\"true\" class=\"pds-tip__c\"></span></button><div class=\"pds-tip__p\" hidden=\"\" id=\"tip-2\"><p>The label reads “Tip · Category,” one to three words.</p></div></div>\n</div>",
+   "tokens": [
+    "--pds-c-lead-measure"
+   ],
+   "font": "inherits",
+   "block": "1 c- tokens"
+  },
+  "tip": {
+   "id": "tip",
+   "family": "story",
+   "class": "pds-tip",
+   "summary": "Tips start closed, one opens at a time, and a second click closes it. (rule 25)",
+   "laws": [
+    "25"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [
+    "b",
+    "c",
+    "h",
+    "i",
+    "p"
+   ],
+   "props": {
+    "aria-expanded": [
+     "true"
+    ],
+    "hidden": []
+   },
+   "states": [
+    "rest",
+    "hover"
+   ],
+   "html": "<div class=\"pds-tip\"><button aria-controls=\"tip-2\" aria-expanded=\"false\" class=\"pds-tip__b\" type=\"button\"><span aria-hidden=\"true\" class=\"pds-tip__i\"><svg focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"></path></svg></span><span class=\"pds-tip__h\">Tip · Module count</span><span aria-hidden=\"true\" class=\"pds-tip__c\"></span></button><div class=\"pds-tip__p\" hidden=\"\" id=\"tip-2\"><p>The label reads “Tip · Category,” one to three words.</p></div></div>",
+   "tokens": [
+    "--pds-c-tip-ground",
+    "--pds-c-tip-edge",
+    "--pds-c-tip-ink",
+    "--pds-c-tip-icon-ground",
+    "--pds-c-tip-icon-ink",
+    "--pds-c-page-font",
+    "--pds-c-card-radius"
+   ],
+   "font": "Sarabun",
+   "block": "7 c- tokens"
+  },
+  "decisions": {
+   "id": "decisions",
+   "family": "story",
+   "class": "pds-decisions",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "ul",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "decision"
+   ],
+   "html": "<ul class=\"pds-decisions\">\n<li class=\"pds-decision\"><p class=\"pds-decision__q\">Modules carry no meaning. Categories do.</p><p class=\"pds-decision__l\">The decision, then its reason in one line.</p></li>\n<li class=\"pds-decision\"><p class=\"pds-decision__q\">A template changes in only four ways.</p><p class=\"pds-decision__l\">Three decisions at most, side by side.</p></li>\n<li class=\"pds-decision\"><p class=\"pds-decision__q\">The look sits on top of the structure.</p><p class=\"pds-decision__l\">No cards: an accent rule over each.</p></li>\n</ul>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "decision": {
+   "id": "decision",
+   "family": "story",
+   "class": "pds-decision",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "li",
+   "parts": [
+    "l",
+    "q"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<li class=\"pds-decision\"><p class=\"pds-decision__q\">The look sits on top of the structure.</p><p class=\"pds-decision__l\">No cards: an accent rule over each.</p></li>",
+   "tokens": [
+    "--pds-c-decision-rule",
+    "--pds-c-quote-font",
+    "--pds-c-quote-weight",
+    "--pds-c-quote-size",
+    "--pds-c-quote-line",
+    "--pds-c-quote-variation",
+    "--pds-c-decision-ink",
+    "--pds-c-decision-line-ink"
+   ],
+   "font": "Fraunces",
+   "block": "8 c- tokens"
+  },
+  "outcome": {
+   "id": "outcome",
+   "family": "story",
+   "class": "pds-outcome",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [
+    "facts",
+    "k",
+    "t"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "role"
+   ],
+   "html": "<div class=\"pds-outcome\">\n<h3 class=\"pds-outcome__k\">The outcome</h3>\n<p class=\"pds-outcome__t\">The outcome, stated once, near the end.</p>\n<ul class=\"pds-outcome__facts\"><li>A fact that shows an outcome.</li><li>A number only when it is an outcome.</li></ul>\n<p class=\"pds-role\">Client work · Sole designer · Dates</p>\n</div>",
+   "tokens": [
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-label-ink",
+    "--pds-c-tilt-font",
+    "--pds-c-outcome-title-size",
+    "--pds-c-outcome-title-line",
+    "--pds-c-tilt-ink",
+    "--pds-c-decision-ink",
+    "--pds-c-outcome-marker"
+   ],
+   "font": "Afacad Flux, Sarabun",
+   "block": "12 c- tokens"
+  },
+  "tabs": {
+   "id": "tabs",
+   "family": "choosing",
+   "class": "pds-tabs",
+   "summary": "Folder tabs hold parallel options, never a sequence. (rule 24)",
+   "laws": [
+    "24"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "tab"
+   ],
+   "html": "<div aria-label=\"Folder tabs example\" class=\"pds-tabs\" role=\"tablist\">\n<button aria-controls=\"p-a\" aria-selected=\"true\" class=\"pds-tab\" id=\"t-a\" role=\"tab\" type=\"button\">Welcome</button><button aria-controls=\"p-b\" aria-selected=\"false\" class=\"pds-tab\" id=\"t-b\" role=\"tab\" type=\"button\">Newsletter</button><button aria-controls=\"p-c\" aria-selected=\"false\" class=\"pds-tab\" id=\"t-c\" role=\"tab\" type=\"button\">Abandoned cart</button>\n</div>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "tab": {
+   "id": "tab",
+   "family": "choosing",
+   "class": "pds-tab",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "button",
+   "parts": [],
+   "props": {
+    "aria-selected": [
+     "true"
+    ]
+   },
+   "states": [
+    "rest",
+    "hover"
+   ],
+   "html": "<button aria-controls=\"p-a\" aria-selected=\"true\" class=\"pds-tab\" id=\"t-a\" role=\"tab\" type=\"button\">Welcome</button>",
+   "tokens": [
+    "--pds-c-callout-radius",
+    "--pds-c-tab-idle",
+    "--pds-c-tab-ink",
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-tab-size",
+    "--pds-c-tab-line",
+    "--pds-c-tab-idle-hover",
+    "--pds-c-tab-selected",
+    "--pds-c-tab-edge",
+    "--pds-c-button-radius"
+   ],
+   "font": "Afacad Flux",
+   "block": "11 c- tokens"
+  },
+  "panels": {
+   "id": "panels",
+   "family": "choosing",
+   "class": "pds-panels",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "label",
+    "panel"
+   ],
+   "html": "<div class=\"pds-panels\">\n<div aria-labelledby=\"t-a\" class=\"pds-panel\" id=\"p-a\" role=\"tabpanel\"><p class=\"pds-label\">Folder tabs</p><p>The selected tab joins its white panel with no line between them. Unselected tabs are gray. Arrow keys, Home and End move between tabs.</p></div>\n<div aria-labelledby=\"t-b\" class=\"pds-panel\" hidden=\"\" id=\"p-b\" role=\"tabpanel\"><p class=\"pds-label\">Second panel</p><p>Tabs are for parallel options, never for a sequence.</p></div>\n<div aria-labelledby=\"t-c\" class=\"pds-panel\" hidden=\"\" id=\"p-c\" role=\"tabpanel\"><p class=\"pds-label\">Third panel</p><p>A control shows its effect where the reader is.</p></div>\n</div>",
+   "tokens": [
+    "--pds-c-tab-panel",
+    "--pds-c-tab-ink",
+    "--pds-c-tab-edge",
+    "--pds-c-card-radius"
+   ],
+   "font": "inherits",
+   "block": "4 c- tokens"
+  },
+  "panel": {
+   "id": "panel",
+   "family": "choosing",
+   "class": "pds-panel",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {
+    "hidden": []
+   },
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "label"
+   ],
+   "html": "<div aria-labelledby=\"t-c\" class=\"pds-panel\" hidden=\"\" id=\"p-c\" role=\"tabpanel\"><p class=\"pds-label\">Third panel</p><p>A control shows its effect where the reader is.</p></div>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "choices": {
+   "id": "choices",
+   "family": "choosing",
+   "class": "pds-choices",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "choice"
+   ],
+   "html": "<div aria-label=\"Theme\" class=\"pds-choices\" id=\"ref-theme\" role=\"radiogroup\"><button aria-checked=\"true\" class=\"pds-choice\" data-v=\"puddn\" role=\"radio\" type=\"button\">Story</button><button aria-checked=\"false\" class=\"pds-choice\" data-v=\"snacks\" role=\"radio\" type=\"button\">Snacks</button></div>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "choice": {
+   "id": "choice",
+   "family": "choosing",
+   "class": "pds-choice",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "button",
+   "parts": [],
+   "props": {
+    "aria-checked": [
+     "true"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "html": "<button aria-checked=\"false\" class=\"pds-choice\" data-v=\"agid\" role=\"radio\" type=\"button\">agid</button>",
+   "tokens": [
+    "--pds-c-choice-edge",
+    "--pds-c-callout-radius",
+    "--pds-c-choice-ground",
+    "--pds-c-tab-ink",
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-choice-on",
+    "--pds-c-choice-on-ink",
+    "--pds-c-choice-on-shadow",
+    "--pds-c-button-radius"
+   ],
+   "font": "Afacad Flux",
+   "block": "10 c- tokens"
+  },
+  "stepper": {
+   "id": "stepper",
+   "family": "choosing",
+   "class": "pds-stepper",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "step"
+   ],
+   "html": "<div aria-label=\"Stepper example\" class=\"pds-stepper\" role=\"group\"><button aria-controls=\"st1\" aria-pressed=\"true\" class=\"pds-step\" type=\"button\"><span class=\"pds-step__n\">1</span>Day 1</button><button aria-controls=\"st2\" aria-pressed=\"false\" class=\"pds-step\" type=\"button\"><span class=\"pds-step__n\">2</span>Day 11</button><button aria-controls=\"st3\" aria-pressed=\"false\" class=\"pds-step\" type=\"button\"><span class=\"pds-step__n\">3</span>Day 60</button></div>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "step": {
+   "id": "step",
+   "family": "choosing",
+   "class": "pds-step",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "button",
+   "parts": [
+    "n"
+   ],
+   "props": {
+    "aria-pressed": [
+     "true"
+    ],
+    "hidden": []
+   },
+   "states": [
+    "rest"
+   ],
+   "html": "<button aria-controls=\"st1\" aria-pressed=\"true\" class=\"pds-step\" type=\"button\"><span class=\"pds-step__n\">1</span>Day 1</button>",
+   "tokens": [
+    "--pds-c-choice-edge",
+    "--pds-c-callout-radius",
+    "--pds-c-choice-ground",
+    "--pds-c-tab-ink",
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-tab-idle",
+    "--pds-c-choice-on",
+    "--pds-c-choice-on-ink",
+    "--pds-c-choice-on-shadow",
+    "--pds-c-button-radius"
+   ],
+   "font": "Afacad Flux",
+   "block": "11 c- tokens"
+  },
+  "learn": {
+   "id": "learn",
+   "family": "library",
+   "class": "pds-learn",
+   "summary": "The tilted callout is the one special card: one pull quote per page, at most one decision callout per section, and learn-more links. (rule 16)",
+   "laws": [
+    "16"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "a",
+   "parts": [
+    "b",
+    "go",
+    "h",
+    "i",
+    "k",
+    "p"
+   ],
+   "props": {},
+   "states": [
+    "rest",
+    "focus-visible",
+    "hover"
+   ],
+   "html": "<a class=\"pds-learn\" href=\"#s1-h\"><span aria-hidden=\"true\" class=\"pds-learn__i\"><svg aria-hidden=\"true\" focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"2\"></path></svg></span><span class=\"pds-learn__b\"><span class=\"pds-learn__k\">Learn more</span><span class=\"pds-learn__h\">The learn-more card</span><span class=\"pds-learn__p\">A tilted story callout that links to a deeper page in the same case study.</span><span class=\"pds-learn__go\">View the page<svg aria-hidden=\"true\" focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"></path></svg></span></span></a>",
+   "tokens": [
+    "--pds-c-learn-measure",
+    "--pds-c-callout-radius",
+    "--pds-c-callout-ring-width",
+    "--pds-c-callout-ring",
+    "--pds-c-learn-ground",
+    "--pds-c-learn-ink",
+    "--pds-c-callout-tilt-alt",
+    "--pds-c-callout-near",
+    "--pds-c-learn-sh1",
+    "--pds-c-callout-far",
+    "--pds-c-learn-sh2",
+    "--pds-c-focus-ring",
+    "--pds-c-focus-halo",
+    "--pds-c-learn-icon-ground",
+    "--pds-c-learn-icon-ink",
+    "--pds-c-eyebrow-font",
+    "--pds-c-eyebrow-weight",
+    "--pds-c-label-size",
+    "--pds-c-label-line",
+    "--pds-c-eyebrow-tracking",
+    "--pds-c-label-ink",
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-page-size",
+    "--pds-c-button-radius"
+   ],
+   "font": "Afacad Flux, Sarabun",
+   "block": "25 c- tokens"
+  },
+  "library": {
+   "id": "library",
+   "family": "library",
+   "class": "pds-library",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "div",
+   "parts": [],
+   "props": {
+    "modifier": [
+     "rows"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "book",
+    "books",
+    "shelf"
+   ],
+   "html": "<div class=\"pds-library\">\n<section aria-labelledby=\"sh-1\" class=\"pds-shelf pds-shelf--one\"><div class=\"pds-shelf__head\"><h3 class=\"pds-shelf__t\" id=\"sh-1\">System</h3><p class=\"pds-shelf__l\">A shelf with one book.</p></div><ul class=\"pds-books\"><li class=\"pds-book\"><a class=\"pds-book__a\" href=\"#sh-1\"><span class=\"pds-book__thumb\"><img alt=\"\" height=\"450\" src=\"img/doc-system-summary.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></span><span class=\"pds-book__body\"><span class=\"pds-book__t\">System summary</span><span class=\"pds-book__f\">A book card: thumbnail, title, one line, tags.</span><span class=\"pds-book__in\"><span>Templates</span><span>Variants</span></span></span></a></li></ul></section>\n<section aria-labelledby=\"sh-2\" class=\"pds-shelf\"><div class=\"pds-shelf__head\"><h3 class=\"pds-shelf__t\" id=\"sh-2\">Research</h3><p class=\"pds-shelf__l\">A shelf with several books gets the accent-pale fill.</p></div><ul class=\"pds-books\"><li class=\"pds-book\"><a class=\"pds-book__a\" href=\"#sh-2\"><span class=\"pds-book__thumb\"><img alt=\"\" height=\"450\" src=\"img/doc-research-package.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></span><span class=\"pds-book__body\"><span class=\"pds-book__t\">Research package</span><span class=\"pds-book__f\">Why the system is built the way it is.</span></span></a></li><li class=\"pds-book\"><a class=\"pds-book__a\" href=\"#sh-2\"><span class=\"pds-book__thumb\"><img alt=\"\" height=\"450\" src=\"img/doc-welcome-blueprint.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></span><span class=\"pds-book__body\"><span class=\"pds-book__t\">Welcome blueprint</span><span class=\"pds-book__f\">A second book on the shelf.</span></span></a></li></ul></section>\n</div>",
+   "tokens": [],
+   "font": "inherits",
+   "block": "0 c- tokens"
+  },
+  "shelf": {
+   "id": "shelf",
+   "family": "library",
+   "class": "pds-shelf",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "section",
+   "parts": [
+    "head",
+    "l",
+    "t"
+   ],
+   "props": {
+    "modifier": [
+     "big",
+     "few",
+     "one"
+    ]
+   },
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "book",
+    "books"
+   ],
+   "html": "<section aria-labelledby=\"sh-1\" class=\"pds-shelf pds-shelf--one\"><div class=\"pds-shelf__head\"><h3 class=\"pds-shelf__t\" id=\"sh-1\">System</h3><p class=\"pds-shelf__l\">A shelf with one book.</p></div><ul class=\"pds-books\"><li class=\"pds-book\"><a class=\"pds-book__a\" href=\"#sh-1\"><span class=\"pds-book__thumb\"><img alt=\"\" height=\"450\" src=\"img/doc-system-summary.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></span><span class=\"pds-book__body\"><span class=\"pds-book__t\">System summary</span><span class=\"pds-book__f\">A book card: thumbnail, title, one line, tags.</span><span class=\"pds-book__in\"><span>Templates</span><span>Variants</span></span></span></a></li></ul></section>",
+   "tokens": [
+    "--pds-c-shelf-floor",
+    "--pds-c-tilt-font",
+    "--pds-c-shelf-title-ink",
+    "--pds-c-shelf-note-ink"
+   ],
+   "font": "Afacad Flux",
+   "block": "4 c- tokens"
+  },
+  "books": {
+   "id": "books",
+   "family": "library",
+   "class": "pds-books",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "ul",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "book"
+   ],
+   "html": "<ul class=\"pds-books\"><li class=\"pds-book\"><a class=\"pds-book__a\" href=\"#sh-1\"><span class=\"pds-book__thumb\"><img alt=\"\" height=\"450\" src=\"img/doc-system-summary.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></span><span class=\"pds-book__body\"><span class=\"pds-book__t\">System summary</span><span class=\"pds-book__f\">A book card: thumbnail, title, one line, tags.</span><span class=\"pds-book__in\"><span>Templates</span><span>Variants</span></span></span></a></li></ul>",
+   "tokens": [
+    "--pds-c-shelf-ground",
+    "--pds-c-shelf-floor",
+    "--pds-c-card-radius"
+   ],
+   "font": "inherits",
+   "block": "3 c- tokens"
+  },
+  "book": {
+   "id": "book",
+   "family": "library",
+   "class": "pds-book",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "li",
+   "parts": [
+    "a",
+    "body",
+    "f",
+    "in",
+    "t",
+    "thumb"
+   ],
+   "props": {},
+   "states": [
+    "rest",
+    "hover"
+   ],
+   "html": "<li class=\"pds-book\"><a class=\"pds-book__a\" href=\"#sh-2\"><span class=\"pds-book__thumb\"><img alt=\"\" height=\"450\" src=\"img/doc-welcome-blueprint.webp\" width=\"720\"/ style=\"max-width:min(100%,720px)\"></span><span class=\"pds-book__body\"><span class=\"pds-book__t\">Welcome blueprint</span><span class=\"pds-book__f\">A second book on the shelf.</span></span></a></li>",
+   "tokens": [
+    "--pds-c-book-ground",
+    "--pds-c-decision-ink",
+    "--pds-c-book-edge",
+    "--pds-c-book-edge-hover",
+    "--pds-c-book-thumb",
+    "--pds-c-tilt-font",
+    "--pds-c-shelf-title-ink",
+    "--pds-c-book-tag",
+    "--pds-c-page-font",
+    "--pds-c-book-tag-ink",
+    "--pds-c-card-radius"
+   ],
+   "font": "Afacad Flux, Sarabun",
+   "block": "11 c- tokens"
+  },
+  "cta": {
+   "id": "cta",
+   "family": "actions",
+   "class": "pds-cta",
+   "summary": "One primary button per band. A second action is a text link. (rule 27n, 27o)",
+   "laws": [
+    "27n",
+    "27o"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "a",
+   "parts": [],
+   "props": {},
+   "states": [
+    "rest",
+    "hover"
+   ],
+   "html": "<a class=\"pds-cta\" href=\"#h1\" rel=\"noopener\" target=\"_blank\">Open the live app<svg aria-hidden=\"true\" focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"></path></svg></a>",
+   "tokens": [
+    "--pds-c-choice-on",
+    "--pds-c-choice-on-ink",
+    "--pds-c-tab-font",
+    "--pds-c-tab-weight",
+    "--pds-c-tab-size",
+    "--pds-c-tab-line",
+    "--pds-c-choice-on-shadow",
+    "--pds-c-button-radius"
+   ],
+   "font": "Afacad Flux",
+   "block": "8 c- tokens"
+  },
+  "close": {
+   "id": "close",
+   "family": "actions",
+   "class": "pds-close",
+   "summary": "A snack ends on one closing band: a heading, a sentence and the way into the app. (rule 27o)",
+   "laws": [
+    "27o"
+   ],
+   "ground": [
+    "light"
+   ],
+   "element": "section",
+   "parts": [
+    "h",
+    "p"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "composes": [
+    "cta",
+    "edge",
+    "wrap"
+   ],
+   "html": "<section aria-labelledby=\"cl-h\" class=\"pds-band pds-band--slant pds-band--r pds-close\">\n<div aria-hidden=\"true\" class=\"pds-edge\"></div>\n<div class=\"pds-wrap\">\n<h2 class=\"pds-close__h\" id=\"cl-h\">The snack closing band</h2>\n<p class=\"pds-close__p\">One heading, one sentence, one button into the live app. The accent is only on the button.</p>\n<a class=\"pds-cta\" href=\"#h1\" rel=\"noopener\" target=\"_blank\">Open the live app<svg aria-hidden=\"true\" focusable=\"false\" viewbox=\"0 0 24 24\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"></path></svg></a>\n</div>\n</section>",
+   "tokens": [
+    "--pds-c-band-ground-paper",
+    "--pds-c-page-ink",
+    "--pds-c-tilt-font",
+    "--pds-c-tilt-features",
+    "--pds-c-tilt-weight",
+    "--pds-c-outcome-title-size",
+    "--pds-c-outcome-title-line",
+    "--pds-c-tilt-ink",
+    "--pds-c-lead-measure",
+    "--pds-c-lead-size",
+    "--pds-c-lead-line",
+    "--pds-c-lead-ink"
+   ],
+   "font": "Afacad Flux",
+   "block": "12 c- tokens"
+  },
+  "totop": {
+   "id": "totop",
+   "family": "actions",
+   "class": "pds-totop",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "a",
+   "parts": [],
+   "props": {
+    "hidden": []
+   },
+   "states": [
+    "rest",
+    "focus-visible",
+    "hover"
+   ],
+   "composes": [
+    "vh"
+   ],
+   "html": "<a class=\"pds-totop\" hidden=\"\" href=\"#top\"><span class=\"pds-vh\">Back to top</span><svg aria-hidden=\"true\" fill=\"none\" focusable=\"false\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\" viewbox=\"0 0 24 24\"><path d=\"M12 19V5M5.5 11.5 12 5l6.5 6.5\"></path></svg></a>",
+   "tokens": [
+    "--pds-c-totop-ground",
+    "--pds-c-totop-ink",
+    "--pds-c-totop-shadow",
+    "--pds-c-totop-hover",
+    "--pds-c-totop-hover-ink",
+    "--pds-c-totop-focus"
+   ],
+   "font": "inherits",
+   "block": "6 c- tokens"
+  },
+  "gh": {
+   "id": "gh",
+   "family": "chrome",
+   "class": "pds-gh",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "header",
+   "parts": [
+    "bar",
+    "btn",
+    "glabel",
+    "home",
+    "ic",
+    "io",
+    "k",
+    "link",
+    "list",
+    "name",
+    "nav",
+    "panel",
+    "ph",
+    "skip",
+    "star",
+    "strip",
+    "toggle",
+    "who"
+   ],
+   "props": {
+    "aria-current": [
+     "page"
+    ],
+    "aria-expanded": [
+     "false",
+     "true"
+    ]
+   },
+   "states": [
+    "rest",
+    "focus",
+    "hover"
+   ],
+   "html": "<header class=\"pds-gh\">\n<a class=\"pds-gh__skip\" href=\"#main\">Skip to content</a>\n<div aria-hidden=\"true\" class=\"pds-gh__strip\"></div>\n<div class=\"pds-gh__bar\">\n<div class=\"pds-gh__who\"><a aria-label=\"Story\" class=\"pds-gh__home\" href=\"#\" title=\"Story\"><img alt=\"\" height=\"101\" src=\"img/hatlamp-mark@2x.png\" srcset=\"img/hatlamp-mark@2x.png 2x, img/hatlamp-mark@3x.png 3x\" width=\"79\"/ style=\"max-width:min(100%,79px)\"></a><button aria-controls=\"gh-name\" aria-expanded=\"false\" class=\"pds-gh__btn pds-gh__name\" type=\"button\">Michael Lombardi</button>\n<div class=\"pds-gh__panel pds-gh__panel--who\" id=\"gh-name\"><ul><li><span class=\"pds-gh__k\">Email</span><a href=\"mailto:mccabelombardi@gmail.com\">mccabelombardi@gmail.com</a></li><li><span class=\"pds-gh__k\">Résumé</span><a href=\"#\">View the résumé</a></li></ul></div></div>\n<button aria-controls=\"gh-nav\" aria-expanded=\"false\" class=\"pds-gh__toggle\" type=\"button\">Menu<svg aria-hidden=\"true\" class=\"pds-gh__io\" viewbox=\"0 0 20 20\"><path d=\"M2 5h16M2 10h16M2 15h16\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg><svg aria-hidden=\"true\" class=\"pds-gh__ic\" viewbox=\"0 0 20 20\"><path d=\"M4 4l12 12M16 4L4 16\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></button>\n<nav aria-label=\"Site\" class=\"pds-gh__nav\" id=\"gh-nav\"><ul class=\"pds-gh__list\">\n<li><a class=\"pds-gh__link\" data-pds-page=\"story\" href=\"#\">Story</a></li>\n<li><button aria-controls=\"gh-featured\" aria-expanded=\"false\" class=\"pds-gh__btn\" data-pds-section=\"featured\" type=\"button\">Featured</button><span class=\"pds-gh__glabel\">Featured</span><div class=\"pds-gh__panel\" id=\"gh-featured\"><p class=\"pds-gh__ph\">Agent Optimized Design System (AODS)</p><ul><li><a data-pds-page=\"aods-docs\" href=\"#\">Documentation</a></li><li><a data-pds-page=\"aods-guide\" href=\"#\">Style Guide</a></li><li><a data-pds-page=\"aods-templates\" href=\"#\">Page Templates</a></li><li><a data-pds-page=\"aods-a11y\" href=\"#\">Accessibility</a></li></ul><p class=\"pds-gh__ph\">How the AODS came to be</p><ul><li><a data-pds-page=\"how-a-machine-reads\" href=\"#\">How a Machine Reads</a></li><li><a data-pds-page=\"blind-agent-trials\" href=\"#\">Blind Agent Trials</a></li><li><a data-pds-page=\"three-writers\" href=\"#\">Three Writers, One Source</a></li></ul><p class=\"pds-gh__ph\">Puddn Design System (PDS)</p><ul><li><a data-pds-page=\"pds-docs\" href=\"#\">Documentation</a></li><li><a data-pds-page=\"pds-guide\" href=\"#\">Style Guide</a></li></ul></div></li>\n<li><button aria-controls=\"gh-cases\" aria-expanded=\"false\" class=\"pds-gh__btn\" data-pds-section=\"cases\" type=\"button\">Case Studies</button><span class=\"pds-gh__glabel\">Case Studies</span><div class=\"pds-gh__panel\" id=\"gh-cases\"><ul><li><a data-pds-page=\"universal-email\" href=\"#\">Universal Email Design System (EDS)</a></li><li><a data-pds-page=\"verizon-ntv\" href=\"#\">Verizon NTV</a></li><li><a data-pds-page=\"agid\" href=\"#\">AGID Data Explorer</a></li><li><a data-pds-page=\"universal-ds\" href=\"#\">Universal Design System</a></li><li><a data-pds-page=\"dreadnought\" href=\"#\">Dreadnought</a></li></ul></div></li>\n<li><button aria-controls=\"gh-snacks\" aria-expanded=\"false\" class=\"pds-gh__btn\" data-pds-section=\"snacks\" type=\"button\">Snacks</button><span class=\"pds-gh__glabel\">Snacks</span><div class=\"pds-gh__panel\" id=\"gh-snacks\"><ul><li><a data-pds-page=\"riffbox\" href=\"#\">RiffBox</a></li><li><a data-pds-page=\"character-study\" href=\"#\">Character Study</a></li><li><a data-pds-page=\"lyric-video-studio\" href=\"#\">Lyric Video Studio</a></li><li><a data-pds-page=\"five-word-fortune\" href=\"#\">Five Word Fortune</a></li><li><a data-pds-page=\"qr-manager\" href=\"#\">QR Manager</a></li><li><a data-pds-page=\"personal-websites\" href=\"#\">Personal Websites</a></li></ul></div></li>\n<li><a class=\"pds-gh__link\" data-pds-page=\"resume\" href=\"#\">Résumé</a></li>\n</ul></nav>\n</div>\n</header>",
+   "tokens": [
+    "--pds-c-header-font",
+    "--pds-c-header-ground",
+    "--pds-c-header-ink",
+    "--pds-c-header-accent",
+    "--pds-c-header-name-ink",
+    "--pds-c-header-skip",
+    "--pds-c-header-skip-ink",
+    "--pds-c-header-strip",
+    "--pds-c-page-gutter",
+    "--pds-c-header-name-ground",
+    "--pds-c-header-link",
+    "--pds-c-header-rule",
+    "--pds-c-label-size",
+    "--pds-c-header-star-shadow",
+    "--pds-c-chrome-body-weight"
+   ],
+   "font": "Afacad Flux",
+   "block": "15 c- tokens"
+  },
+  "gf": {
+   "id": "gf",
+   "family": "chrome",
+   "class": "pds-gf",
+   "summary": "",
+   "laws": [],
+   "ground": [
+    "light"
+   ],
+   "element": "footer",
+   "parts": [
+    "base",
+    "cols",
+    "h",
+    "map",
+    "me",
+    "nm",
+    "solo",
+    "sub",
+    "wrap"
+   ],
+   "props": {},
+   "states": [
+    "rest"
+   ],
+   "html": "<footer class=\"pds-gf\">\n<div class=\"pds-gf__wrap\">\n<div class=\"pds-gf__map\">\n<div class=\"pds-gf__me\" id=\"contact\" tabindex=\"-1\"><p class=\"pds-gf__nm\">Michael Lombardi</p><p><a href=\"mailto:mccabelombardi@gmail.com\">mccabelombardi@gmail.com</a></p></div>\n<nav aria-label=\"Site map\" class=\"pds-gf__cols\">\n<div class=\"pds-gf__solo\"><p class=\"pds-gf__h\"><a data-pds-page=\"story\" href=\"#\">Story</a></p></div>\n<div><p class=\"pds-gf__h\">Featured</p><p class=\"pds-gf__sub\">Agent Optimized Design System (AODS)</p><ul><li><a data-pds-page=\"aods-docs\" href=\"#\">Documentation</a></li><li><a data-pds-page=\"aods-guide\" href=\"#\">Style Guide</a></li><li><a data-pds-page=\"aods-templates\" href=\"#\">Page Templates</a></li><li><a data-pds-page=\"aods-a11y\" href=\"#\">Accessibility</a></li></ul><p class=\"pds-gf__sub\">How the AODS came to be</p><ul><li><a data-pds-page=\"how-a-machine-reads\" href=\"#\">How a Machine Reads</a></li><li><a data-pds-page=\"blind-agent-trials\" href=\"#\">Blind Agent Trials</a></li><li><a data-pds-page=\"three-writers\" href=\"#\">Three Writers, One Source</a></li></ul><p class=\"pds-gf__sub\">Puddn Design System (PDS)</p><ul><li><a data-pds-page=\"pds-docs\" href=\"#\">Documentation</a></li><li><a data-pds-page=\"pds-guide\" href=\"#\">Style Guide</a></li></ul></div>\n<div><p class=\"pds-gf__h\">Case Studies</p><ul><li><a data-pds-page=\"universal-email\" href=\"#\">Universal Email Design System (EDS)</a></li><li><a data-pds-page=\"verizon-ntv\" href=\"#\">Verizon NTV</a></li><li><a data-pds-page=\"agid\" href=\"#\">AGID Data Explorer</a></li><li><a data-pds-page=\"universal-ds\" href=\"#\">Universal Design System</a></li><li><a data-pds-page=\"dreadnought\" href=\"#\">Dreadnought</a></li></ul></div>\n<div><p class=\"pds-gf__h\">Snacks</p><ul><li><a data-pds-page=\"riffbox\" href=\"#\">RiffBox</a></li><li><a data-pds-page=\"character-study\" href=\"#\">Character Study</a></li><li><a data-pds-page=\"lyric-video-studio\" href=\"#\">Lyric Video Studio</a></li><li><a data-pds-page=\"five-word-fortune\" href=\"#\">Five Word Fortune</a></li><li><a data-pds-page=\"qr-manager\" href=\"#\">QR Manager</a></li><li><a data-pds-page=\"personal-websites\" href=\"#\">Personal Websites</a></li></ul></div>\n<div class=\"pds-gf__solo\"><p class=\"pds-gf__h\"><a data-pds-page=\"resume\" href=\"#\">Résumé</a></p></div>\n</nav>\n</div>\n<div class=\"pds-gf__base\"><a href=\"#top\">Back to top</a></div>\n</div>\n</footer>",
+   "tokens": [
+    "--pds-c-header-font",
+    "--pds-c-footer-ground",
+    "--pds-c-footer-ink",
+    "--pds-c-footer-frame",
+    "--pds-c-page-gutter",
+    "--pds-c-page-font",
+    "--pds-c-footer-dim",
+    "--pds-c-footer-rule",
+    "--pds-c-chrome-body-weight",
+    "--pds-c-chrome-body-font"
+   ],
+   "font": "Afacad Flux, Sarabun",
+   "block": "10 c- tokens"
+  }
+ },
+ "patterns": {
+  "Case study (the Story theme)": [
+   {
+    "id": "1",
+    "rule": "Header (.pds-gh)."
+   },
+   {
+    "id": "2",
+    "rule": "Hero (.pds-hero): eyebrow with the project name, H1 (.pds-hero__title), the challenge and the solution on the first screen (cards .pds-hcard + .pds-hcard--alt, or .pds-hero__statement when the hero holds a rich visual), optional one pull quote (.pds-callout--quote), then the meta line (.pds-hero__meta)."
+   },
+   {
+    "id": "3",
+    "rule": "Numbered sections: .pds-band + .pds-edge, eyebrow \"n · Name\" (.pds-eyebrow), tilted heading (.pds-tilt), one lead (.pds-lead, at most 760 px)."
+   },
+   {
+    "id": "4",
+    "rule": "One interactive proof where the material supports it (tabs, choices, a builder), built in your page.css on component tokens."
+   },
+   {
+    "id": "5",
+    "rule": "Decisions (.pds-decisions, three at most), then outcome and role once (.pds-outcome, .pds-role)."
+   },
+   {
+    "id": "6",
+    "rule": "Deliverables or gallery (.pds-library, .pds-shelf, .pds-book)."
+   },
+   {
+    "id": "7",
+    "rule": "Back to top (.pds-totop), footer (.pds-gf)."
+   }
+  ],
+  "Snack (the Snacks theme)": [
+   {
+    "id": "1",
+    "rule": "Header."
+   },
+   {
+    "id": "2",
+    "rule": "Hero: eyebrow \"Snack · <name>\"; what it is, in one line (.pds-hero__statement, or .pds-hero with .pds-hero__grid--solo and a product visual), then the meta line (.pds-hero__meta: \"Personal project\" · year · where it is live)."
+   },
+   {
+    "id": "3",
+    "rule": "Why he built it: the problem, one band."
+   },
+   {
+    "id": "4",
+    "rule": "The one feature to show off: a visual (.pds-figure) or one interactive element."
+   },
+   {
+    "id": "5",
+    "rule": "The closing band .pds-close: heading, one sentence, the .pds-cta into the live app (new tab)."
+   },
+   {
+    "id": "6",
+    "rule": "Footer (stamped). One screen to understand it, three or four to finish it."
+   }
+  ]
+ },
+ "pages": [
+  {
+   "id": "case-study-theme-puddn",
+   "title": "Case study (theme puddn)",
+   "order": [
+    "Header (.pds-gh).",
+    "Hero (.pds-hero): eyebrow with the project name, H1 (.pds-hero__title), the challenge and the solution on the first screen (cards .pds-hcard + .pds-hcard--alt, or .pds-hero__statement when the hero holds a rich visual), optional one pull quote (.pds-callout--quote), then the meta line (.pds-hero__meta).",
+    "Numbered sections: .pds-band + .pds-edge, eyebrow \"n · Name\" (.pds-eyebrow), tilted heading (.pds-tilt), one lead (.pds-lead, at most 760 px).",
+    "One interactive proof where the material supports it (tabs, choices, a builder), built in your page.css on component tokens.",
+    "Decisions (.pds-decisions, three at most), then outcome and role once (.pds-outcome, .pds-role).",
+    "Deliverables or gallery (.pds-library, .pds-shelf, .pds-book).",
+    "Back to top (.pds-totop), footer (.pds-gf)."
+   ]
+  },
+  {
+   "id": "snack-theme-snacks",
+   "title": "Snack (theme snacks)",
+   "order": [
+    "Header.",
+    "Hero: eyebrow \"Snack · <name>\"; what it is, in one line (.pds-hero__statement, or .pds-hero with .pds-hero__grid--solo and a product visual), then the meta line (.pds-hero__meta: \"Personal project\" · year · where it is live).",
+    "Why he built it: the problem, one band.",
+    "The one feature to show off: a visual (.pds-figure) or one interactive element.",
+    "The closing band .pds-close: heading, one sentence, the .pds-cta into the live app (new tab).",
+    "Footer (stamped). One screen to understand it, three or four to finish it."
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 680,
+  "components": 47,
+  "faces": 6,
+  "subjects": 13,
+  "g": 293,
+  "s": 211,
+  "c": 176,
+  "laws": 57
+ },
+ "lint": {
+  "errors": [],
+  "warnings": [],
+  "checks": [
+   {
+    "id": "theme",
+    "label": "theme + subject attrs"
+   },
+   {
+    "id": "runtime",
+    "label": "pds/ runtime = ds/"
+   },
+   {
+    "id": "chrome",
+    "label": "header/footer = reference"
+   },
+   {
+    "id": "literals",
+    "label": "color/size literals in page CSS"
+   },
+   {
+    "id": "alias",
+    "label": "alias chain (tiers)"
+   },
+   {
+    "id": "fonts",
+    "label": "faux weight/style"
+   },
+   {
+    "id": "gradient",
+    "label": "gradients"
+   },
+   {
+    "id": "radius",
+    "label": "radius on rectangles"
+   },
+   {
+    "id": "black",
+    "label": "black strokes"
+   },
+   {
+    "id": "sticky",
+    "label": "sticky/fixed/inner scroll"
+   },
+   {
+    "id": "extlinks",
+    "label": "external links no _blank"
+   },
+   {
+    "id": "stretch",
+    "label": "stretched images"
+   },
+   {
+    "id": "contrast",
+    "label": "text contrast < AA"
+   },
+   {
+    "id": "band",
+    "label": "loud bands (rule 20c)"
+   },
+   {
+    "id": "hscroll",
+    "label": "sideways scroll 390"
+   },
+   {
+    "id": "console",
+    "label": "console errors file://"
+   },
+   {
+    "id": "meta",
+    "label": "hero meta line"
+   },
+   {
+    "id": "challenge",
+    "label": "challenge stated >1"
+   },
+   {
+    "id": "nextcard",
+    "label": "next-case card / thumb strip"
+   },
+   {
+    "id": "selfref",
+    "label": "sentences about the page"
+   },
+   {
+    "id": "banned",
+    "label": "banned words/forms"
+   }
+  ],
+  "ran": null
+ },
+ "contrast": {
+  "ran": "2026-12-18 12:03 Chicago",
+  "tool": "contrast-gate.py (WCAG 2.1 AA 1.4.3)",
+  "runs": 142,
+  "pages": 9,
+  "themes": [
+   "puddn",
+   "snacks"
+  ],
+  "subjects": 13,
+  "widths": [
+   390,
+   1440
+  ],
+  "measured": 544168,
+  "misses": 0,
+  "eye": 0
+ }
+}

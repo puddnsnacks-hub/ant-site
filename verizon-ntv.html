@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="puddn">
+<head>
+<script src="gate-config.js"></script><script src="gate.js"></script>
+<meta charset="utf-8">
+<script src="pp/focus-style.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verizon Network Topology Visualizer (NTV) · Michael Lombardi</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/verizon-ntv.html">
+<meta name="description" content="Verizon’s network tools spoke only to specialists, so I made the map the way in, one map that executives, managers and technicians could all read.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Verizon Network Topology Visualizer (NTV) · Michael Lombardi">
+<meta property="og:description" content="Verizon’s network tools spoke only to specialists, so I made the map the way in, one map that executives, managers and technicians could all read.">
+<meta property="og:url" content="https://puddnsnacks.com/verizon-ntv.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/verizon-ntv.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/verizon-ntv/page.css">
+</head>
+<body id="top" class="pds-page" data-subject="verizon-ntv">
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured">Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv" aria-current="page">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks">Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main" class="pds-main">
+
+<!-- 1 · Hero -->
+<section class="band hero sl-l" aria-labelledby="h-hero">
+  <div class="hero-art">
+    <div class="net-box">
+    <picture>
+      <source media="(max-width:899px)" srcset="work/verizon-ntv/img/hero-phone-600.webp 600w, work/verizon-ntv/img/hero-phone-1200.webp 1200w" sizes="100vw" width="1200" height="1200">
+      <img src="work/verizon-ntv/img/hero-desktop-1440.webp" srcset="work/verizon-ntv/img/hero-desktop-1440.webp 1440w, work/verizon-ntv/img/hero-desktop-2400.webp 2400w" sizes="(max-width:1920px) 100vw, 1920px" width="2400" height="1028" fetchpriority="high" alt="The lower 48 states drawn only as overlapping colored circles of coverage, large in open country and small in the cities. There is no land, no borders and no labels. The shape of the country comes from the circles alone.">
+    </picture>
+    <canvas class="net" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-text">
+      <div>
+        <p class="pds-eyebrow">Verizon Network Topology Visualizer (NTV)</p>
+        <h1 class="pds-hero__title pds-hero__title--calm" id="h-hero">Common ground.</h1>
+        <p class="pds-hero__statement dek">Verizon’s network tools spoke only to specialists, so I made the map the way in, one map that executives, managers and technicians could all read.</p>
+        <p class="pds-hero__meta">Client work · Verizon · <span class="nw">Lead Product Designer</span> · <span class="nw">Managed two contributors</span> · <span class="nw">2024 to 2025</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="wrap">
+        <figure class="drill">
+          <p class="cue" id="net-cue">Drag to clear the clutter<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h34M29 2l7 6-7 6"/></svg></p>
+          <div class="aud" aria-hidden="true"><span class="a1">For specialists</span><span class="a2">For everyone</span></div>
+          <div class="track">
+            <ol class="scale" aria-label="From every circle of coverage to a clean map in five stops: coverage, outline, states, routes, hubs. The cluttered end speaks only to specialists. The clean map is for everyone.">
+              <li data-on>Coverage</li><li>Outline</li><li>States</li><li>Routes</li><li>Hubs</li>
+            </ol>
+            <input id="net-range" type="range" min="0" max="4" step="1" value="0" aria-label="Clear the clutter" aria-valuetext="Coverage: every circle">
+          </div>
+        </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · The issue -->
+<section class="band issue sl-r sliver from-l" aria-labelledby="h-issue">
+  <div class="wrap">
+    <div><p class="pds-eyebrow">1 · The brief</p>
+    <h2 class="h2 pds-tilt" id="h-issue">Can’t see the network for the nodes.</h2></div>
+    <div class="copy">
+      <p>Verizon’s network inventory lived in tools built for specialists, with cluttered diagrams, raw query output and wide data grids.</p>
+      <p>The brief asked for less visual clutter at the highest level and a way to drill down into the technical details when needed.</p>
+      <p>It also asked for accessibility: reduced motion, user controls and good contrast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · The idea -->
+<section class="band idea sl-r" aria-labelledby="h-idea">
+  <div class="wrap grid grid--one">
+    <div>
+      <p class="pds-eyebrow">2 · The idea</p>
+      <h2 class="h2 pds-tilt" id="h-idea">Familiar territory.</h2>
+      <div class="copy decisions">
+        <h3 class="dk">Map first</h3>
+        <p>The old tool wasn’t map-based. I made the map the main way to navigate and borrowed its UX from Google Maps, so search, filters, layers and zoom sit where anyone who has used Google Maps would look for them.</p>
+        <h3 class="dk">One drill-down</h3>
+        <p>From the whole country, the user drills down to a market, then a site, a piece of equipment and a single circuit, each opening in a panel over the map.</p>
+        <h3 class="dk">Two readers, one map</h3>
+        <p>Executives and managers read the network’s health from the top. Technicians work down at the equipment. Both use the same map.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · The walkthrough -->
+<section class="band walk sl-l" id="walkthrough-band" aria-labelledby="h-walk">
+  <div class="wrap">
+    <div class="walk-head">
+      <p class="pds-eyebrow">3 · The walkthrough</p>
+      <h2 class="h2 pds-tilt" id="h-walk">Round trip.</h2>
+      <ol class="route" aria-label="The first story, in three stops">
+        <li class="stop">
+          <span class="pin" aria-hidden="true">1</span>
+          <p class="who"><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="4" y="1" width="12" height="22" rx="3"/></svg>Manager · phone</p>
+          <p>In a sample scenario, a manager on a phone finds the weakest market, Tampa at 27%, and sends its worst site to a technician.</p>
+          <figure class="dev-phone"><a href="work/verizon-ntv/walkthrough/ntv-walkthrough.html" target="_blank" rel="noopener" aria-label="Open the walkthrough on its own (new tab)"><img src="work/verizon-ntv/img/wt-manager-start.webp" srcset="work/verizon-ntv/img/wt-manager-start.webp 1x, work/verizon-ntv/img/wt-manager-start@2x.webp 2x" width="418" height="872" loading="lazy" alt="The manager’s phone in the walkthrough: a U.S. map above a list of markets, worst first, with Tampa, FL at the top at 27%, Poor."></a><figcaption>Rebuilt for presentation. Sample data.</figcaption></figure>
+        </li>
+        <li class="stop tech">
+          <span class="pin" aria-hidden="true">2</span>
+          <p class="who"><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="1" y="3" width="18" height="18" rx="2"/></svg>Technician · tablet</p>
+          <p>On a tablet, the technician traces the trouble to one router with a stalled scan, retries it and messages back.</p>
+          <figure><a href="work/verizon-ntv/walkthrough/ntv-walkthrough.html" target="_blank" rel="noopener" aria-label="Open the walkthrough on its own (new tab)"><picture><source media="(max-width:719px)" srcset="work/verizon-ntv/assets/wt-technician-scan-phone.webp" width="640" height="262"><img src="work/verizon-ntv/img/wt-technician-scan.webp" srcset="work/verizon-ntv/img/wt-technician-scan.webp 1x, work/verizon-ntv/img/wt-technician-scan@2x.webp 2x" width="980" height="656" loading="lazy" alt="The technician’s tablet in the walkthrough: the router’s Discovery Status, a seven-stage scan that failed at stage 4, Neighbor Scan, with a Retry Device button."></picture></a></figure>
+        </li>
+        <li class="stop">
+          <span class="pin" aria-hidden="true">3</span>
+          <p class="who"><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="4" y="1" width="12" height="22" rx="3"/></svg>Back to the manager · phone</p>
+          <p>The manager opens Tampa again and finds it Good at 86%.</p>
+          <figure class="dev-phone"><a href="work/verizon-ntv/walkthrough/ntv-walkthrough.html" target="_blank" rel="noopener" aria-label="Open the walkthrough on its own (new tab)"><img src="work/verizon-ntv/img/wt-manager-end.webp" srcset="work/verizon-ntv/img/wt-manager-end.webp 1x, work/verizon-ntv/img/wt-manager-end@2x.webp 2x" width="418" height="872" loading="lazy" alt="The manager’s phone at the end of the walkthrough: Tampa reads Good at 86%."></a></figure>
+        </li>
+        <li class="back" aria-hidden="true"></li>
+      </ol>
+    </div>
+  </div>
+  <div class="sheet-wrap">
+    <div class="sheet" id="walkthrough">
+      <div class="margin">
+        <p class="do phone-only">Open the walkthrough on a wider screen to follow the whole story (the technician’s half runs on a tablet).</p>
+        <a class="open" href="work/verizon-ntv/walkthrough/ntv-walkthrough.html" target="_blank" rel="noopener">Open the walkthrough on its own (new tab)<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h8v8M14 2L5 11M11 14H2V5"/></svg></a>
+      </div>
+      <iframe class="frame wide-only" id="wt-frame" src="work/verizon-ntv/walkthrough/ntv-walkthrough.html?embed=1" title="Network Topology Visualizer clickable walkthrough: two stories, rebuilt for presentation with sample data"></iframe>
+        <p class="notice notice--under">For presentation only: rebuilt from the design file with sample data, not the actual Verizon Design System or product.</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- 5 · The modules -->
+<section class="band look sl-r sliver from-l" aria-labelledby="h-look">
+  <div class="wrap">
+    <div class="look-head">
+      <div><p class="pds-eyebrow">4 · The modules</p>
+      <h2 class="h2 pds-tilt" id="h-look">Inside the lines.</h2>
+      <div class="copy">
+        <p>The brief required components from Verizon’s own design systems wherever possible.</p>
+        <p>Where the library had no part for the job, I built new organisms and patterns in a Figma library with tokens, and specified each one as a design system part so it could join theirs.</p>
+      </div></div>
+      <figure class="spec">
+        <picture><source media="(max-width:719px)" srcset="work/verizon-ntv/assets/spec-search-bar-phone.webp" width="576" height="280"><img src="work/verizon-ntv/assets/spec-search-bar-top.webp" width="1026" height="612" loading="lazy" alt="The Anatomy page of the search bar spec: the search pill with nine numbered callouts, and beside it the first parts of the list with their sizes, border radius and colors, such as Container-Regular at 40 by 318 with a white background and a gray border."></picture>
+        <figcaption>Top of my spec for the search bar, each part numbered with its sizes and colors. <a href="work/verizon-ntv/assets/spec-search-bar.webp" target="_blank" rel="noopener">Open full size<span class="sr-only"> (new tab)</span></a></figcaption>
+      </figure>
+    </div>
+    <div class="pds-tabs mod-tabs" role="tablist" aria-label="Modules"><button type="button" class="pds-tab" role="tab" id="t-map" aria-selected="true" aria-controls="p-map">Map<span class="tab-sub">The home screen</span></button><button type="button" class="pds-tab" role="tab" id="t-panel" aria-selected="false" aria-controls="p-panel" tabindex="-1">Left panel<span class="tab-sub">One site or piece of equipment at a time</span></button><button type="button" class="pds-tab" role="tab" id="t-topo" aria-selected="false" aria-controls="p-topo" tabindex="-1">Topology<span class="tab-sub">The path on the map and as a diagram</span></button></div>
+    <div class="pds-panels mod-panels">
+    <div class="pds-panel mod-panel" role="tabpanel" id="p-map" aria-labelledby="t-map">
+    <figure class="mod" aria-labelledby="mod-map-h">
+      <div class="mod-head"><h3 id="mod-map-h">Map</h3><p>The home screen. Every search, filter and layer starts here, and everything else opens over it.</p></div>
+      <div class="screen"><img src="work/verizon-ntv/screens/s01-map-home.webp" srcset="work/verizon-ntv/screens/s01-map-home.webp 1920w, work/verizon-ntv/screens/s01-map-home@2x.webp 3840w" sizes="(min-width:1440px) 1280px, calc(100vw - 2 * clamp(16px,5.5vw,80px))" width="1920" height="1016" loading="lazy" alt="The NTV map home screen from the design file: a street-level map of Los Angeles with the menu and search, the Discovery and OSS toggle and filter chips, the pin board and layers buttons, the zoom control, a site&#x27;s hover card, summary cards on the right and the legend along the bottom. Numbered markers sit on seven parts."><span class="mapx" id="map-parts"><span class="pt" data-box="1" style="--x:0.000%;--y:1.575%;--w:19.896%;--h:3.150%"></span><button type="button" class="pn mapx-n" data-go="1" style="--ax:0.000%;--ay:1.575%" aria-label="Part 1, Menu and search" aria-expanded="false" aria-controls="mapx-tip">1</button><span class="pt" data-box="2" style="--x:21.562%;--y:1.575%;--w:41.354%;--h:3.150%"></span><button type="button" class="pn mapx-n" data-go="2" style="--ax:21.562%;--ay:1.575%" aria-label="Part 2, Discovery/OSS toggle and filter chips" aria-expanded="false" aria-controls="mapx-tip">2</button><span class="pt" data-box="3" style="--x:90.833%;--y:1.575%;--w:5.000%;--h:3.150%"></span><button type="button" class="pn pn-l mapx-n" data-go="3" style="--ax:90.833%;--ay:3.150%" aria-label="Part 3, Pin board and layers" aria-expanded="false" aria-controls="mapx-tip">3</button><span class="pt" data-box="4" style="--x:97.083%;--y:6.299%;--w:2.083%;--h:9.449%"></span><button type="button" class="pn mapx-n" data-go="4" style="--ax:97.083%;--ay:6.299%" aria-label="Part 4, Zoom control" aria-expanded="false" aria-controls="mapx-tip">4</button><span class="pt" data-box="5" data-side="right" style="--x:47.812%;--y:35.531%;--w:20.104%;--h:11.024%"></span><button type="button" class="pn mapx-n" data-go="5" style="--ax:47.812%;--ay:35.531%" aria-label="Part 5, Map pins and hover card" aria-expanded="false" aria-controls="mapx-tip">5</button><span class="pt" data-box="6" style="--x:85.833%;--y:62.992%;--w:13.333%;--h:31.496%"></span><button type="button" class="pn mapx-n" data-go="6" style="--ax:85.833%;--ay:62.992%" aria-label="Part 6, Summary cards" aria-expanded="false" aria-controls="mapx-tip">6</button><span class="pt" data-box="7" style="--x:0.000%;--y:96.063%;--w:100.000%;--h:3.937%"></span><button type="button" class="pn mapx-n" data-go="7" style="--ax:0.000%;--ay:96.063%" aria-label="Part 7, Legend footer" aria-expanded="false" aria-controls="mapx-tip">7</button><span class="mapx-tip" id="mapx-tip" role="group" aria-label="About this part" hidden><button type="button" class="lpx-x mapx-x" aria-label="Close">×</button><span class="mapx-arrow" aria-hidden="true"></span><span class="mapx-c" id="mapx-c" aria-live="polite"></span></span></span></div>
+      <figcaption>
+        <p class="cred">From the project’s design file. Sample data. <a href="work/verizon-ntv/screens/s01-map-home@2x.webp" target="_blank" rel="noopener">Open full size<span class="sr-only"> (new tab)</span></a></p>
+        <p class="lpx-hint mapx-hint">Select a numbered part to see what it does.</p>
+        <ol class="lpx-idx mapx-idx" role="list">
+          <li><button type="button" data-go="1"><span class="kn" aria-hidden="true">1</span><span>Menu and search</span></button><div class="lpx-det" data-det="1" hidden><p>The menu opens the tool’s other views, and search takes equipment, circuits or sites, each with its own fields.</p><ul><li>The menu opens Map View, Network Elements, Interfaces, Discovery Dashboard, Discovery Report and What If Simulate</li><li>Search offers Equipment, Circuit and Site</li></ul></div></li>
+          <li><button type="button" data-go="2"><span class="kn" aria-hidden="true">2</span><span>Discovery/OSS toggle and filter chips</span></button><div class="lpx-det" data-det="2" hidden><p>Switches between Discovery and OSS data, and the chips filter by network, market, site type, product and fiber.</p><ul><li>Five chips: Network, Markets, Site Types, Product and Fiber</li></ul></div></li>
+          <li><button type="button" data-go="3"><span class="kn" aria-hidden="true">3</span><span>Pin board and layers</span></button><div class="lpx-det" data-det="3" hidden><p>The pin board holds saved sites, equipment and customers, and Layers adds fiber, product and data-quality overlays or changes the map style.</p><ul><li>The pin board shows a count of what is saved</li><li>Layers: Fiber, Product and Insights (DQI or QES)</li><li>Map styles: Street, Monochrome and Satellite</li></ul></div></li>
+          <li><button type="button" data-go="4"><span class="kn" aria-hidden="true">4</span><span>Zoom control</span></button><div class="lpx-det" data-det="4" hidden><p>Zooms the map. The Product filter turns on from zoom level 13.</p><ul><li>It reads 14 on this screen</li></ul></div></li>
+          <li><button type="button" data-go="5"><span class="kn" aria-hidden="true">5</span><span>Map pins and hover card</span></button><div class="lpx-det" data-det="5" hidden><p>A pin’s shape is the site type and its color is data quality, and hovering shows the address, score and time connected.</p><ul><li>The hover card names the site and its type, then the address, Site QES and time connected</li></ul></div></li>
+          <li><button type="button" data-go="6"><span class="kn" aria-hidden="true">6</span><span>Summary cards</span></button><div class="lpx-det" data-det="6" hidden><p>The network at a glance: data quality, connected customers and total sites by type.</p><ul><li>Data Quality Index, Connected Customers and Total Sites by type</li></ul></div></li>
+          <li><button type="button" data-go="7"><span class="kn" aria-hidden="true">7</span><span>Legend footer</span></button><div class="lpx-det" data-det="7" hidden><p>Explains every shape and color on the map, and +4 opens the full legend with the alarm statuses.</p><ul><li>Site type by shape, data quality band by color, connected customers online or offline</li><li>The full legend adds seven alarm statuses</li></ul></div></li>
+        </ol>
+      </figcaption>
+    </figure>
+    </div>
+    <div class="pds-panel mod-panel" role="tabpanel" id="p-panel" aria-labelledby="t-panel" hidden>
+    <figure class="mod" aria-labelledby="mod-panel-h">
+      <div class="mod-head"><h3 id="mod-panel-h">Left panel</h3><p>One site or piece of equipment at a time, health first, with its actions right there.</p></div>
+      <div class="lpx" id="left-panel">
+        <p class="lpx-hint">Select a numbered part to see what it does.</p>
+        <div class="lpx-stage">
+          <div class="lpx-frame">
+            <div class="lpx-body">
+              <div class="lpx-panel" role="group" aria-label="Equipment panel, rebuilt from the design file">
+                <div class="lpx-sec lpx-hd" data-p="1"><button type="button" class="lpx-n" data-go="1" aria-label="Part 1, Header details">1</button>
+                  <span class="lpx-dots" aria-hidden="true"><i></i><i></i></span>
+                  <div class="lpx-hd-top"><p class="lpx-name">FL-TPA1 FL NWHGT</p><span class="lpx-ico3" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 1.5l4.5 4.5-2 .6-2.4 2.4.4 3-1.3 1.3L5 10 1.5 13.5M5 10L1.7 6.7 3 5.4l3 .4 2.4-2.4z"/></svg><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7.5 1v13M1 7.5h13M5.5 3l2-2 2 2M5.5 12l2 2 2-2M3 5.5l-2 2 2 2M12 5.5l2 2-2 2"/></svg><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 9v4.5H1.5V4H6M8.5 1.5h5v5h-5z"/></svg></span></div>
+                  <p class="lpx-sub">D-RAN CSR</p>
+                  <dl class="lpx-kv"><div><dt>Equipment Model</dt><dd>7750-SRa8</dd></div><div><dt>Equipment Type</dt><dd>7750-SRa8</dd></div><div><dt>Hostname</dt><dd>BHHUG7ti8r75r6uyg</dd></div><div><dt>Vendor</dt><dd>Nokia</dd></div><div><dt>Management ipv4</dt><dd>--</dd></div><div><dt>Management ipv6</dt><dd>2001:488:2A38:D3BB</dd></div></dl>
+                </div>
+                <div class="lpx-sec lpx-act" data-p="2"><button type="button" class="lpx-n" data-go="2" aria-label="Part 2, Action menu">2</button>
+                  <ul class="lpx-acts" role="list"><li class="wide keep"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><circle cx="14" cy="11.5" r="2.4"/><path d="M9.5 19c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4"/></svg>Connected Customers</li><li class="keep"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><rect x="12" y="7.5" width="4" height="3.4"/><rect x="7.5" y="17" width="4" height="3.4"/><rect x="16.5" y="17" width="4" height="3.4"/><path d="M14 11v3M9.5 17v-3h9v3"/></svg>Topology</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><rect x="8" y="8" width="7" height="10"/><rect x="15" y="12" width="5.5" height="8"/><path d="M10 20.5h3"/></svg>Connected Devices</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><rect x="7.5" y="9" width="13" height="10"/><path d="M9.5 15l2.5-3 2.5 3.5 2-2.5 2 2"/></svg>Query Device</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M19.5 14a5.5 5.5 0 1 1-1.8-4.1"/><path d="M18.2 7v3h-3"/><circle cx="14" cy="14" r="1.2"/></svg>Retry Discovery</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M8.5 14.5l3.6 3.6 7.4-8"/></svg>Discovery Status</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><circle cx="14" cy="10" r="2"/><circle cx="9.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/><path d="M13 11.8l-2.5 4.4M15 11.8l2.5 4.4M11.5 18h5"/></svg>Node Explorer</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><circle cx="14" cy="14" r="2.6"/><path d="M14 7.5v2M14 18.5v2M7.5 14h2M18.5 14h2M9.4 9.4l1.4 1.4M17.2 17.2l1.4 1.4M9.4 18.6l1.4-1.4M17.2 10.8l1.4-1.4"/></svg>Configuration</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><rect x="7.5" y="14.5" width="13" height="4.5"/><path d="M10.5 11.5c2-2 5-2 7 0M12.3 13.2c1-.9 2.4-.9 3.4 0"/></svg>Router Response</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><rect x="9.5" y="9.5" width="9" height="9"/><path d="M12 7v2.5M16 7v2.5M12 18.5V21M16 18.5V21M7 12h2.5M7 16h2.5M18.5 12H21M18.5 16H21"/></svg>View CLR</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M9 19.5v-5M12.4 19.5v-8M15.8 19.5v-6M19.2 19.5V9"/></svg>View Performance</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M9.5 7.5h6l3 3v10h-9z"/><path d="M12 13.5h4M12 16.5h4"/></svg>Discovery Report</li><li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><rect x="7.5" y="8.5" width="6" height="11"/><circle cx="18" cy="11" r="1.8"/><circle cx="18" cy="17" r="1.8"/><path d="M13.5 11h2.7M13.5 17h2.7"/></svg>Network Elements</li></ul>
+                  <button type="button" class="lpx-more" aria-expanded="true">less</button>
+                </div>
+                <div class="lpx-accs">
+                  <div class="lpx-sec lpx-accsec" data-p="3"><button type="button" class="lpx-n" data-go="3" aria-label="Part 3, KPI">3</button><button type="button" class="lpx-acc" id="lpx-a3" aria-expanded="true" aria-controls="lpx-p3">KPI<svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></button><div class="lpx-pane" id="lpx-p3" role="region" aria-labelledby="lpx-a3"><div class="lpx-card"><b>Site QES</b><span class="lpx-qes"><i style="background:#ef0205"></i><i style="background:#ff802a"></i><i style="background:#ffd414"></i><i style="background:#d4dadd"></i>&nbsp;Good<svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></span></div><div class="lpx-card"><span><b>Data Quality Index</b><small>Good (75% to 90%)</small></span><span class="lpx-dqi"><span></span>75%<br>Good</span></div><div class="lpx-card"><span><b>Utilization</b><small>Moderate (25% to 50%)</small></span><span class="lpx-donut"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="#d8d8d8" stroke-width="6"/><circle cx="23" cy="23" r="19" fill="none" stroke="#f9832b" stroke-width="6" stroke-dasharray="59.7 119.4" transform="rotate(-90 23 23)"/></svg><em>50%</em></span></div></div></div>
+                  <div class="lpx-sec lpx-accsec" data-p="4"><button type="button" class="lpx-n" data-go="4" aria-label="Part 4, Equipment Hierarchy">4</button><button type="button" class="lpx-acc" id="lpx-a4" aria-expanded="false" aria-controls="lpx-p4">Equipment Hierarchy<svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></button><div class="lpx-pane" id="lpx-p4" role="region" aria-labelledby="lpx-a4" hidden><div class="lpx-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.3 10.3L15 15"/></svg>Search</div><ul class="lpx-tree" role="list"><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><path d="M7 4v6M4 7h6"/></svg><span>Tree Item</span><svg class="chip" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4" y="4" width="9" height="9"/><rect x="6.5" y="6.5" width="4" height="4"/><path d="M6 1.5V4M8.5 1.5V4M11 1.5V4M6 13v2.5M8.5 13v2.5M11 13v2.5M1.5 6H4M1.5 8.5H4M1.5 11H4M13 6h2.5M13 8.5h2.5M13 11h2.5"/></svg><svg class="kebab" viewBox="0 0 6 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="2.5" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="3" cy="13.5" r="1.7"/></svg></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><path d="M7 4v6M4 7h6"/></svg><span>Tree Item</span><svg class="chip" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4" y="4" width="9" height="9"/><rect x="6.5" y="6.5" width="4" height="4"/><path d="M6 1.5V4M8.5 1.5V4M11 1.5V4M6 13v2.5M8.5 13v2.5M11 13v2.5M1.5 6H4M1.5 8.5H4M1.5 11H4M13 6h2.5M13 8.5h2.5M13 11h2.5"/></svg><svg class="kebab" viewBox="0 0 6 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="2.5" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="3" cy="13.5" r="1.7"/></svg></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><path d="M7 4v6M4 7h6"/></svg><span>Tree Item</span><svg class="chip" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4" y="4" width="9" height="9"/><rect x="6.5" y="6.5" width="4" height="4"/><path d="M6 1.5V4M8.5 1.5V4M11 1.5V4M6 13v2.5M8.5 13v2.5M11 13v2.5M1.5 6H4M1.5 8.5H4M1.5 11H4M13 6h2.5M13 8.5h2.5M13 11h2.5"/></svg><svg class="kebab" viewBox="0 0 6 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="2.5" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="3" cy="13.5" r="1.7"/></svg></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><path d="M7 4v6M4 7h6"/></svg><span>Tree Item</span><svg class="chip" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4" y="4" width="9" height="9"/><rect x="6.5" y="6.5" width="4" height="4"/><path d="M6 1.5V4M8.5 1.5V4M11 1.5V4M6 13v2.5M8.5 13v2.5M11 13v2.5M1.5 6H4M1.5 8.5H4M1.5 11H4M13 6h2.5M13 8.5h2.5M13 11h2.5"/></svg><svg class="kebab" viewBox="0 0 6 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="2.5" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="3" cy="13.5" r="1.7"/></svg></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1" y="1" width="12" height="12"/><path d="M7 4v6M4 7h6"/></svg><span>Tree Item</span><svg class="chip" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4" y="4" width="9" height="9"/><rect x="6.5" y="6.5" width="4" height="4"/><path d="M6 1.5V4M8.5 1.5V4M11 1.5V4M6 13v2.5M8.5 13v2.5M11 13v2.5M1.5 6H4M1.5 8.5H4M1.5 11H4M13 6h2.5M13 8.5h2.5M13 11h2.5"/></svg><svg class="kebab" viewBox="0 0 6 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="2.5" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="3" cy="13.5" r="1.7"/></svg></li></ul></div></div>
+                  <div class="lpx-sec lpx-accsec" data-p="5"><button type="button" class="lpx-n" data-go="5" aria-label="Part 5, Sector Carriers">5</button><button type="button" class="lpx-acc" id="lpx-a5" aria-expanded="false" aria-controls="lpx-p5">Sector Carriers (73)<svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></button><div class="lpx-pane" id="lpx-p5" role="region" aria-labelledby="lpx-a5" hidden><div class="lpx-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.3 10.3L15 15"/></svg>Search</div><div class="lpx-check"><i></i>Hide Down Interfaces</div><ul class="lpx-rows" role="list"><li class="on"><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li></ul><dl class="lpx-kv lpx-rowkv"><div><dt>Site Name</dt><dd>Elysian Park</dd></div><div><dt>Location Code</dt><dd>LX EIWLOK FA</dd></div><div><dt>Latitude</dt><dd>35.5654365</dd></div><div><dt>Longitude</dt><dd>-106.576546</dd></div><div><dt>Location Aliases</dt><dd>NA</dd></div><div><dt>System Names</dt><dd>BGW</dd></div><div><dt>State</dt><dd>California</dd></div><div><dt>County</dt><dd>LA County</dd></div></dl><ul class="lpx-rows" role="list"><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li></ul><div class="lpx-pages" aria-hidden="true"><span>←</span><b>1</b><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>10</span><span>→</span></div></div></div>
+                  <div class="lpx-sec lpx-accsec" data-p="6"><button type="button" class="lpx-n" data-go="6" aria-label="Part 6, Interface Details">6</button><button type="button" class="lpx-acc" id="lpx-a6" aria-expanded="false" aria-controls="lpx-p6">Interface Details<svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></button><div class="lpx-pane" id="lpx-p6" role="region" aria-labelledby="lpx-a6" hidden><div class="lpx-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.3 10.3L15 15"/></svg>Search</div><div class="lpx-check"><i></i>Hide Down Interfaces</div><ul class="lpx-rows" role="list"><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li><li><span>1/1/1 (up/up)</span><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></li></ul><div class="lpx-pages" aria-hidden="true"><span>←</span><b>1</b><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>10</span><span>→</span></div></div></div>
+                  <div class="lpx-sec lpx-accsec" data-p="7"><button type="button" class="lpx-n" data-go="7" aria-label="Part 7, Location Details">7</button><button type="button" class="lpx-acc" id="lpx-a7" aria-expanded="false" aria-controls="lpx-p7">Location Details<svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l8 8 8-8"/></svg></button><div class="lpx-pane" id="lpx-p7" role="region" aria-labelledby="lpx-a7" hidden><div class="lpx-loc"><dl class="lpx-kv"><div><dt>Market</dt><dd>West</dd></div><div><dt>Region</dt><dd>Western</dd></div><div><dt>Street</dt><dd>21661 NW Heights Ave.</dd></div><div><dt>City</dt><dd>Tampa</dd></div><div><dt>State</dt><dd>FL</dd></div><div><dt>Zip Code</dt><dd>33610</dd></div><div><dt>Country</dt><dd>USA</dd></div><div></div><div><dt>CLLI</dt><dd>ALBGHJOE</dd></div><div><dt>MSC CLLI</dt><dd>ALBQRGDTH1A</dd></div><div><dt>Latitude</dt><dd>35.5654365</dd></div><div><dt>Longitude</dt><dd>-106.576546</dd></div></dl></div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="lpx-sec lpx-foot" data-p="8"><button type="button" class="lpx-n" data-go="8" aria-label="Part 8, Last discovered">8</button><span>Last Discovered:</span><span>05/22/2024, 02:11 PM EST</span></div>
+            <div class="lpx-sec lpx-tabsec" data-p="9"><button type="button" class="lpx-n" data-go="9" aria-label="Part 9, Collapse tab">9</button><span class="lpx-tab" aria-hidden="true"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1L1 7l6 6"/></svg></span></div>
+          </div>
+          <p class="cred">Rebuilt from the project’s design file. Sample data. <a href="work/verizon-ntv/screens/m02-panel-equipment@2x.webp" target="_blank" rel="noopener">Open the original screen<span class="sr-only"> (new tab)</span></a></p>
+        </div>
+        <div class="lpx-info">
+          <div class="lpx-now" id="lpx-now" aria-live="polite"></div>
+          <ol class="lpx-idx" role="list">
+            <li><button type="button" data-go="1"><span class="kn" aria-hidden="true">1</span><span>Header details</span></button><div class="lpx-det" data-det="1" hidden><p>Names the element with its model, type, hostname, vendor and addresses, and lets you pin the panel, move it or float it over the map.</p><h5>In the design</h5><ul><li>Name and type: FL-TPA1 FL NWHGT, a D-RAN CSR</li><li>Six fields: equipment model, equipment type, hostname, vendor, and the IPv4 and IPv6 management addresses</li><li>Three icons at the top right: pin, move and pop out</li></ul></div></li>
+            <li><button type="button" data-go="2"><span class="kn" aria-hidden="true">2</span><span>Action menu</span></button><div class="lpx-det" data-det="2" hidden><p>Every action for this element in one place, and “less” folds the list back to a few.</p><h5>In the design</h5><ul><li>Thirteen actions, from Topology and Node Explorer to View CLR and Discovery Report</li><li>Folded, the row keeps Topology and Connected Customers, and “more” brings the rest back</li></ul></div></li>
+            <li><button type="button" data-go="3"><span class="kn" aria-hidden="true">3</span><span>KPI</span></button><div class="lpx-det" data-det="3" hidden><p>Health first: site QES, data quality and utilization, each with its rating.</p><h5>In the design</h5><ul><li>Site QES on a four-color scale, reading Good here</li><li>Data Quality Index: 75%, Good (75% to 90%)</li><li>Utilization: 50%, Moderate (25% to 50%)</li></ul></div></li>
+            <li><button type="button" data-go="4"><span class="kn" aria-hidden="true">4</span><span>Equipment Hierarchy</span></button><div class="lpx-det" data-det="4" hidden><p>The element’s parts as a tree. Search it, open a row to go deeper, or use a row’s own menu.</p><h5>In the design</h5><ul><li>A search field over the tree</li><li>Each row has an expand control, a chip icon and a three-dot menu</li><li>The rows read “Tree Item” in the design file</li></ul></div></li>
+            <li><button type="button" data-go="5"><span class="kn" aria-hidden="true">5</span><span>Sector Carriers</span></button><div class="lpx-det" data-det="5" hidden><p>The element’s sector carriers, counted in the heading. Open a row for its site and location.</p><h5>In the design</h5><ul><li>The heading carries the count: 73 here</li><li>A search field, a “Hide Down Interfaces” checkbox and ten pages of rows</li><li>An open row shows site name, location code, coordinates, aliases, system names, state and county</li></ul></div></li>
+            <li><button type="button" data-go="6"><span class="kn" aria-hidden="true">6</span><span>Interface Details</span></button><div class="lpx-det" data-det="6" hidden><p>Every interface on the element, with its state in the row.</p><h5>In the design</h5><ul><li>Rows read slot, port and state, as in “1/1/1 (up/up)”</li><li>A search field and a “Hide Down Interfaces” checkbox</li><li>Ten pages of rows</li></ul></div></li>
+            <li><button type="button" data-go="7"><span class="kn" aria-hidden="true">7</span><span>Location Details</span></button><div class="lpx-det" data-det="7" hidden><p>Where the element is, from market down to coordinates.</p><h5>In the design</h5><ul><li>Market and region</li><li>Street, city, state, zip code and country</li><li>CLLI and MSC CLLI codes</li><li>Latitude and longitude</li></ul></div></li>
+            <li><button type="button" data-go="8"><span class="kn" aria-hidden="true">8</span><span>Last discovered</span></button><div class="lpx-det" data-det="8" hidden><p>When this equipment was last discovered.</p><h5>In the design</h5><ul><li>It stays at the foot of the panel whichever section is open</li><li>The date is a sample</li></ul></div></li>
+            <li><button type="button" data-go="9"><span class="kn" aria-hidden="true">9</span><span>Collapse tab</span></button><div class="lpx-det" data-det="9" hidden><p>Folds the panel to a thin rail and gives the map the full width.</p><h5>In the design</h5><ul><li>It sits on the panel’s outer edge, halfway down</li></ul></div></li>
+          </ol>
+        </div>
+        <dialog class="lpx-modal" id="lpx-modal" aria-labelledby="lpx-m-h"><button type="button" class="lpx-x" aria-label="Close">×</button><div class="lpx-now" id="lpx-m"></div></dialog>
+        <noscript><style>.lpx-det[hidden]{display:block!important;padding:0 0 16px 40px}.lpx-info>.lpx-now,.lpx-hint{display:none}</style></noscript>
+      </div>
+    </figure>
+    </div>
+    <div class="pds-panel mod-panel" role="tabpanel" id="p-topo" aria-labelledby="t-topo" hidden>
+    <figure class="mod" aria-labelledby="mod-topo-h" id="topology">
+      <div class="mod-head"><h3 id="mod-topo-h">Topology</h3><p>The path on the map and as a diagram underneath, opening one node at a time.</p></div>
+      <div class="screen topox"><iframe class="topox-frame" id="topox-frame" src="work/verizon-ntv/walkthrough/ntv-topology-walkthrough.html?embed=1" loading="lazy" title="Topology walkthrough: eight screens from the design file, from a site on the map to its whole path"></iframe></div>
+      <figcaption>
+        <p class="cred">From the project’s design file. Sample data. <a href="work/verizon-ntv/walkthrough/ntv-topology-walkthrough.html" target="_blank" rel="noopener">Open the walkthrough on its own<span class="sr-only"> (new tab)</span></a></p>
+      </figcaption>
+    
+</figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · The outcome -->
+<section class="band part sl-l sliver from-r" aria-labelledby="h-part">
+  <div class="wrap">
+    <div>
+      <p class="pds-eyebrow">5 · The outcome</p>
+      <h2 class="h2 pds-tilt" id="h-part">Still on the map.</h2>
+    </div>
+    <div class="copy">
+      <p>I presented every update to the stakeholders, and every milestone included a review of a clickable prototype before the design went to development.</p>
+      <p class="payoff">It was built.</p>
+      <p>By May 2024 it was running in a browser on network data. As far as I know, it is still live.</p>
+    </div>
+    <figure class="hubs">
+      <img src="work/verizon-ntv/assets/hubs-map.webp" srcset="work/verizon-ntv/assets/hubs-map.webp 1066w, work/verizon-ntv/assets/hubs-map@2x.webp 2132w" sizes="(min-width:900px) 58vw, 100vw" width="1066" height="707" loading="lazy" alt="The map from the top of the page, cleared: the lower 48 with state borders, and gold lines between major metros with a gold node on each.">
+    </figure>
+  </div>
+</section>
+
+<!-- 7 · Close -->
+<section class="band close" aria-label="Close">
+  <div class="wrap">
+    <p class="last"><span>Everyone already reads maps.</span> <span>I made the network read like one.</span></p>
+  </div>
+</section>
+
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+</main>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv" aria-current="page">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
+      </nav>
+    </div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script>(function(){var f=document.getElementById('wt-frame');if(!f)return;var m=0;window.addEventListener('message',function(e){if(e.source!==f.contentWindow||!e.data||typeof e.data.ntvWalkHeight!='number')return;var h=Math.max(600,Math.min(2400,e.data.ntvWalkHeight));if(h!==m){m=h;f.style.height=h+'px';}});})();</script>
+<script src="pds/pds.js" defer></script>
+<script src="work/verizon-ntv/netx/ntv-net-data.js"></script>
+<script src="work/verizon-ntv/netx/hero-net.js"></script>
+<script>
+/* A ring on the walkthrough frame while focus is inside it (the browser gives an iframe no :focus of its own). */
+(function(){var f=document.querySelector('.frame');if(!f)return;
+  function sync(){f.classList.toggle('is-active',document.activeElement===f);}
+  window.addEventListener('blur',function(){setTimeout(sync,0);});
+  window.addEventListener('focus',sync);document.addEventListener('focusin',sync);})();
+/* Left panel, clickable: select a part, read about it beside the panel (wide) or in a dialog (narrow). */
+(function(){
+  var root=document.getElementById('left-panel'); if(!root||!root.querySelector) return;
+  var now=root.querySelector('#lpx-now'), modal=root.querySelector('#lpx-modal'), mbody=root.querySelector('#lpx-m');
+  var secs=[].slice.call(root.querySelectorAll('.lpx-sec')), total=secs.length, cur=0, lastFocus=null;
+  var wide=window.matchMedia('(min-width:900px)');
+  function sec(n){return root.querySelector('.lpx-sec[data-p="'+n+'"]')}
+  function card(n,hid){
+    var det=root.querySelector('[data-det="'+n+'"]'), name=root.querySelector('.lpx-idx [data-go="'+n+'"] span:last-child').textContent;
+    return '<p class="lpx-now-n"><b aria-hidden="true">'+n+'</b>Part '+n+' of '+total+'</p><h4'+(hid?' id="'+hid+'"':'')+'>'+name+'</h4>'+det.innerHTML+
+      '<div class="lpx-nav"><button type="button" class="lpx-btn" data-step="-1">Previous</button><button type="button" class="lpx-btn" data-step="1">Next</button></div>';
+  }
+  function openAcc(n){
+    [].forEach.call(root.querySelectorAll('.lpx-accsec'),function(s){
+      var on=s.getAttribute('data-p')==String(n); s.querySelector('.lpx-acc').setAttribute('aria-expanded',on?'true':'false'); s.querySelector('.lpx-pane').hidden=!on;
+    });
+  }
+  /* nothing here scrolls: the panel has no scroll area of its own, and selecting a part never moves the page (ruling 2026-12-16) */
+  function select(n,o){
+    o=o||{}; n=Math.max(1,Math.min(total,n)); cur=n;
+    secs.forEach(function(s){ if(s.getAttribute('data-p')==String(n)) s.setAttribute('data-on',''); else s.removeAttribute('data-on'); });
+    [].forEach.call(root.querySelectorAll('.lpx-idx [data-go]'),function(b){ if(b.getAttribute('data-go')==String(n)) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    var s=sec(n); if(o.open!==false&&s.classList.contains('lpx-accsec')) openAcc(n);
+    now.innerHTML=card(n);
+    if(o.modal&&!wide.matches){
+      mbody.innerHTML=card(n,'lpx-m-h');
+      if(!modal.open){ lastFocus=document.activeElement; if(modal.showModal) modal.showModal(); else modal.setAttribute('open',''); }
+    }
+  }
+  root.addEventListener('click',function(e){
+    var t=e.target, step=t.closest&&t.closest('[data-step]'), go=t.closest('[data-go]'), acc=t.closest('.lpx-acc'), more=t.closest('.lpx-more'), s=t.closest('.lpx-sec');
+    if(step){
+      var inModal=modal.contains(step), d=+step.getAttribute('data-step');
+      var to=cur+d; if(to<1) to=total; else if(to>total) to=1; /* Previous and Next loop around (his ruling, 2026-12-17) */
+      select(to,{modal:inModal});
+      var again=(inModal?mbody:now).querySelector('[data-step="'+d+'"]'); if(again&&again.disabled) again=(inModal?mbody:now).querySelector('[data-step="'+(-d)+'"]'); if(again) again.focus({preventScroll:true});
+      return;
+    }
+    if(t.closest('.lpx-x')||t===modal){ if(modal.open) modal.close(); return; }
+    if(acc){
+      var p=+acc.closest('.lpx-sec').getAttribute('data-p'); openAcc(acc.getAttribute('aria-expanded')=='true'?0:p); select(p,{open:false}); return;
+    }
+    if(more){
+      var a=more.closest('.lpx-act'), fold=!a.hasAttribute('data-fold'); if(fold) a.setAttribute('data-fold',''); else a.removeAttribute('data-fold');
+      more.textContent=fold?'more':'less'; more.setAttribute('aria-expanded',fold?'false':'true'); select(2,{}); return;
+    }
+    if(go){ select(+go.getAttribute('data-go'),{modal:true}); return; }
+    if(s&&!modal.contains(t)) select(+s.getAttribute('data-p'),{modal:true});
+  });
+  modal.addEventListener('close',function(){ if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); lastFocus=null; });
+  var onWide=function(){ if(wide.matches&&modal.open) modal.close(); };
+  if(wide.addEventListener) wide.addEventListener('change',onWide); else if(wide.addListener) wide.addListener(onWide);
+  select(1,{open:false});
+})();
+/* Map, clickable: select a part and its note opens next to it. Nothing here scrolls the page. */
+(function(){
+  var layer=document.getElementById('map-parts'); if(!layer) return;
+  var fig=layer.closest('figure'), screen=layer.parentNode, tip=layer.querySelector('#mapx-tip'), c=layer.querySelector('#mapx-c'), arrow=layer.querySelector('.mapx-arrow');
+  var total=layer.querySelectorAll('.mapx-n').length, cur=0;
+  function box(n){return layer.querySelector('.pt[data-box="'+n+'"]')}
+  function btn(n){return layer.querySelector('.mapx-n[data-go="'+n+'"]')}
+  function place(){
+    if(!cur) return;
+    var S=screen.getBoundingClientRect(), B=box(cur).getBoundingClientRect(), gap=16;
+    var narrow=S.width<560; tip.style.width=narrow?'100%':''; tip.style.left='0px'; tip.style.top='0px';
+    var tw=tip.offsetWidth, th=tip.offsetHeight, bl=B.left-S.left, bt=B.top-S.top;
+    var left=narrow?0:Math.max(8,Math.min(bl,S.width-tw-8));
+    var below=narrow||(bt+B.height/2)<S.height*0.55;
+    /* on a narrow screen the note sits under the picture, so the map and the outlined part stay in view above it */
+    /* a part in the middle of the map (its pins) takes its note beside it, on the side with room, so the note never covers what it explains */
+    var side=box(cur).getAttribute('data-side');
+    if(!narrow&&side){
+      tip.style.width='340px'; tw=tip.offsetWidth; th=tip.offsetHeight;
+      var right=bl+B.width+gap, l2=bl-gap-tw, fitR=right+tw<=S.width-8, fitL=l2>=8;
+      if(!fitR&&!fitL) narrow=true;
+    }
+    if(!narrow&&side){
+      var useR=fitR;
+      left=useR?right:l2;
+      var top=Math.max(8,Math.min(bt+B.height/2-th/2,S.height-th-8));
+      tip.style.left=left+'px'; tip.style.top=top+'px'; tip.setAttribute('data-side',useR?'right':'left');
+      arrow.style.left=''; arrow.style.top=Math.max(14,Math.min(bt+B.height/2-top-9,th-32))+'px';
+      return;
+    }
+    arrow.style.top=''; if(narrow){ tip.style.width='100%'; tw=tip.offsetWidth; th=tip.offsetHeight; left=0; below=true; }
+    tip.style.left=left+'px'; tip.style.top=(narrow?S.height+gap:below?bt+B.height+gap:bt-gap-th)+'px'; tip.setAttribute('data-side',below?'below':'above');
+    arrow.style.left=Math.max(14,Math.min(bl+Math.min(B.width/2,60)-left-9,tw-40))+'px';
+  }
+  function show(n){
+    n=Math.max(1,Math.min(total,n)); cur=n;
+    var det=fig.querySelector('[data-det="'+n+'"]'), name=fig.querySelector('.mapx-idx [data-go="'+n+'"] span:last-child').textContent;
+    c.innerHTML='<span class="lpx-now-n"><b aria-hidden="true">'+n+'</b>Part '+n+' of '+total+'</span><h4>'+name+'</h4>'+det.innerHTML+
+      '<span class="lpx-nav"><button type="button" class="lpx-btn" data-step="-1">Previous</button><button type="button" class="lpx-btn" data-step="1">Next</button></span>';
+    [].forEach.call(layer.querySelectorAll('.pt'),function(p){ if(p.getAttribute('data-box')==String(n)) p.setAttribute('data-on',''); else p.removeAttribute('data-on'); });
+    [].forEach.call(layer.querySelectorAll('.mapx-n'),function(b){ b.setAttribute('aria-expanded',b.getAttribute('data-go')==String(n)?'true':'false'); });
+    [].forEach.call(fig.querySelectorAll('.mapx-idx [data-go]'),function(b){ if(b.getAttribute('data-go')==String(n)) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    tip.hidden=false; place();
+  }
+  function hide(){
+    if(!cur) return; cur=0; tip.hidden=true;
+    [].forEach.call(layer.querySelectorAll('.pt'),function(p){p.removeAttribute('data-on')});
+    [].forEach.call(layer.querySelectorAll('.mapx-n'),function(b){b.setAttribute('aria-expanded','false')});
+    [].forEach.call(fig.querySelectorAll('.mapx-idx [data-go]'),function(b){b.removeAttribute('aria-current')});
+  }
+  fig.addEventListener('click',function(e){
+    var t=e.target, step=t.closest('[data-step]'), go=t.closest('[data-go]'), pt=t.closest('.pt');
+    if(step&&tip.contains(step)){ var d=+step.getAttribute('data-step'), to=cur+d; if(to<1) to=total; else if(to>total) to=1; /* loops around */ show(to); var again=c.querySelector('[data-step="'+d+'"]'); if(again&&again.disabled) again=c.querySelector('[data-step="'+(-d)+'"]'); if(again) again.focus({preventScroll:true}); return; }
+    if(t.closest('.mapx-x')){ var back=btn(cur); hide(); if(back) back.focus({preventScroll:true}); return; }
+    if(go){ var n=+go.getAttribute('data-go'); if(n==cur&&layer.contains(go)) hide(); else show(n); return; }
+    if(pt){ show(+pt.getAttribute('data-box')); return; }
+  });
+  /* a Previous or Next button is replaced by its own click, so it is no longer in the page when this runs: only a click on something still in the page, outside the figure, closes the note */
+  document.addEventListener('click',function(e){ if(cur&&e.target.isConnected&&!fig.contains(e.target)) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key=='Escape'&&cur){ var back=btn(cur), inside=tip.contains(document.activeElement); hide(); if(inside&&back) back.focus({preventScroll:true}); } });
+  window.addEventListener('resize',place);
+})();
+/* Topology walkthrough frame: it reports its own height, so the frame never needs a scrollbar. Nothing here scrolls the page. */
+(function(){
+  var f=document.getElementById('topox-frame'); if(!f) return;
+  window.addEventListener('message',function(e){ if(e.source!==f.contentWindow||!e.data||typeof e.data.ntvTopoHeight!='number') return; var h=Math.max(300,Math.min(4000,e.data.ntvTopoHeight)); f.style.height=h+'px'; });
+  window.addEventListener('blur',function(){ setTimeout(function(){ f.classList.toggle('is-active',document.activeElement===f); },0); });
+  window.addEventListener('focus',function(){ f.classList.remove('is-active'); });
+})();
+</script>
+</body>
+</html>

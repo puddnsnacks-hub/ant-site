@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-theme="puddn">
+<head>
+<script src="gate-config.js"></script><script src="gate.js"></script>
+<meta charset="utf-8">
+<script src="pp/focus-style.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three writers, one source · Michael Lombardi</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="canonical" href="https://puddnsnacks.com/three-writers.html">
+<meta name="description" content="I gave three of my AI partners one design system and the same job: package it for build agents that get no answers.">
+<meta property="og:title" content="Three writers, one source · Michael Lombardi">
+<meta property="og:description" content="I gave three of my AI partners one design system and the same job: package it for build agents that get no answers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://puddnsnacks.com/three-writers.html">
+<meta property="og:image" content="https://puddnsnacks.com/OG/three-writers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three patterned plates in a row: one empty, one with a slice of cake, one with a full dinner.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pds/pds-tokens.css">
+<link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/three-writers/page.css">
+</head>
+<body class="pds-page" data-subject="universal-ds" id="top">
+<header class="pds-gh">
+  <a class="pds-gh__skip" href="#main">Skip to content</a>
+  <div class="pds-gh__strip" aria-hidden="true"></div>
+  <div class="pds-gh__bar">
+    <div class="pds-gh__who"><a class="pds-gh__home" href="index.html" aria-label="Story" title="Story"><img src="pds/img/hatlamp-mark@2x.png" srcset="pds/img/hatlamp-mark@2x.png 2x, pds/img/hatlamp-mark@3x.png 3x" width="79" height="101" alt=""></a><button class="pds-gh__btn pds-gh__name" type="button" aria-expanded="false" aria-controls="gh-name">Michael Lombardi</button>
+      <div class="pds-gh__panel pds-gh__panel--who" id="gh-name"><ul><li><span class="pds-gh__k">Email</span><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></li><li><span class="pds-gh__k">Résumé</span><a href="resume.html">View the résumé</a></li></ul></div></div>
+    <button class="pds-gh__toggle" type="button" aria-expanded="false" aria-controls="gh-nav">Menu<svg class="pds-gh__io" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><svg class="pds-gh__ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="pds-gh__nav" id="gh-nav" aria-label="Site"><ul class="pds-gh__list">
+      <li><a class="pds-gh__link" href="index.html" data-pds-page="story">Story</a></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-featured" data-pds-section="featured"><span class="pds-gh__star" aria-hidden="true"><img src="pds/img/hatlamp-star@2x.png" srcset="pds/img/hatlamp-star@2x.png 2x, pds/img/hatlamp-star@3x.png 3x" width="27" height="45" alt=""></span>Featured</button><span class="pds-gh__glabel">Featured</span><div class="pds-gh__panel" id="gh-featured"><p class="pds-gh__ph">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gh__ph">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gh__ph">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-cases" data-pds-section="cases">Case Studies</button><span class="pds-gh__glabel">Case Studies</span><div class="pds-gh__panel" id="gh-cases"><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div></li>
+      <li><button class="pds-gh__btn" type="button" aria-expanded="false" aria-controls="gh-snacks" data-pds-section="snacks">Snacks</button><span class="pds-gh__glabel">Snacks</span><div class="pds-gh__panel" id="gh-snacks"><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div></li>
+      <li><a class="pds-gh__link" href="resume.html" data-pds-page="resume">Résumé</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main" class="pds-main">
+<header class="tw-hero" data-kit="doc" aria-labelledby="h1">
+  <div class="tw-plates" aria-hidden="true">
+    <img data-kit="doc" src="work/three-writers/img/plate-empty.webp" width="1100" height="1100" fetchpriority="high" alt="">
+    <img data-kit="fabio" src="work/three-writers/img/plate-slice.webp" width="1100" height="1100" alt="">
+    <img data-kit="tbt" src="work/three-writers/img/plate-full.webp" width="1100" height="1100" alt="">
+  </div>
+  <div class="tw-hero__in pds-wrap">
+    <p class="pds-eyebrow">Chapter 3</p>
+    <h1 id="h1" class="pds-hero__title pds-hero__title--calm">Three writers, one source</h1>
+    <p class="pds-hero__statement">I gave three of my AI partners one design system and the same job: package it for build agents that get no answers.</p>
+    <div class="tw-toy">
+      <p class="tw-cue" id="tw-cue">Open a writer’s kit</p>
+      <div class="pds-choices" role="radiogroup" aria-labelledby="tw-cue">
+        <button type="button" class="pds-choice" role="radio" aria-checked="true" data-kit="doc">Doc</button>
+        <button type="button" class="pds-choice" role="radio" aria-checked="false" data-kit="fabio">Fabio</button>
+        <button type="button" class="pds-choice" role="radio" aria-checked="false" data-kit="tbt">TBT</button>
+      </div>
+      <div class="tw-kit" aria-live="polite">
+        <div class="tw-kit__had">
+          <h2 class="tw-k">The builder was handed</h2>
+          <p data-f="handed">One long text contract, the values, and a header and footer to paste.</p>
+          <h2 class="tw-k">Left out</h2>
+          <p data-f="left">The stylesheet, the page templates, the script.</p>
+        </div>
+        <div class="tw-kit__wrote">
+          <h2 class="tw-k">It had to write</h2>
+          <p class="tw-big" data-f="wrote">All of the styling, before anything showed</p>
+        </div>
+      </div>
+      <p class="tw-cap">Round one: what each writer's kit handed a sealed builder, and what the builder had to write itself.</p>
+    </div>
+  </div>
+</header>
+
+<section class="pds-band pds-band--slant" data-ground="paper" aria-labelledby="job-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <h2 id="job-h" class="pds-tilt tl-h">One job, three answers</h2>
+    <div class="tl-copy">
+      <p>At the end of August 2026 three writing agents each packaged one design system for an AI build agent that has never seen it and gets no answers during the build. Sealed builders then built the same page from each kit, and the writers reviewed each other's results. The trials had raised the question: what should a builder be given?</p>
+    </div>
+    <ul class="tw-cast">
+      <li><h3>Doc</h3><p class="tw-role">The documentarian</p><figure class="tl-q"><blockquote>“A template gets pasted. A contract gets read.”</blockquote><figcaption>From the contract it handed its builders</figcaption></figure></li>
+      <li><h3>Fabio</h3><p class="tw-role">The evaluator</p><figure class="tl-q"><blockquote>“Ask the agents. The AI is the user.”</blockquote><figcaption>From its plan for making the system readable to AI</figcaption></figure></li>
+      <li><h3>TBT</h3><p class="tw-role">The critic</p><figure class="tl-q"><blockquote>“Compression is only a virtue up to the point where a reader starts sampling.”</blockquote><figcaption>August 29, reviewing Doc's kit</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pds-band tl-band--pic" data-ground="dark" aria-labelledby="small-h">
+  <picture class="tl-wide"><source media="(max-width:599px)" srcset="work/three-writers/img/kitchen-line-phone.webp" width="900" height="701"><img src="work/three-writers/img/kitchen-line.webp" width="2200" height="943" loading="lazy" decoding="async" alt="A restaurant kitchen with burners lit, copper pans overhead and nothing cooking yet."></picture>
+  <div class="pds-wrap">
+    <h2 id="small-h" class="pds-tilt tl-h">The smallest version breaks</h2>
+    <div class="tl-two tl-two--top">
+      <div class="tl-copy">
+        <p>My next instinct was that a builder should receive as little as possible. Doc's kit went furthest, with no stylesheet. Its builders had to write the styling before anything rendered.</p>
+        <p>The content carried a planted error in its figures. A builder on each of the other two kits caught it. Neither builder on Doc's kit did, and both had spent their builds transcribing.</p>
+      </div>
+      <figure class="tl-q"><blockquote>“Attention is a budget; the transcription spent it.”</blockquote><figcaption>Fabio, reviewing Doc’s kit</figcaption></figure>
+    </div>
+    <figure class="tl-q tl-q--big tw-pct"><blockquote>“A design system's core promise is that two builders working from it produce the same result. On this payload, on one page, they agreed on 65% of it.”</blockquote><figcaption>TBT, reviewing Doc’s kit</figcaption></figure>
+    <div class="tl-two tl-two--top">
+      <p class="tl-copy">So Doc added back what every builder had been rewriting: every styling line that binds a value, and none of the layout. In round two its builders invented no classes, down from four, and both caught the planted error.</p>
+      <p class="tw-pay">Cutting prose was right. Cutting what the builder needs was wrong. The goal is a kit with nothing to invent and nothing unusable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band tl-band--pic" data-ground="alt" aria-labelledby="one-h">
+  <picture class="tl-wide"><source media="(max-width:599px)" srcset="work/three-writers/img/one-screen-phone.webp" width="900" height="689"><img src="work/three-writers/img/one-screen.webp" width="2200" height="943" loading="lazy" decoding="async" alt="A person's hands and a robot's hands pull one print together through one screen."></picture>
+  <div class="pds-wrap">
+    <h2 id="one-h" class="pds-tilt tl-h">One file in three folders</h2>
+    <div class="tl-two tw-one">
+      <div class="tl-copy">
+        <figure class="tl-q tl-q--big"><blockquote>“Everyone needs an editor”</blockquote><figcaption>Michael Lombardi</figcaption></figure>
+        <p>The same defect kept surfacing in all three kits, and TBT went looking for why.</p>
+        <p>The three versions were one system in three packagings. On my ruling the unfinished examples came out, and Fabio and TBT each wrote down the same rule: the look has one source, and the packaging is what competes.</p>
+      </div>
+      <figure class="pds-callout pds-callout--quote"><blockquote class="pds-pq">“It is not three registries that agree. It is one file in three folders.”</blockquote><figcaption>TBT, reviewing Fabio’s kit</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band tl-band--pic" data-ground="warm" aria-labelledby="list-h">
+  <picture class="tl-wide"><source media="(max-width:599px)" srcset="work/three-writers/img/empty-pass-phone.webp" width="900" height="622"><img src="work/three-writers/img/empty-pass.webp" width="2200" height="943" loading="lazy" decoding="async" alt="One large empty plate waits on a restaurant pass, with no cooks in the kitchen."></picture>
+  <div class="pds-wrap">
+    <h2 id="list-h" class="pds-tilt tl-h">The list of what isn't there</h2>
+    <div class="tl-two tl-two--top">
+      <div class="tl-copy">
+        <p>In round one every builder hit the same two gaps early in its build: an opening section with no photograph, and a sign-up of one field and a button. Each invented its own fix. Only TBT's kit had a list of what the system deliberately lacks.</p>
+        <p>In round one, six of six builders invented a sign-up row. In round two, the two builders on TBT's kit, the one that carried the list from the start, invented none.</p>
+        <p class="tw-pay">Told what is absent, a builder stops inventing.</p>
+      </div>
+      <figure class="tw-absent">
+        <ul>
+          <li>No code component</li><li>No theme switch</li><li>No sideways scroller</li><li>No rounded corners</li><li>No icon font</li><li>No spinner or progress bar</li>
+          <li class="tw-new"><b>Added for round two</b> No opening section without a photograph. Use the large section heading.</li>
+          <li class="tw-new"><b>Added for round two</b> No sign-up row of one field and a button. Use the cluster layout.</li>
+        </ul>
+        <figcaption>The list in TBT's kit</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant" data-ground="paper" aria-labelledby="fix-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <h2 id="fix-h" class="pds-tilt tl-h">Each fix bred the next bug</h2>
+    <p class="tl-copy">Round two also showed how literally builders obey. Each writer's fix opened a new hole, and each writer named its own.</p>
+    <ul class="tw-cast tw-cast--bugs">
+      <li><figure class="tl-q"><blockquote>“Neither agent did anything wrong; one caught my bug and one did not.”</blockquote><figcaption>Doc, on its own kit</figcaption></figure></li>
+      <li><figure class="tl-q"><blockquote>“This is a genuine improvement-caused regression”</blockquote><figcaption>Fabio, on its own kit</figcaption></figure></li>
+      <li><figure class="tl-q"><blockquote>“I added an answer and left the question next to it.”</blockquote><figcaption>TBT, on its own kit</figcaption></figure></li>
+    </ul>
+    <p class="tw-pay tw-pay--wide">Finish every example or remove it. Give every question one answer.</p>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant pds-band--r" data-ground="alt" aria-labelledby="carried-h">
+  <div class="pds-edge" data-color="highlight" aria-hidden="true"></div>
+  <div class="pds-wrap">
+    <div class="tl-two tw-carry">
+      <div>
+        <h2 id="carried-h" class="pds-tilt tl-h">What carried into AODS</h2>
+        <div class="tl-copy">
+          <p>By mid-September the whole system could travel as one Python file. A builder unpacked it into the full system with one command, built its page, and ran the file's own check on it.</p>
+          <p class="tw-pay">It packed everything and cut nothing. The delivery got small. The contract did not.</p>
+          <p>The writers had settled what a builder needs: one source, every decision written once where the builder looks, and a check on the finished page.</p>
+        </div>
+        <figure class="tl-q tw-argue"><blockquote>“This is the first design system I have built a page from where the documentation argued back.”</blockquote><figcaption>A builder on TBT’s kit, round two</figcaption></figure>
+      </div>
+      <figure class="tl-frame"><img src="work/three-writers/img/robot-carry.webp" width="900" height="1179" loading="lazy" decoding="async" alt="A smiling robot strides along carrying one covered dish on its palm."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="tl-close" aria-labelledby="close-h">
+  <div class="pds-wrap">
+    <nav class="ch-nav" aria-label="Chapters">
+      <ol>
+        <li><a href="how-a-machine-reads.html"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>1</span><span class="ch-nav__t">How a machine reads</span></a></li>
+        <li><a href="blind-agent-trials.html"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>2</span><span class="ch-nav__t">Builders who get no answers</span></a></li>
+        <li><a href="three-writers.html" aria-current="page"><span class="ch-nav__n"><span class="pds-vh">Chapter </span>3</span><span class="ch-nav__t">Three writers, one source</span></a></li>
+      </ol>
+    </nav>
+    <p class="pds-eyebrow">Agent Optimized Design System</p>
+    <h2 id="close-h" class="tl-close__h">AODS</h2>
+    <p>A design system optimized for AI build agents.</p>
+    <p class="tl-close__btns"><a class="pds-cta" href="aods-reference/docs/index.html">Documentation</a><a class="pds-textlink" href="index.html">Back to the story</a></p>
+  </div>
+</section>
+
+<a class="pds-totop" href="#top" hidden><span class="pds-vh">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+</main>
+<footer class="pds-gf">
+  <div class="pds-gf__wrap">
+    <div class="pds-gf__map">
+      <div class="pds-gf__me" id="contact" tabindex="-1"><p class="pds-gf__nm">Michael Lombardi</p><p><a href="mailto:mccabelombardi@gmail.com">mccabelombardi@gmail.com</a></p></div>
+      <nav class="pds-gf__cols" aria-label="Site map">
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="index.html" data-pds-page="story">Story</a></p></div>
+        <div><p class="pds-gf__h">Featured</p><p class="pds-gf__sub">Agent Optimized Design System (AODS)</p><ul><li><a href="aods-reference/docs/index.html" data-pds-page="aods-docs">Documentation</a></li><li><a href="aods-reference/docs/guide/index.html" data-pds-page="aods-guide">Style Guide</a></li><li><a href="aods-reference/templates/index.html" data-pds-page="aods-templates">Page Templates</a></li><li><a href="accessibility.html" data-pds-page="aods-a11y">Accessibility</a></li></ul><p class="pds-gf__sub">How the AODS came to be</p><ul><li><a href="how-a-machine-reads.html" data-pds-page="how-a-machine-reads">How a Machine Reads</a></li><li><a href="blind-agent-trials.html" data-pds-page="blind-agent-trials">Blind Agent Trials</a></li><li><a href="three-writers.html" data-pds-page="three-writers">Three Writers, One Source</a></li></ul><p class="pds-gf__sub">Puddn Design System (PDS)</p><ul><li><a href="pds-reference/docs/index.html" data-pds-page="pds-docs">Documentation</a></li><li><a href="pds-reference/docs/guide/index.html" data-pds-page="pds-guide">Style Guide</a></li></ul></div>
+        <div><p class="pds-gf__h">Case Studies</p><ul><li><a href="universal-email.html" data-pds-page="universal-email">Universal Email Design System (EDS)</a></li><li><a href="verizon-ntv.html" data-pds-page="verizon-ntv">Verizon NTV</a></li><li><a href="agid-data-explorer.html" data-pds-page="agid">AGID Data Explorer</a></li><li><a href="universal-design-system.html" data-pds-page="universal-ds">Universal Design System</a></li><li><a href="dreadnought.html" data-pds-page="dreadnought">Dreadnought</a></li></ul></div>
+        <div><p class="pds-gf__h">Snacks</p><ul><li><a href="riffbox.html" data-pds-page="riffbox">RiffBox</a></li><li><a href="intro-characterstudy.html" data-pds-page="character-study">Character Study</a></li><li><a href="lyric-video-studio.html" data-pds-page="lyric-video-studio">Lyric Video Studio</a></li><li><a href="five-word-fortune.html" data-pds-page="five-word-fortune">Five Word Fortune</a></li><li><a href="intro-qr-manager.html" data-pds-page="qr-manager">QR Manager</a></li><li><a href="personal-websites.html" data-pds-page="personal-websites">Personal Websites</a></li></ul></div>
+        <div class="pds-gf__solo"><p class="pds-gf__h"><a href="resume.html" data-pds-page="resume">Résumé</a></p></div>
+      </nav>
+    </div>
+    <div class="pds-gf__base"><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+<script src="pds/pds.js" defer></script>
+<script src="work/three-writers/page.js" defer></script>
+</body>
+</html>
