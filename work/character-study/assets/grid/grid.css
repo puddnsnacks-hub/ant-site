@@ -1,0 +1,48 @@
+/* The letter grid: two dozen Google Fonts families, each cut down to the letters the grid offers. All SIL Open Font License. */
+@font-face{font-family:"Grid Abril Fatface";font-display:swap;src:url(abril-fatface.woff2) format("woff2")}
+.cs-gf--1{font-family:"Grid Abril Fatface",serif}
+@font-face{font-family:"Grid Pacifico";font-display:swap;src:url(pacifico.woff2) format("woff2")}
+.cs-gf--2{font-family:"Grid Pacifico",serif}
+@font-face{font-family:"Grid Space Grotesk";font-display:swap;src:url(space-grotesk.woff2) format("woff2")}
+.cs-gf--3{font-family:"Grid Space Grotesk",serif}
+@font-face{font-family:"Grid Playfair Display";font-display:swap;src:url(playfair-display.woff2) format("woff2")}
+.cs-gf--4{font-family:"Grid Playfair Display",serif}
+@font-face{font-family:"Grid Bungee";font-display:swap;src:url(bungee.woff2) format("woff2")}
+.cs-gf--5{font-family:"Grid Bungee",serif}
+@font-face{font-family:"Grid Cormorant Garamond";font-display:swap;src:url(cormorant-garamond.woff2) format("woff2")}
+.cs-gf--6{font-family:"Grid Cormorant Garamond",serif}
+@font-face{font-family:"Grid Syne";font-display:swap;src:url(syne.woff2) format("woff2")}
+.cs-gf--7{font-family:"Grid Syne",serif}
+@font-face{font-family:"Grid Lobster";font-display:swap;src:url(lobster.woff2) format("woff2")}
+.cs-gf--8{font-family:"Grid Lobster",serif}
+.cs-gf--9{font-family:var(--page-fraunces)}
+@font-face{font-family:"Grid Josefin Sans";font-display:swap;src:url(josefin-sans.woff2) format("woff2")}
+.cs-gf--10{font-family:"Grid Josefin Sans",serif}
+@font-face{font-family:"Grid Rye";font-display:swap;src:url(rye.woff2) format("woff2")}
+.cs-gf--11{font-family:"Grid Rye",serif}
+@font-face{font-family:"Grid EB Garamond";font-display:swap;src:url(eb-garamond.woff2) format("woff2")}
+.cs-gf--12{font-family:"Grid EB Garamond",serif}
+@font-face{font-family:"Grid Unbounded";font-display:swap;src:url(unbounded.woff2) format("woff2")}
+.cs-gf--13{font-family:"Grid Unbounded",serif}
+@font-face{font-family:"Grid Caveat";font-display:swap;src:url(caveat.woff2) format("woff2")}
+.cs-gf--14{font-family:"Grid Caveat",serif}
+@font-face{font-family:"Grid Libre Bodoni";font-display:swap;src:url(libre-bodoni.woff2) format("woff2")}
+.cs-gf--15{font-family:"Grid Libre Bodoni",serif}
+@font-face{font-family:"Grid Archivo Black";font-display:swap;src:url(archivo-black.woff2) format("woff2")}
+.cs-gf--16{font-family:"Grid Archivo Black",serif}
+@font-face{font-family:"Grid Instrument Serif";font-display:swap;src:url(instrument-serif.woff2) format("woff2")}
+.cs-gf--17{font-family:"Grid Instrument Serif",serif}
+@font-face{font-family:"Grid Major Mono Display";font-display:swap;src:url(major-mono-display.woff2) format("woff2")}
+.cs-gf--18{font-family:"Grid Major Mono Display",serif}
+@font-face{font-family:"Grid DM Serif Display";font-display:swap;src:url(dm-serif-display.woff2) format("woff2")}
+.cs-gf--19{font-family:"Grid DM Serif Display",serif}
+@font-face{font-family:"Grid Italiana";font-display:swap;src:url(italiana.woff2) format("woff2")}
+.cs-gf--20{font-family:"Grid Italiana",serif}
+@font-face{font-family:"Grid Bricolage Grotesque";font-display:swap;src:url(bricolage-grotesque.woff2) format("woff2")}
+.cs-gf--21{font-family:"Grid Bricolage Grotesque",serif}
+@font-face{font-family:"Grid UnifrakturMaguntia";font-display:swap;src:url(unifrakturmaguntia.woff2) format("woff2")}
+.cs-gf--22{font-family:"Grid UnifrakturMaguntia",serif}
+@font-face{font-family:"Grid Gloock";font-display:swap;src:url(gloock.woff2) format("woff2")}
+.cs-gf--23{font-family:"Grid Gloock",serif}
+@font-face{font-family:"Grid Young Serif";font-display:swap;src:url(young-serif.woff2) format("woff2")}
+.cs-gf--24{font-family:"Grid Young Serif",serif}

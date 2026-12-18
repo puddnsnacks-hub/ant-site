@@ -49,7 +49,7 @@
       <img src="work/personal-websites/assets/travel-agent-tall.webp" width="1344" height="1680" loading="eager" fetchpriority="high" alt="A chrome robot with six arms at a travel agency desk: a telephone receiver at each ear, two hands taking notes, one hand on a globe and one holding a card. Travel posters and a concert poster hang on the wall behind it, and a large black telephone sits in the foreground.">
     </picture>
     <div class="pw-hero__rest">
-      <p class="pds-hero__statement">I have designed five phone-first sites, each for one person and one&nbsp;situation.</p>
+      <p class="pds-hero__statement">I have designed five phone-first sites, each for one&nbsp;situation.</p>
       <div class="pw-actions">
         <a class="pds-cta" href="#trips">Pick a trip<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
         <a class="pds-textlink pw-textlink" href="https://stu.puddnsnacks.com" target="_blank" rel="noopener">Open Stu’s Food Retreat<span class="pds-vh"> (opens in a new tab)</span></a>
@@ -69,9 +69,10 @@
       <div class="pw-trip" role="tabpanel" id="p-mke" aria-labelledby="t-mke" tabindex="0">
         <div class="pw-trip__text">
           <h3 class="pw-trip__h">The menu is her day.</h3>
-          <p>A concert weekend. The categories run in the order of her day: the Bloody Mary bar comes first and the after parties come last.</p>
+          <p>I made this one for a concert weekend, and its categories run in the order of her day, from the Bloody Mary bar to the after&nbsp;parties.</p>
+          <figure class="pw-note"><img loading="lazy" src="work/personal-websites/assets/mke-note.webp" width="780" height="256" alt="The notes card on the Milwaukee site: a Sunday brunch link ends the pinned note, and under it a new note stamped Wednesday, 2:34 AM, reads Game 3: Brewers 10, Rays 1."><figcaption>On game days, the final score posts itself&nbsp;overnight.</figcaption></figure>
         </div>
-        <img loading="lazy" class="pw-trip__poster" src="work/personal-websites/assets/poster-mke.jpg" width="780" height="1020" alt="The Milwaukee site on a phone: a raised paper label reads The Bloody Mary bar on a raspberry band, with two cards under it, Hair of the dog, fully dressed, and The recipes and the lore.">
+        <img loading="lazy" class="pw-trip__poster pw-trip__poster--menu" src="work/personal-websites/assets/mke-menu.webp" width="780" height="1730" alt="The Milwaukee menu on a phone, each category a raised paper label on its own color band, in order: The Bloody Mary bar, Brunch and breakfast, and The Street, the free block party.">
       </div>
       <div class="pw-trip" role="tabpanel" id="p-esp" aria-labelledby="t-esp" tabindex="0" hidden>
         <div class="pw-trip__text">
@@ -104,9 +105,20 @@
     <div>
       <p class="pds-eyebrow">The fifth site</p>
       <h2 id="stu-h" class="pds-tilt">Stu’s Food&nbsp;Retreat.</h2>
-      <p class="pds-lead">Stu runs a small catering business. His site holds a year of food trade shows worth the miles from Houston, and it shows which events chain into a trip, by road or by&nbsp;air.</p>
+      <p class="pds-lead">Stu runs a small catering business. His site holds a year of food trade shows worth the miles from&nbsp;Houston.</p>
+      <p class="pw-stu__ask" id="pw-view-ask">Pick a view of the same&nbsp;events.</p>
+      <div class="pds-choices pw-views" role="radiogroup" aria-labelledby="pw-view-ask" id="pw-views"><button type="button" class="pds-choice" role="radio" aria-checked="true" data-v="map">Map</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-v="calendar">Calendar</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-v="trips">Trips</button></div>
+      <div class="pw-says" aria-live="polite">
+        <p data-view="map">The map shows where the events are, and a panel opens with the details of the one he&nbsp;picks.</p>
+        <p data-view="calendar" hidden>The calendar lists the events in order or by&nbsp;month.</p>
+        <p data-view="trips" hidden>Road trips keep every leg to five hours or less, and high-flying trips have at least one longer&nbsp;leg.</p>
+      </div>
     </div>
-    <div class="pds-frame pw-stu__shot" style="--pds-ratio:780/1545"><img loading="lazy" src="work/personal-websites/assets/stu-hero-crop.jpg" width="780" height="1545" alt="Stu’s Food Retreat on a phone: a photograph of Stu in a gray knit cap eating noodles with chopsticks, posterized in pink, yellow and mint, above the title Stu’s Food Retreat and its line: trade shows, short courses, contests and a few chef-led festivals worth the miles from Houston, with anything not yet confirmed marked."></div>
+    <div class="pds-frame pw-stu__shot" style="--pds-ratio:780/1480">
+      <img data-view="map" loading="lazy" src="work/personal-websites/assets/stu-map.webp" width="780" height="1480" alt="The map on a phone, headed Where they are: numbered pins across the United States, grouped where events sit close together, above a color key of event categories.">
+      <img data-view="calendar" hidden loading="lazy" src="work/personal-websites/assets/stu-calendar.webp" width="780" height="1480" alt="The calendar on a phone, headed When they happen: a switch for In order or By month, then the November 2026 events with their dates, cities and formats.">
+      <img data-view="trips" hidden loading="lazy" src="work/personal-websites/assets/stu-trips.webp" width="780" height="1480" alt="The trips on a phone, headed Road tripping and high flying: a road trip named Cheese Country Week, March 9 to 17, 2027, with two stops in Wisconsin, 148 miles and a drive of 2 hours 36 minutes apart.">
+    </div>
   </div>
 </section>
 
@@ -118,7 +130,8 @@
     <div class="pw-gates">
       <div class="pw-gate">
         <h3 class="pw-gate__h">The facts gate</h3>
-        <p>The facts have to be checked, because people use these sites to navigate a trip they are on. Research agents listed the events on Stu’s site, other agents checked each one against its organizer’s page, and a badge on the card says how sure it&nbsp;is.</p>
+        <p>People navigate a trip by these sites, so the facts have to hold. Research agents listed the events on Stu’s site, other agents checked each one against its organizer’s page, and a badge on the card says how sure it&nbsp;is.</p>
+      </div>
         <figure class="pds-figure pw-toy">
       <p class="pw-toy__ask" id="pw-ask">Pick a badge to see a card that wears&nbsp;it.</p>
       <div class="pds-choices pw-switch" role="radiogroup" aria-labelledby="pw-ask" id="pw-switch"><button type="button" class="pds-choice pw-choice" role="radio" aria-checked="true" data-v="verified"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified</button><button type="button" class="pds-choice pw-choice" role="radio" aria-checked="false" data-v="corrected"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg>Corrected</button><button type="button" class="pds-choice pw-choice" role="radio" aria-checked="false" data-v="expected"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>Date expected</button><button type="button" class="pds-choice pw-choice" role="radio" aria-checked="false" data-v="unverified"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.4c-.6.3-.9.8-.9 1.4v.6"/><path d="M12 16.6v.4"/></svg>Unverified</button></div>
@@ -130,12 +143,9 @@
       </div>
       <figcaption>Four real events from Stu’s list, one for each badge.</figcaption>
     </figure>
-      </div>
-      <div class="pw-gate">
+      <div class="pw-gate pw-gate--design">
         <h3 class="pw-gate__h">The design gate</h3>
-        <p>I set this rule for the Milwaukee&nbsp;site.</p>
-        <blockquote class="pw-gate__q">“If your design passes two reviews, you do a revision, and the next review it passes, you can put it&nbsp;live.”</blockquote>
-        <p>The first street card led with road closures, so I moved the party to the&nbsp;top.</p>
+        <p>I set one rule for the Milwaukee site: two passing reviews, a revision, and one more pass before it could go&nbsp;live.</p>
       </div>
     </div>
   </div>

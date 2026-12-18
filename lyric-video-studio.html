@@ -47,6 +47,7 @@
       <h1 id="h1" class="pds-hero__title lvs-hook">Hold the&nbsp;line.</h1>
       <p class="lvs-pitch">Turn a song and its lyrics into a vertical lyric video, timed with one&nbsp;thumb.</p>
       <p class="lvs-for">I write songs, and I wanted videos of them that are easy to pass around, with the words as the picture. So I designed it as one-handed mobile UX: one thumb on one button does all the timing.</p>
+      <ol class="lvs-steps" aria-label="The five steps"><li>Song</li><li>Lyrics</li><li class="is-here">Sync</li><li>Style</li><li>Save</li></ol>
       <p class="lvs-go"><a class="pds-cta lvs-cta" href="https://lyricvideostudio.netlify.app" target="_blank" rel="noopener">Open Lyric Video Studio<span class="lvs-vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></p>
       <p class="pds-hero__meta">Personal project · Designer · 2026 · Live at lyricvideostudio.netlify.app</p>
     </div>
@@ -85,22 +86,35 @@
 <section class="pds-band pds-band--slant lvs-ad lvs-climax" data-ground="dark" aria-labelledby="s7">
   <div class="pds-edge" data-color="deep" aria-hidden="true"></div>
   <div class="pds-wrap lvs-climax__grid">
-    <div class="lvs-climax__text">
+    <div class="lvs-pick">
+      <p class="pds-eyebrow">The colors</p>
+      <h2 id="s7" class="lvs-beat">Pick the colors from the&nbsp;cover.</h2>
+      <p class="lvs-sub">The timing is already in the song, so play it. The colors are already in the cover art, so point at&nbsp;them.</p>
+      <figure class="pds-figure lvs-pick__fig">
+        <div class="lvs-cover" id="lvs-cover"><img src="work/lyric-video-studio/assets/lvs-cover.webp" width="880" height="880" alt="The cover art in the app’s color picker: me in a bowler hat on a park bench, turned toward a yellow block statue, with trees and lawn behind."><span class="lvs-cover__at" id="lvs-cover-at" aria-hidden="true"></span></div>
+        <figcaption><span class="lvs-tag lvs-tag--inline">Demo</span> Tap the cover or a name below, and the video changes color. The app itself returns nine swatches, with light and saturation sliders.</figcaption>
+      </figure>
+      <ul class="lvs-spots" id="lvs-spots" aria-label="Spots on the cover">
+        <li><button type="button" data-spot="0.86,0.6" aria-pressed="true"><i aria-hidden="true"></i>Statue</button></li>
+        <li><button type="button" data-spot="0.47,0.36" aria-pressed="false"><i aria-hidden="true"></i>Shirt</button></li>
+        <li><button type="button" data-spot="0.25,0.31" aria-pressed="false"><i aria-hidden="true"></i>Lawn</button></li>
+        <li><button type="button" data-spot="0.20,0.47" aria-pressed="false"><i aria-hidden="true"></i>Bench</button></li>
+        <li><button type="button" data-spot="0.05,0.41" aria-pressed="false"><i aria-hidden="true"></i>Path</button></li>
+        <li><button type="button" data-spot="0.27,0.06" aria-pressed="false"><i aria-hidden="true"></i>Leaves</button></li>
+      </ul>
+      <p class="lvs-pair" id="lvs-pair" role="status"></p>
+    </div>
+    <div class="lvs-climax__side">
       <p class="pds-eyebrow">The preview</p>
-      <h2 id="s7" class="lvs-beat">The words are the&nbsp;picture.</h2>
-      <p class="lvs-sub">Each line holds the screen for as long as your thumb held the button. It cuts in and out on your timing, with no fades.</p>
-      <p class="lvs-sub lvs-sub--small">One size out: 540 by 960, 30 frames a second, MP4.</p>
-      <figure class="pds-figure lvs-real">
-        <img src="work/lyric-video-studio/assets/lvs-preview-crop.webp" width="1206" height="900" alt="The app’s preview on my phone: one line of “Keep it to Myself though” in pale blue handwriting on dark green." loading="lazy">
-        <figcaption>The app’s own preview on my phone, “Keep it to Myself though”.</figcaption>
+      <h2 id="s7b" class="lvs-beat lvs-beat--wide">The words are the picture.</h2>
+      <p class="lvs-sub">Each line holds the screen for as long as your thumb held the button. The words cut in and out with no&nbsp;fades.</p>
+      <figure class="pds-figure lvs-climax__fig">
+        <div class="lvs-phone-body lvs-phone-body--screen"><div class="lvs-screen" id="lvs-screen" aria-hidden="true"><p class="lvs-screen__line" id="lvs-screen-line">First line of the song</p></div></div>
+        <button class="lvs-replay" id="lvs-replay" type="button">Play the preview</button>
+        <figcaption class="lvs-climax__cap"><span class="lvs-tag lvs-tag--inline">Simulation</span> <span id="lvs-screen-note">Sample timing. Time the four lines in the Sync demo, and they play here at your timing.</span></figcaption>
+        <p class="lvs-vh" id="lvs-screen-live" aria-live="polite"></p>
       </figure>
     </div>
-    <figure class="pds-figure lvs-climax__fig">
-      <div class="lvs-phone-body lvs-phone-body--screen"><div class="lvs-screen" id="lvs-screen" aria-hidden="true"><p class="lvs-screen__line" id="lvs-screen-line">First line of the song</p></div></div>
-      <figcaption class="lvs-climax__cap"><span class="lvs-tag lvs-tag--inline">Simulation</span> <span id="lvs-screen-note">Sample timing. Time the four lines in the Sync demo, and they play here at your timing.</span></figcaption>
-      <button class="lvs-replay" id="lvs-replay" type="button">Play the preview</button>
-      <p class="lvs-vh" id="lvs-screen-live" aria-live="polite"></p>
-    </figure>
   </div>
 </section>
 
@@ -108,48 +122,27 @@
   <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
   <div class="pds-wrap lvs-count">
     <div class="lvs-count__text">
-      <p class="pds-eyebrow">The readout</p>
-      <h2 id="s2" class="lvs-beat">Nothing snaps your thumb to the&nbsp;beat.</h2>
-      <p class="lvs-sub">Each timed line reads out in bars, beats and sixteenths, and your press stays where you made it.</p>
-      <p class="lvs-321" role="img" aria-label="3.2.1: bar 3, beat 2, first sixteenth"><span><b>3</b><i>bar</i></span><span class="lvs-321__dot">.</span><span><b>2</b><i>beat</i></span><span class="lvs-321__dot">.</span><span><b>1</b><i>sixteenth</i></span></p>
-    </div>
-    <figure class="pds-figure lvs-shot">
-      <picture><source media="(max-width:767px)" srcset="work/lyric-video-studio/assets/lvs-sync-complete-rows-phone.webp" width="1046" height="480"><img src="work/lyric-video-studio/assets/lvs-sync-complete-rows.webp" width="1046" height="1060" alt="The Sync step on my phone after a whole song. Each line of “Keep it to Myself though” has its position beside it, from 3.2.1 down to 5.4.1, then Re-sync and Edit buttons and the note Sync Complete, hit play below to review." loading="lazy"></picture>
-      <figcaption><b>Sync Complete</b> on my phone. The first line lands on 3.2.1, right where my thumb went down.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="pds-band pds-band--slant lvs-ad lvs-ad--again" data-ground="alt" aria-labelledby="s3">
-  <div class="pds-edge" data-color="light" aria-hidden="true"></div>
-  <div class="pds-wrap lvs-again">
-    <div class="lvs-again__text">
       <p class="pds-eyebrow">Fixing a line</p>
-      <h2 id="s3" class="lvs-beat">Missed one? Press it&nbsp;again.</h2>
-      <p class="lvs-sub">Tap the line, and the song starts one line early for a run-up. Then hold it the way you did the first&nbsp;time.</p>
+      <h2 id="s2" class="lvs-beat">Miss a line, press it&nbsp;again.</h2>
+      <p class="lvs-sub">Tap the line, and the song starts one line early for a run-up. Nothing snaps your press to the beat. Tap any timed row in the Sync demo to try&nbsp;it.</p>
     </div>
-    <div class="lvs-phone-body lvs-phone-body--mini">
-      <div class="lvs-sim lvs-sim--mini" id="lvs-sim2" role="group" aria-label="Simulation of fixing one line">
-  <p class="lvs-tag">Simulation · no sound</p>
-  <div class="lvs-win" data-k="win" aria-hidden="true"></div>
-  <div class="lvs-guide" aria-hidden="true"><span class="lvs-gl">The song</span><div class="lvs-track" data-k="tSong"></div><span class="lvs-gl">My thumb</span><div class="lvs-track lvs-me" data-k="tMe"></div><div class="lvs-head" data-k="head"></div></div>
-  <div class="lvs-read"><span>92 BPM · 4/4</span><output data-k="pos" aria-label="Position in bars, beats and sixteenths">1.1.1</output></div>
-  <button class="lvs-big" data-k="big" type="button"><span data-k="bigA">Start Sync</span><small data-k="bigB">tap once to begin</small></button>
-  <p class="lvs-hint" data-k="hint">Sample timing. Tap the second line to mark it again.</p>
-  <ol class="lvs-rows" data-k="rows" aria-label="Lines"></ol>
-  <button class="lvs-stop" data-k="stop" type="button" disabled>Stop</button>
-  <p class="lvs-vh" data-k="live" aria-live="polite"></p>
-      </div>
+    <div class="lvs-count__read">
+      <p class="lvs-321" role="img" aria-label="3.2.1: bar 3, beat 2, first sixteenth"><span><b>3</b><i>bar</i></span><span class="lvs-321__dot">.</span><span><b>2</b><i>beat</i></span><span class="lvs-321__dot">.</span><span><b>1</b><i>sixteenth</i></span></p>
+      <figure class="pds-figure lvs-shot">
+        <img src="work/lyric-video-studio/assets/lvs-sync-complete.webp" width="1046" height="268" alt="The foot of the Sync step on my phone: a Re-sync button, an Edit button and the note Sync Complete, hit play below to review." loading="lazy">
+        <figcaption><b>Sync Complete</b> on my phone. The first line I timed reads 3.2.1, to the nearest sixteenth.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="pds-band pds-band--slant pds-band--r lvs-ad" data-ground="warm" aria-labelledby="s4">
-  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+<section class="pds-band pds-band--slant lvs-ad" data-ground="warm" aria-labelledby="s4">
+  <div class="pds-edge" data-color="light" aria-hidden="true"></div>
   <div class="pds-wrap lvs-one lvs-one--solo">
     <div class="lvs-one__text">
       <p class="pds-eyebrow">What it does without</p>
-      <h2 id="s4" class="lvs-beat">One video size, nothing to&nbsp;choose.</h2>
+      <h2 id="s4" class="lvs-beat lvs-beat--wide">One video size. <br>No export settings.</h2>
+      <p class="lvs-sub">Every video comes out at 540 by 960, 30 frames a second, as an&nbsp;MP4.</p>
       <ul class="lvs-cuts" aria-label="Removed">
         <li><s>The quality menu</s><span>Removed. One use needs one setting.</span></li>
         <li><s>The QR ending card</s><span>Built, then removed. The streaming info can go in the post.</span></li>
@@ -159,28 +152,38 @@
   </div>
 </section>
 
-<section class="pds-band pds-band--slant lvs-ai" data-ground="alt" aria-labelledby="ai-h" id="ai">
-  <div class="pds-edge" data-color="light" aria-hidden="true"></div>
-  <div class="pds-wrap">
-    <div class="lvs-ai__top">
-      <img class="lvs-ai__bug" src="work/lyric-video-studio/assets/lvs-ladybug-384.webp" width="384" height="384" alt="The app’s bug report button, a white ladybug on a red circle." loading="lazy">
-      <div>
-        <p class="pds-eyebrow">How I used AI</p>
-        <h2 id="ai-h" class="lvs-beat lvs-beat--wide">Hold the ladybug to report a&nbsp;bug.</h2>
-        <p class="lvs-ai__p">The reporter inside the app was my idea. One agent sorted my reports into numbered hit lists, another built from them, and I carried every list between the&nbsp;two.</p>
+<section class="pds-band pds-band--slant pds-band--r lvs-ai" data-ground="alt" aria-labelledby="ai-h" id="ai">
+  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+  <div class="pds-wrap lvs-bug">
+    <div class="lvs-bug__text">
+      <p class="pds-eyebrow">How I used AI</p>
+      <h2 id="ai-h" class="lvs-beat lvs-beat--wide">Hold the ladybug. <br>It knows what you&nbsp;did.</h2>
+      <p class="lvs-ai__p">The bug reporter inside the app was my idea. It opens on a hold because the Sync button is a hold, and it lists your last steps before you&nbsp;type.</p>
+      <p class="lvs-ai__p">One agent sorted my reports into hit lists, and another built from them. I designed the screens, decided what the app leaves out and directed the last hit list&nbsp;myself.</p>
+    </div>
+    <div class="lvs-bugdemo">
+      <p class="lvs-tag">Demo</p>
+      <div class="lvs-bugdemo__row">
+        <button class="lvs-lady" id="lvs-lady" type="button" aria-label="Hold to report a bug" aria-describedby="lvs-lady-n" aria-expanded="false" aria-controls="lvs-report">
+          <svg class="lvs-lady__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
+          <img src="work/lyric-video-studio/assets/lvs-ladybug-384.webp" width="384" height="384" alt="" draggable="false" loading="lazy">
+        </button>
+        <div><p class="lvs-lady__n" id="lvs-lady-n" aria-live="polite">Hold it to open a report.</p>
+        <button class="lvs-stop lvs-lady__open" id="lvs-lady-open" type="button" aria-expanded="false" aria-controls="lvs-report">Open without holding</button></div>
+      </div>
+      <div class="lvs-report" id="lvs-report" role="group" aria-label="Bug report" hidden>
+        <p class="lvs-report__k">What triggered it?</p>
+        <ol class="lvs-report__log" id="lvs-log"></ol>
+        <label class="lvs-report__k" for="lvs-sum">One-line summary</label>
+        <input class="lvs-report__field" id="lvs-sum" type="text" autocomplete="off" aria-describedby="lvs-sum-n">
+        <p class="lvs-report__n" id="lvs-sum-n">This is a demo. What you type stays here and is not&nbsp;sent.</p>
       </div>
     </div>
-    <ol class="lvs-loop" aria-label="One bug, from my report to the next build">
-      <li class="lvs-loop__card"><h3 class="lvs-loop__k">My report, on build 0.44</h3><p class="lvs-loop__t">“Player controls show before there is a music file.”</p><p class="lvs-loop__n">“Don’t show player controls until audio is&nbsp;selected.”</p></li>
-      <li class="lvs-loop__card"><h3 class="lvs-loop__k">Hit list 01, item 1</h3><p class="lvs-loop__t">“Smallest fix in the batch”</p><p class="lvs-loop__n">The triage agent put it first on the list for build&nbsp;0.45.</p></li>
-      <li class="lvs-loop__card"><h3 class="lvs-loop__k">Build 0.45</h3><p class="lvs-loop__t">I tested it and filed my next&nbsp;report.</p><p class="lvs-loop__n">That report went into hit list&nbsp;02.</p></li>
-    </ol>
-    <p class="lvs-ai__p">I designed the screens, decided what the app leaves out and wrote the last hit list&nbsp;myself.</p>
   </div>
 </section>
 
-<section class="pds-band pds-band--slant pds-band--r pds-close" aria-labelledby="s8">
-  <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
+<section class="pds-band pds-band--slant pds-close" aria-labelledby="s8">
+  <div class="pds-edge" data-color="light" aria-hidden="true"></div>
   <div class="pds-wrap">
     <h2 id="s8" class="pds-close__h lvs-close__h">Hold the&nbsp;phone.</h2>
     <p class="pds-close__p">I timed “Keep it to Myself though” on mine. Your song is next in&nbsp;line.</p>

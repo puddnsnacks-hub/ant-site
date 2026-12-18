@@ -1,97 +1,90 @@
-/* Character Study. Two pieces: the letter wall (type, tap to see large, judge) and the x you measure yourself.
-   Everything works by keyboard; reduced motion skips the pops and the glide. */
+/* Character Study. Three pieces: the letter grid with its outline, the set you build, and the baseline you measure.
+   Everything works by keyboard; reduced motion skips the glide. */
 (function(){
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id){ return document.getElementById(id); }
+  function all(sel, root){ return [].slice.call((root || document).querySelectorAll(sel)); }
+  function press(list, on){ list.forEach(function(b){ b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); }
+  var live = $('cs-live');
 
-  /* ---------- the wall ---------- */
-  var input = $('cs-letters'), wall = $('cs-wall'), list = $('cs-tiles'), big = $('cs-big'), nameEl = $('cs-name'), live = $('cs-live');
-  var tiles = [].slice.call(list.querySelectorAll('.cs-tile'));
-  var judges = [].slice.call(wall.querySelectorAll('.cs-v'));
-  var picked = tiles[0], shown = 'Ag';
-  var ctx = document.createElement('canvas').getContext('2d');
-
-  function ink(el, U){ /* the letters' real ink box in this face, in em, read at the size it will be drawn (Fraunces changes shape with size) */
-    var c = getComputedStyle(el);
-    ctx.font = c.fontStyle + ' ' + c.fontWeight + ' ' + U + 'px ' + c.fontFamily;
-    var m = ctx.measureText(shown);
-    return {l: -m.actualBoundingBoxLeft / U, r: m.actualBoundingBoxRight / U, a: m.actualBoundingBoxAscent / U, d: m.actualBoundingBoxDescent / U,
-            base: (1 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / U) / 2};
+  /* ---------- the letter grid ---------- */
+  var grid = $('cs-grid'), letters = all('.cs-ltr', grid), spots = all('.cs-spot', grid), over = $('cs-over'), names = $('cs-names');
+  function flip(sw, key){
+    var on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    grid.setAttribute('data-' + key, on ? 'on' : 'off');
   }
-  function place(el, k, size, baseline){
-    var g = el.querySelector('.cs-g');
-    g.style.fontSize = size + 'px';
-    g.style.transform = 'translate(' + (el.clientWidth / 2 - (k.l + k.r) / 2 * size) + 'px,' + (baseline - k.base * size) + 'px)';
-  }
-  function fitOne(k, w, h){ return Math.min(w / (k.r - k.l), h / (k.a + k.d)); }
-  function fit(){
-    wall.classList.add('is-fit');
-    var w = tiles[0].clientWidth, h = tiles[0].clientHeight, size = h / 2, own = h / 2, ks, baseline, pass;
-    /* one size and one baseline for every face, so shapes compare fairly; Boldonse is far bigger, so it fits itself */
-    for (pass = 0; pass < 3; pass++) {
-      ks = tiles.map(function(t, i){ return ink(t, i === 7 ? own : size); });
-      var a = 0, d = -1, wide = 0;
-      ks.slice(0, 7).forEach(function(k){ a = Math.max(a, k.a); d = Math.max(d, k.d); wide = Math.max(wide, k.r - k.l); });
-      size = Math.min(w * .8 / wide, h * .72 / (a + d));
-      baseline = h / 2 + (a - d) / 2 * size;
-      own = Math.min(size, fitOne(ks[7], w * .8, h * .72));
-    }
-    tiles.forEach(function(t, i){ place(t, ks[i], i === 7 ? own : size, baseline); });
-    var s = big.clientHeight / 2, kb;
-    for (pass = 0; pass < 3; pass++) { kb = ink(big, s); s = fitOne(kb, big.clientWidth * .8, big.clientHeight * .74); }
-    place(big, kb, s, big.clientHeight / 2 + (kb.a - kb.d) / 2 * s);
-  }
-  function pop(el){ if (still) return; el.classList.remove('is-flip'); void el.offsetWidth; el.classList.add('is-flip'); }
-  function sync(){
-    tiles.forEach(function(t){
-      var v = t.dataset.v || '';
-      t.setAttribute('aria-pressed', t === picked ? 'true' : 'false');
-      t.setAttribute('aria-label', t.dataset.name + ', ' + (v ? 'verdict ' + v : 'no verdict yet'));
-      t.querySelector('.cs-tile__v').textContent = v ? v.charAt(0).toUpperCase() + v.slice(1) : '';
-    });
-    judges.forEach(function(b){ b.setAttribute('aria-pressed', picked.dataset.v === b.dataset.v ? 'true' : 'false'); });
-    nameEl.textContent = picked.dataset.name;
-    big.className = 'cs-pick__stage cs-face--' + picked.dataset.face;
-  }
-  tiles.forEach(function(t, i){
-    t.style.setProperty('--i', i);
-    t.addEventListener('click', function(){ picked = t; sync(); fit(); pop(big); live.textContent = t.dataset.name + ' is set large.'; });
-  });
-  judges.forEach(function(b){
+  over.addEventListener('click', function(){ flip(over, 'over'); });
+  names.addEventListener('click', function(){ flip(names, 'names'); });
+  letters.forEach(function(b){
     b.addEventListener('click', function(){
-      if (picked.dataset.v === b.dataset.v) delete picked.dataset.v; else picked.dataset.v = b.dataset.v;
-      sync();
-      live.textContent = picked.dataset.name + ': ' + (picked.dataset.v || 'no verdict') + '.';
+      press(letters, b);
+      grid.toggleAttribute('data-one', b.dataset.ch.length === 1);
+      all('text', grid).forEach(function(t){ t.textContent = b.dataset.ch; });
     });
   });
-  input.addEventListener('input', function(){
-    var s = input.value.replace(/[^\x21-\x7e]/g, '').slice(0, 4);
-    if (s !== input.value) input.value = s;
-    shown = s || 'Ag';
-    [].forEach.call(wall.querySelectorAll('.cs-g'), function(g){ g.textContent = shown; });
-    fit(); pop(list);
+  spots.forEach(function(s){
+    s.addEventListener('click', function(){
+      press(spots, s);
+      $('cs-over-f').textContent = s.dataset.name;
+      all('.cs-spot__o', grid).forEach(function(t){ t.setAttribute('class', 'cs-spot__o cs-gf--' + s.dataset.f); });
+      if (grid.dataset.over === 'off') flip(over, 'over');
+      live.textContent = s.dataset.name + ' is outlined over every font.';
+    });
   });
-  sync(); fit();
-  if (document.fonts) {
-    Promise.all(tiles.map(function(t){ var c = getComputedStyle(t); return document.fonts.load(c.fontStyle + ' ' + c.fontWeight + ' 100px ' + c.fontFamily, 'Ag'); })).then(fit, fit);
-  }
-  window.addEventListener('resize', fit);
 
-  /* ---------- fonts fib ---------- */
-  var SAID = .024, TOP = .456, MAX = .56, KEY = .012;
+  /* ---------- the set ---------- */
+  var sheet = $('cs-sheet'), roles = all('.cs-role'), tiles = all('.cs-tile'), size = $('cs-size'), lh = $('cs-lh'), role = 'heading';
+  var small = window.innerWidth < 768;
+  var set = {
+    heading: {face: 3, size: small ? 40 : 64, lh: 1.05, min: 28, max: small ? 48 : 88},
+    body: {face: 6, size: 20, lh: 1.5, min: 16, max: 28},
+    label: {face: 4, size: 20, lh: 1.2, min: 14, max: 28}
+  };
+  var weight = {1: 700, 2: 400, 3: 800, 4: 400, 5: 900, 6: 400, 7: 400, 8: 400};
+  var family = {1: '"Fraunces", serif', 2: '"Fraunces", serif', 3: '"Bricolage Grotesque", sans-serif', 4: '"Afacad Flux", sans-serif', 5: '"Afacad Flux", sans-serif', 6: '"Sarabun", sans-serif', 7: '"Libertinus Serif", serif', 8: '"Boldonse", sans-serif'};
+  function title(face){ return tiles[face - 1].dataset.name; }
+  /* Boldonse draws far larger than the rest at the same size, so it stops sooner and needs more room between lines. */
+  function limit(s){ return s.face === 8 ? Math.round(s.max * .6) : s.max; }
+  function floor(s){ return s.face === 8 ? 1.5 : .9; }
+  function draw(){
+    Object.keys(set).forEach(function(r){
+      var s = set[r]; s.size = Math.min(s.size, limit(s)); s.lh = Math.max(s.lh, floor(s));
+      var p = '--type-' + r + '-';
+      all('[data-for="' + r + '"]', sheet).forEach(function(el){
+        el.className = el.className.replace(/cs-face--\d/, 'cs-face--' + s.face);
+        el.classList.toggle('is-on', r === role);
+        el.style.setProperty('--size', s.size); el.style.setProperty('--lh', s.lh);
+      });
+      $('cs-' + r + '-f').textContent = title(s.face);
+      $('cs-css').querySelector('[data-role="' + r + '"]').textContent = p + 'family: ' + family[s.face] + ';\n' + (s.face === 2 ? p + 'style: italic;\n' : '') + p + 'weight: ' + weight[s.face] + ';\n' + p + 'size: ' + s.size + 'px;\n' + p + 'line-height: ' + s.lh + ';';
+    });
+    var now = set[role], top = limit(now);
+    press(roles, roles.filter(function(b){ return b.dataset.role === role; })[0]);
+    press(tiles, tiles[now.face - 1]);
+    size.min = now.min; size.max = top; size.value = now.size; lh.min = floor(now); lh.value = now.lh;
+    $('cs-size-o').textContent = now.size + 'px'; $('cs-line-o').textContent = now.lh;
+  }
+  roles.forEach(function(b){ b.addEventListener('click', function(){ role = b.dataset.role; draw(); }); });
+  tiles.forEach(function(t){ t.addEventListener('click', function(){ set[role].face = +t.dataset.face; draw(); live.textContent = t.dataset.name + ' is the ' + role + ' font.'; }); });
+  size.addEventListener('input', function(){ set[role].size = +size.value; draw(); });
+  lh.addEventListener('input', function(){ set[role].lh = +lh.value; draw(); });
+  draw();
+
+  /* ---------- baselines fib ---------- */
+  var TRUE = .08, MAX = .16, KEY = .004;
   var band = $('cs-fibs'), stage = $('cs-stage'), range = $('cs-range'), read = $('cs-read'), say = $('cs-say'), go = $('cs-measure'), raf = 0;
   var lines = {
-    rest: 'Where is the top of this x?',
+    rest: 'Where the file says it stands.',
     under: 'Keep going.',
-    past: 'The file stopped at 0.024. The x did not.',
-    landed: 'The file said 0.024.',
-    over: 'That is past the top. Come back down.'
+    landed: 'It really stands here.',
+    over: 'Too high. Come back down.'
   };
-  function set(v, gliding){
+  function move(v, gliding){
     v = Math.max(0, Math.min(MAX, v));
-    if (!gliding && Math.abs(v - TOP) < .011) v = TOP; /* the line catches on the real top */
+    if (!gliding && Math.abs(v - TRUE) < .0035) v = TRUE; /* the line catches on the real baseline */
     v = Math.round(v * 1000) / 1000;
-    var state = v === 0 ? 'rest' : v <= SAID ? 'under' : v < TOP ? 'past' : v === TOP ? 'landed' : 'over';
+    var state = v === 0 ? 'rest' : v < TRUE ? 'under' : v === TRUE ? 'landed' : 'over';
     range.value = v;
     range.setAttribute('aria-valuetext', v.toFixed(3) + ' em');
     stage.style.setProperty('--page-v', v);
@@ -103,11 +96,11 @@
     }
   }
   function stop(){ cancelAnimationFrame(raf); raf = 0; }
-  range.addEventListener('input', function(){ stop(); set(+range.value); });
+  range.addEventListener('input', function(){ stop(); move(+range.value); });
   range.addEventListener('keydown', function(e){
     var d = {ArrowUp: KEY, ArrowRight: KEY, ArrowDown: -KEY, ArrowLeft: -KEY, PageUp: KEY * 5, PageDown: -KEY * 5}[e.key];
     if (!d) return;
-    e.preventDefault(); stop(); set(+range.value + d);
+    e.preventDefault(); stop(); move(+range.value + d);
   });
   /* with a mouse the line can be pulled from anywhere on the letter; touch uses the rail, so the page still scrolls */
   function fromY(y){
@@ -116,19 +109,19 @@
   }
   stage.addEventListener('pointerdown', function(e){
     if (e.pointerType !== 'mouse' || e.button || e.target === range) return;
-    e.preventDefault(); stop(); stage.setPointerCapture(e.pointerId); set(fromY(e.clientY));
+    e.preventDefault(); stop(); stage.setPointerCapture(e.pointerId); move(fromY(e.clientY));
   });
-  stage.addEventListener('pointermove', function(e){ if (stage.hasPointerCapture(e.pointerId)) set(fromY(e.clientY)); });
+  stage.addEventListener('pointermove', function(e){ if (stage.hasPointerCapture(e.pointerId)) move(fromY(e.clientY)); });
   go.addEventListener('click', function(){
     stop();
-    if (band.dataset.state === 'landed') { set(0); return; }
-    if (still) { set(TOP); return; }
+    if (band.dataset.state === 'landed') { move(0); return; }
+    if (still) { move(TRUE); return; }
     var from = +range.value, t0 = performance.now(), ms = 1400;
     (function step(now){
       var p = Math.min(1, Math.max(0, (now - t0) / ms)), e = 1 - Math.pow(1 - p, 3);
-      set(p < 1 ? from + (TOP - from) * e : TOP, p < 1);
+      move(p < 1 ? from + (TRUE - from) * e : TRUE, p < 1);
       raf = p < 1 ? requestAnimationFrame(step) : 0;
     })(t0);
   });
-  set(0);
+  move(0);
 })();

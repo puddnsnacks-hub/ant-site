@@ -8,15 +8,16 @@
 <title>Character Study · Michael Lombardi</title>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="canonical" href="https://puddnsnacks.com/intro-characterstudy.html">
-<meta name="description" content="Character Study sets the same letters in every Google Fonts family at once. Find your face in the crowd, cast a type system and export it as code.">
+<meta name="description" content="A tool for creating font sets for design systems. Search Google Fonts, pair the fonts in place and export the set as code.">
 <meta property="og:title" content="Character Study · Michael Lombardi">
-<meta property="og:description" content="Character Study sets the same letters in every Google Fonts family at once. Find your face in the crowd, cast a type system and export it as code.">
+<meta property="og:description" content="A tool for creating font sets for design systems. Search Google Fonts, pair the fonts in place and export the set as code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://puddnsnacks.com/intro-characterstudy.html">
 <meta property="og:image" content="https://puddnsnacks.com/OG/intro-characterstudy.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="pds/pds-tokens.css">
 <link rel="stylesheet" href="pds/pds-components.css">
+<link rel="stylesheet" href="work/character-study/assets/grid/grid.css">
 <link rel="stylesheet" href="work/character-study/page.css">
 </head>
 <body class="pds-page" data-subject="character-study" id="top">
@@ -41,90 +42,146 @@
   <div class="pds-wrap cs-hero__grid">
     <div class="cs-hero__head">
       <p class="pds-eyebrow">Snack · Character Study</p>
-      <h1 id="h1" class="pds-hero__title pds-hero__title--calm cs-hook">Find your face in the&nbsp;crowd.</h1>
+      <h1 id="h1" class="pds-hero__title pds-hero__title--calm cs-hook">Your design system's fonts, all&nbsp;set.</h1>
     </div>
     <div class="cs-hero__side">
-      <p class="cs-hero__line">Type a few letters and Character Study sets them in every Google Fonts family at once.</p>
-      <p class="cs-hero__why">Without it, choosing a design system's type means auditioning about two thousand faces, one browser tab at&nbsp;a&nbsp;time.</p>
+      <p class="cs-hero__line">Character Study is a tool for creating font sets for design systems. It's an efficient way to search and pair fonts, with every candidate set in the same letters at&nbsp;once.</p>
       <p class="cs-hero__go"><a class="pds-cta cs-cta" href="https://fonts.puddnsnacks.com" target="_blank" rel="noopener">Open Character Study<span class="pds-vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></p>
       <p class="pds-hero__meta">Personal project · UX and product design · 2026 · Live at fonts.puddnsnacks.com</p>
     </div>
-    <div class="cs-type">
-      <label class="cs-type__k" for="cs-letters">Type one to four letters</label>
-      <input class="cs-type__in" id="cs-letters" type="text" value="Ag" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cs-hint">
-      <p class="cs-type__hint" id="cs-hint">Tap a tile to see it large.</p>
-    </div>
   </div>
-  <div class="cs-wall" id="cs-wall">
-    <div class="cs-pick" id="cs-pick">
-      <p class="cs-pick__stage cs-face--1" id="cs-big" aria-hidden="true"><span class="cs-g">Ag</span></p>
-      <div class="cs-pick__judge" role="group" aria-labelledby="cs-name">
-        <button type="button" class="cs-v" data-v="keep" aria-pressed="false">Keep</button>
-        <button type="button" class="cs-v" data-v="maybe" aria-pressed="false">Maybe</button>
-        <button type="button" class="cs-v" data-v="no" aria-pressed="false">No</button>
-      </div>
-      <p class="cs-pick__name" id="cs-name">Fraunces</p>
+  <div class="cs-grid" id="cs-grid" data-over="on" data-names="off">
+    <div class="pds-wrap cs-bar">
+      <div class="cs-ltrs" role="group" aria-label="Letters"><button type="button" class="cs-ltr" data-ch="Rg" aria-label="R and g" aria-pressed="true">Rg</button><button type="button" class="cs-ltr" data-ch="Q" aria-label="capital Q" aria-pressed="false">Q</button><button type="button" class="cs-ltr" data-ch="&amp;" aria-label="ampersand" aria-pressed="false">&amp;</button><button type="button" class="cs-ltr" data-ch="a" aria-label="lowercase a" aria-pressed="false">a</button><button type="button" class="cs-ltr" data-ch="g" aria-label="lowercase g" aria-pressed="false">g</button><button type="button" class="cs-ltr" data-ch="y" aria-label="lowercase y" aria-pressed="false">y</button></div>
+      <button type="button" class="cs-sw" id="cs-over" role="switch" aria-checked="true"><span class="cs-sw__t" aria-hidden="true"></span><span>Outline <span id="cs-over-f">Fraunces</span><span class="cs-sw__x"> over every font</span></span></button>
+      <button type="button" class="cs-sw" id="cs-names" role="switch" aria-checked="false"><span class="cs-sw__t" aria-hidden="true"></span>Font names</button>
     </div>
-    <ul class="cs-tiles" id="cs-tiles" aria-label="Your letters in eight faces">
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--1" data-face="1" data-name="Fraunces" aria-label="Fraunces, no verdict yet" aria-pressed="true"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--2" data-face="2" data-name="Fraunces Italic" aria-label="Fraunces Italic, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--3" data-face="3" data-name="Bricolage Grotesque" aria-label="Bricolage Grotesque, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--4" data-face="4" data-name="Afacad Flux" aria-label="Afacad Flux, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--5" data-face="5" data-name="Afacad Flux Black" aria-label="Afacad Flux Black, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--6" data-face="6" data-name="Sarabun" aria-label="Sarabun, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--7" data-face="7" data-name="Libertinus Serif" aria-label="Libertinus Serif, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
-      <li class="cs-cell"><button type="button" class="cs-tile cs-face--8" data-face="8" data-name="Boldonse" aria-label="Boldonse, no verdict yet" aria-pressed="false"><span class="cs-g" aria-hidden="true">Ag</span><span class="cs-tile__v" aria-hidden="true"></span></button></li>
+    <ul class="cs-spots" id="cs-spots" aria-label="Fonts to compare">
+        <li><button type="button" class="cs-spot" data-f="1" data-name="Abril Fatface" aria-pressed="false" aria-label="Abril Fatface"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--1" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Abril Fatface</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="2" data-name="Pacifico" aria-pressed="false" aria-label="Pacifico"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--2" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Pacifico</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="3" data-name="Space Grotesk" aria-pressed="false" aria-label="Space Grotesk"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--3" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Space Grotesk</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="4" data-name="Playfair Display" aria-pressed="false" aria-label="Playfair Display"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--4" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Playfair Display</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="5" data-name="Bungee" aria-pressed="false" aria-label="Bungee"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--5" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Bungee</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="6" data-name="Cormorant Garamond" aria-pressed="false" aria-label="Cormorant Garamond"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--6" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Cormorant Garamond</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="7" data-name="Syne" aria-pressed="false" aria-label="Syne"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--7" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Syne</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="8" data-name="Lobster" aria-pressed="false" aria-label="Lobster"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--8" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Lobster</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="9" data-name="Fraunces" aria-pressed="true" aria-label="Fraunces"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--9" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Fraunces</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="10" data-name="Josefin Sans" aria-pressed="false" aria-label="Josefin Sans"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--10" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Josefin Sans</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="11" data-name="Rye" aria-pressed="false" aria-label="Rye"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--11" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Rye</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="12" data-name="EB Garamond" aria-pressed="false" aria-label="EB Garamond"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--12" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">EB Garamond</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="13" data-name="Unbounded" aria-pressed="false" aria-label="Unbounded"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--13" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Unbounded</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="14" data-name="Caveat" aria-pressed="false" aria-label="Caveat"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--14" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Caveat</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="15" data-name="Libre Bodoni" aria-pressed="false" aria-label="Libre Bodoni"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--15" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Libre Bodoni</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="16" data-name="Archivo Black" aria-pressed="false" aria-label="Archivo Black"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--16" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Archivo Black</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="17" data-name="Instrument Serif" aria-pressed="false" aria-label="Instrument Serif"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--17" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Instrument Serif</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="18" data-name="Major Mono Display" aria-pressed="false" aria-label="Major Mono Display"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--18" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Major Mono Display</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="19" data-name="DM Serif Display" aria-pressed="false" aria-label="DM Serif Display"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--19" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">DM Serif Display</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="20" data-name="Italiana" aria-pressed="false" aria-label="Italiana"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--20" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Italiana</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="21" data-name="Bricolage Grotesque" aria-pressed="false" aria-label="Bricolage Grotesque"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--21" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Bricolage Grotesque</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="22" data-name="UnifrakturMaguntia" aria-pressed="false" aria-label="UnifrakturMaguntia"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--22" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Unifraktur<wbr>Maguntia</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="23" data-name="Gloock" aria-pressed="false" aria-label="Gloock"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--23" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Gloock</span></button></li>
+        <li><button type="button" class="cs-spot" data-f="24" data-name="Young Serif" aria-pressed="false" aria-label="Young Serif"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><text class="cs-spot__g cs-gf--24" x="50" y="64">Rg</text><text class="cs-spot__o cs-gf--9" x="50" y="64">Rg</text></svg><span class="cs-spot__n" aria-hidden="true">Young Serif</span></button></li>
     </ul>
   </div>
-  <div class="pds-wrap"><p class="cs-demo-note"><span class="cs-tag">Demo</span> Eight faces from my portfolio's design system. The app has the whole Google Fonts library.</p></div>
+  <div class="pds-wrap"><p class="cs-demo-note"><span class="cs-tag">Demo</span> Tap any font to lay its outline over the&nbsp;rest.</p></div>
   <p class="pds-vh" id="cs-live" aria-live="polite"></p>
 </section>
 
-<section class="pds-band pds-band--slant cs-fibs" data-ground="dark" aria-labelledby="s1" id="cs-fibs" data-state="rest">
+<section class="pds-band pds-band--slant pds-band--bright cs-loud" aria-labelledby="s1">
+  <div class="pds-wrap cs-find">
+    <div>
+      <p class="pds-eyebrow">The search</p>
+      <h2 id="s1" class="cs-beat">Make short work of the&nbsp;shortlist.</h2>
+      <p class="cs-sub">Google Fonts has about two thousand families. Say what the design system needs, and the list comes down to the fonts that have&nbsp;it.</p>
+      <p class="cs-sub">Every filter shows how many fonts it would leave before I check it, so a search never ends in an empty&nbsp;list.</p>
+    </div>
+    <figure class="cs-shot">
+      <div class="cs-shot__crop"><img src="work/character-study/assets/app-filters.webp" loading="lazy" width="640" height="1596" alt="The Fonts pane in Character Study. Serif, Optical size axis and Stylistic sets are checked, every option shows a count, and Monospace is grayed out at zero."></div>
+      <figcaption>Serif, an optical size axis and stylistic sets bring 2,003 families down to&nbsp;nine.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant pds-band--r cs-pair" data-ground="warm" aria-labelledby="s2">
+  <div class="pds-wrap">
+    <p class="pds-eyebrow">The pairing</p>
+    <h2 id="s2" class="cs-beat cs-beat--wide">Pairs well with&nbsp;others.</h2>
+    <p class="cs-sub">A font can look great alone and fight with everything around it. In Character Study every role shares one page, so a new font is judged beside the fonts it has to work&nbsp;with.</p>
+  </div>
+  <div class="cs-build" id="cs-build">
+    <div class="cs-sheet" id="cs-sheet">
+      <p class="cs-sheet__label cs-face--4" data-for="label">From the kitchen</p>
+      <p class="cs-sheet__heading cs-face--3" data-for="heading">Soup for the whole&nbsp;table</p>
+      <p class="cs-sheet__body cs-face--6" data-for="body">Start the onions low and slow. A good stock takes all afternoon, and nobody at the table needs to know&nbsp;that.</p>
+      <p class="cs-sheet__btn cs-face--4" data-for="label">Save the recipe</p>
+    </div>
+    <div class="cs-bench">
+      <h3 class="cs-bench__h" id="cs-bench-h">Pick a role, then a&nbsp;font.</h3>
+      <div class="cs-roles" role="group" aria-labelledby="cs-bench-h">
+        <button type="button" class="cs-role" data-role="heading" aria-pressed="true">Heading<span class="cs-role__f" id="cs-heading-f">Bricolage Grotesque</span></button>
+        <button type="button" class="cs-role" data-role="body" aria-pressed="false">Body<span class="cs-role__f" id="cs-body-f">Sarabun</span></button>
+        <button type="button" class="cs-role" data-role="label" aria-pressed="false">Label<span class="cs-role__f" id="cs-label-f">Afacad Flux</span></button>
+      </div>
+      <ul class="cs-tiles" id="cs-tiles" aria-label="Fonts">
+        <li><button type="button" class="cs-tile" data-face="1" data-name="Fraunces" aria-pressed="false"><span class="cs-tile__g cs-face--1" aria-hidden="true">Ag</span><span class="cs-tile__n">Fraunces</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="2" data-name="Fraunces Italic" aria-pressed="false"><span class="cs-tile__g cs-face--2" aria-hidden="true">Ag</span><span class="cs-tile__n">Fraunces Italic</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="3" data-name="Bricolage Grotesque" aria-pressed="true"><span class="cs-tile__g cs-face--3" aria-hidden="true">Ag</span><span class="cs-tile__n">Bricolage Grotesque</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="4" data-name="Afacad Flux" aria-pressed="false"><span class="cs-tile__g cs-face--4" aria-hidden="true">Ag</span><span class="cs-tile__n">Afacad Flux</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="5" data-name="Afacad Flux Black" aria-pressed="false"><span class="cs-tile__g cs-face--5" aria-hidden="true">Ag</span><span class="cs-tile__n">Afacad Flux Black</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="6" data-name="Sarabun" aria-pressed="false"><span class="cs-tile__g cs-face--6" aria-hidden="true">Ag</span><span class="cs-tile__n">Sarabun</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="7" data-name="Libertinus Serif" aria-pressed="false"><span class="cs-tile__g cs-face--7" aria-hidden="true">Ag</span><span class="cs-tile__n">Libertinus Serif</span></button></li>
+        <li><button type="button" class="cs-tile" data-face="8" data-name="Boldonse" aria-pressed="false"><span class="cs-tile__g cs-face--8" aria-hidden="true">Ag</span><span class="cs-tile__n">Boldonse</span></button></li>
+      </ul>
+      <div class="cs-tune">
+        <label class="cs-tune__r">Size <output id="cs-size-o">56px</output><input type="range" id="cs-size" min="32" max="80" step="1" value="56"></label>
+        <label class="cs-tune__r">Line height <output id="cs-line-o">1.05</output><input type="range" id="cs-lh" min="0.9" max="1.8" step="0.05" value="1.05"></label>
+      </div>
+    </div>
+    <div class="cs-code">
+      <p class="cs-code__k">Your set, as CSS</p>
+      <pre class="cs-code__p" id="cs-css"><code data-role="heading"></code><code data-role="body"></code><code data-role="label"></code></pre>
+    </div>
+  </div>
+  <div class="pds-wrap"><p class="cs-demo-note"><span class="cs-tag">Demo</span> Three roles and eight fonts. In the app, a set covers seventeen roles.</p></div>
+  <div class="pds-wrap cs-verdict">
+    <p class="cs-never">It never scores or suggests a pairing. You do the choosing.</p>
+    <p class="cs-verdict__p">Each candidate gets a keep, a maybe or a no, and a one-line reason saved with the&nbsp;set. Lock a value and it stays put while the fonts come and&nbsp;go.</p>
+  </div>
+</section>
+
+<section class="pds-band pds-band--slant cs-fibs" data-ground="dark" aria-labelledby="s3" id="cs-fibs" data-state="rest">
   <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
   <div class="pds-wrap cs-fib">
     <div class="cs-fib__head">
-      <p class="pds-eyebrow">The font index</p>
-      <h2 id="s1" class="cs-beat cs-beat--fib">Fonts&nbsp;fib.</h2>
-      <p class="cs-sub" id="cs-fib-how">Macondo's font file says the top of its x sits 0.024 em above the baseline. Drag the line up and check.</p>
+      <p class="pds-eyebrow">The measuring</p>
+      <h2 id="s3" class="cs-beat cs-beat--fib">Baselines fib.</h2>
+      <p class="cs-sub" id="cs-fib-how">Every font file draws a baseline for its letters to stand on. Fraunces stands on it. Drag the line up to where Gowun Batang really&nbsp;stands.</p>
     </div>
     <div class="cs-stage" id="cs-stage">
       <span class="cs-gap" aria-hidden="true"></span>
-      <img class="cs-x" src="work/character-study/assets/macondo-x.webp" width="1100" height="1245" alt="The lowercase x from the font Macondo, set very large and standing on its baseline." draggable="false">
+      <img class="cs-x cs-x--a" src="work/character-study/assets/fraunces-x.webp" width="811" height="992" alt="The lowercase x from Fraunces, its feet on the baseline." draggable="false">
+      <img class="cs-x cs-x--b" src="work/character-study/assets/gowun-x.webp" width="756" height="992" alt="The lowercase x from Gowun Batang, floating above the same baseline." draggable="false">
       <span class="cs-base" aria-hidden="true"></span>
-      <span class="cs-said" aria-hidden="true"></span>
-      <p class="cs-said__k">The file's top, 0.024</p>
-      <div class="cs-rail" aria-hidden="true"><svg viewBox="0 0 64 560" preserveAspectRatio="none" focusable="false"><path d="M0 560H28M12 540H24M12 520H24M12 500H24M12 480H24M0 460H28M12 440H24M12 420H24M12 400H24M12 380H24M0 360H28M12 340H24M12 320H24M12 300H24M12 280H24M0 260H28M12 240H24M12 220H24M12 200H24M12 180H24M0 160H28M12 140H24M12 120H24M12 100H24M12 80H24M0 60H28M12 40H24M12 20H24M12 0H24" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span style="--v:.1">0.1</span><span style="--v:.2">0.2</span><span style="--v:.3">0.3</span><span style="--v:.4">0.4</span><span style="--v:.5">0.5</span></div>
-      <input class="cs-range" id="cs-range" type="range" min="0" max="0.56" step="0.001" value="0" aria-label="Height of the line above the baseline, in em" aria-orientation="vertical" aria-valuetext="0.000 em" aria-describedby="cs-fib-how">
+      <p class="cs-stage__n cs-stage__n--a" aria-hidden="true">Fraunces</p>
+      <p class="cs-stage__n cs-stage__n--b" aria-hidden="true">Gowun Batang</p>
+      <div class="cs-rail" aria-hidden="true"><span style="--v:0">0.00</span><span style="--v:0.04">0.04</span><span style="--v:0.08">0.08</span><span style="--v:0.12">0.12</span><span style="--v:0.16">0.16</span></div>
+      <input class="cs-range" id="cs-range" type="range" min="0" max="0.16" step="0.001" value="0" aria-label="Height of the line above the declared baseline, in em" aria-orientation="vertical" aria-valuetext="0.000 em" aria-describedby="cs-fib-how">
       <span class="cs-line" aria-hidden="true"><span class="cs-grip"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v18M6 9l6-6 6 6M6 15l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span></span>
     </div>
     <div class="cs-fib__read">
       <p class="cs-read" aria-hidden="true"><span id="cs-read">0.000</span><span class="cs-read__u">em</span></p>
-      <p class="cs-say" id="cs-say" aria-live="polite">Where is the top of this x?</p>
+      <p class="cs-say" id="cs-say" aria-live="polite">Where the file says it stands.</p>
       <button type="button" class="cs-measure" id="cs-measure">Measure it for me</button>
-      <p class="cs-fib__note">Character Study measures each font's x-height and cap height from its letters, keeps the declared value beside the measured one, and flags any gap over ten percent.</p>
+      <p class="cs-fib__note">Font files get heights wrong too. Character Study measures the x and the H themselves, and keeps the file's number beside&nbsp;them.</p>
     </div>
   </div>
 </section>
 
-<section class="pds-band pds-band--slant pds-band--r pds-band--bright cs-loud" aria-labelledby="s2">
+<section class="pds-band pds-band--slant pds-band--r cs-ship" data-ground="warm" aria-labelledby="s4">
   <div class="pds-wrap">
-    <p class="pds-eyebrow">The letter grid</p>
-    <h2 id="s2" class="cs-beat cs-beat--wide">Shape before&nbsp;name.</h2>
-    <p class="cs-sub">The eye catches a shape it likes before it ever reads a name. Every matching family sets your letters at once, and the names wait.</p>
-  </div>
-  <div class="cs-amp"><picture><source media="(max-width: 767px)" srcset="work/character-study/assets/amp-wall-phone.webp" width="1040" height="1040"><img src="work/character-study/assets/amp-wall.webp" loading="lazy" width="2080" height="832" alt="Character Study's letter grid set to the ampersand: rows of tiles, each an ampersand in a different Google Fonts family, from plain sans serifs to a swash, a stencil and a heavy slab."></picture></div>
-  <div class="pds-wrap cs-verdict">
-    <p class="cs-never">It never scores or suggests a pairing. You do the choosing.</p>
-    <p class="cs-verdict__p">Each candidate gets a keep, a maybe or a no, and a one-line reason saved with the set.</p>
-  </div>
-</section>
-
-<section class="pds-band pds-band--slant cs-ship" data-ground="warm" aria-labelledby="s3">
-  <div class="pds-wrap">
-    <p class="pds-eyebrow">Export</p>
-    <h2 id="s3" class="cs-beat cs-beat--wide">Cast, then&nbsp;shipped.</h2>
-    <p class="cs-sub">I cast the type for my own design system in Character Study. Its CSS export became the system's type file, and the only line I changed was the font import.</p>
+    <p class="pds-eyebrow">The export</p>
+    <h2 id="s4" class="cs-beat cs-beat--wide">One set, ready to&nbsp;serve.</h2>
+    <p class="cs-sub">I built the font set for my own design system in Character Study. Its CSS export became the system's type file, and these are some of its roles&nbsp;today.</p>
     <dl class="cs-cast">
       <div class="cs-cast__row"><dt>Display<span>Bricolage Grotesque</span></dt><dd class="cs-f-display">Read first.</dd></div>
       <div class="cs-cast__row"><dt>Heading<span>Fraunces</span></dt><dd class="cs-f-heading">Every section gets a name</dd></div>
@@ -135,15 +192,15 @@
   </div>
 </section>
 
-<section class="pds-band pds-band--slant pds-band--r cs-ai" id="ai" data-ground="dark" aria-labelledby="s4">
+<section class="pds-band pds-band--slant cs-ai" id="ai" data-ground="dark" aria-labelledby="s5">
   <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
   <div class="pds-wrap cs-ai__grid">
     <div class="cs-ai__text">
       <p class="pds-eyebrow">How I used AI</p>
-      <h2 id="s4" class="cs-beat">The build waits for my&nbsp;yes.</h2>
-      <p class="cs-ai__p">Character Study helps people choose type faster, and the choosing stays with them. I ran the build the same way.</p>
+      <h2 id="s5" class="cs-beat">The build waits for my&nbsp;yes.</h2>
+      <p class="cs-ai__p">Character Study makes building a font set faster, and the choosing stays with the designer. I ran the build the same way.</p>
       <p class="cs-ai__p">My brief was the contract for an AI coding agent. It said what the agent could never do, and where it had to stop and wait for me.</p>
-      <p class="cs-ai__p">At the first stop, I decided the app should measure the letters themselves and not take the font file's word. That is how it caught Macondo's x. The launch waited for my go too.</p>
+      <p class="cs-ai__p">At the first stop, I decided the app should measure the letters themselves and not take the font file's word. The launch waited for my go&nbsp;too.</p>
     </div>
     <figure class="cs-brief">
       <figcaption class="cs-brief__k">Two rules from the brief</figcaption>
@@ -157,11 +214,11 @@
   </div>
 </section>
 
-<section class="pds-band pds-band--slant pds-close" aria-labelledby="cl-h">
+<section class="pds-band pds-band--slant pds-band--r pds-close" aria-labelledby="cl-h">
   <div class="pds-edge" data-color="accent" aria-hidden="true"></div>
   <div class="pds-wrap">
-    <h2 id="cl-h" class="pds-close__h cs-close__h">Find your cast in the&nbsp;crowd.</h2>
-    <p class="pds-close__p">Choose the type early, write down why, and hand it to the team as code.</p>
+    <h2 id="cl-h" class="pds-close__h cs-close__h">Ready, set,&nbsp;type.</h2>
+    <p class="pds-close__p">Search the fonts, pair them, and hand the set to your team as code.</p>
     <a class="pds-cta cs-cta" href="https://fonts.puddnsnacks.com" target="_blank" rel="noopener">Open Character Study<span class="pds-vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
   </div>
 </section>

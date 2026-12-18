@@ -46,7 +46,15 @@
     <p class="pds-label fwf-hx__pick" id="pick-l">Pick a sample game</p>
     <div class="pds-choices fwf-hx__choices" role="radiogroup" aria-labelledby="pick-l"><button type="button" class="pds-choice" role="radio" aria-checked="true" data-v="squeak6">Squeaker 6/6</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-v="steady4">Steady 4/6</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-v="quick2">Quick 2/6</button><button type="button" class="pds-choice" role="radio" aria-checked="false" data-v="grind5">Grind 5/6</button></div>
     <div class="fwf-stage" data-f="stage">
-      <div class="fwf-grid" data-f="grid" role="img"></div>
+      <div class="fwf-play" data-f="play">
+        <div class="fwf-grid" data-f="grid" role="img"></div>
+        <p class="fwf-land" data-f="land" aria-hidden="true"></p>
+      </div>
+      <div class="fwf-beat" data-f="beat" aria-hidden="true">
+        <p class="fwf-beat__k" data-f="beatk"></p>
+        <p class="fwf-beat__n" data-f="beatn"></p>
+        <p class="fwf-beat__c" data-f="beatc"></p>
+      </div>
       <div class="fwf-open" data-f="slip" hidden>
         <div class="fwf-slip "><span class="fwf-slip__fold" aria-hidden="true"></span><span class="fwf-slip__fold" aria-hidden="true"></span><span class="fwf-slip__fold" aria-hidden="true"></span><div class="fwf-slip__in">
           <p class="fwf-slip__game" data-f="game"></p>
@@ -58,13 +66,9 @@
           </div>
           <p class="fwf-slip__manual" data-f="manual" hidden><label for="fwf-copy">Copying is blocked here. Select the words and copy them.</label><textarea id="fwf-copy" rows="3" readonly data-f="manualt"></textarea></p>
         </div></div>
-        <div class="fwf-why">
-          <h2 class="fwf-why__k">What it saw in the whole game</h2>
-          <ul class="fwf-why__l" data-f="why"></ul>
-        </div>
       </div>
+      <p class="fwf-go"><button type="button" class="pds-cta fwf-read" data-f="read">Read my squares</button></p>
     </div>
-    <p class="fwf-hx__go"><button type="button" class="pds-cta fwf-read" data-f="read">Read my squares</button></p>
     <p class="pds-vh" data-f="live" aria-live="polite"></p>
     <p class="fwf-hx__note">Four sample games of puzzle 2,007. The site’s own generator wrote every reading.</p>
     <p class="pds-hero__meta">Personal project · Owner and designer · 2026 · Live at <a href="https://fivewordfortune.com" target="_blank" rel="noopener">fivewordfortune.com<span class="pds-vh"> (opens in a new tab)</span></a></p>
@@ -107,6 +111,7 @@
     </div>
     <div class="pds-prose">
       <p class="pds-lead">A horoscope reads from the outside in, and nothing the reader does changes a word of it. Five Word Fortune reads the other way, from the decisions you made solving the puzzle.</p>
+      <p>It looks for patterns in those decisions, like a stalled row or a steady climb, and turns them into advice for the day. The lucky numbers follow a lottery format for each weekday, such as Powerball’s on a Monday or Mega Millions’ on a&nbsp;Tuesday.</p>
     </div>
   </div>
 </section>
@@ -118,18 +123,11 @@
       <p class="pds-eyebrow">How I used AI</p>
       <h2 id="ai-h" class="pds-tilt">Every call was mine to overturn.</h2>
       <div class="pds-prose">
-        <p>On December 1, I gave my AI agents one standing instruction for the night. Open questions would be settled on an independent auditor’s findings, and every call would go in a log with its reason, so I could overturn it later.</p>
-        <p>The auditor, an agent that had built none of it, found that the planned push would have published a dead page. A new check now opens the exact copy about to go out and pastes a grid into it. On December 7, I overturned a call about saved readings.</p>
+        <p>On December 1, I gave my AI agents one standing instruction for the night. They would settle open questions on an independent auditor’s findings and log every call with its reason, so I could overturn it later. On December 7, I overturned one about saved&nbsp;readings.</p>
       </div>
     </div>
     <figure class="fwf-log">
       <figcaption class="fwf-log__cap">From the decision log, shortened</figcaption>
-      <dl class="fwf-log__e">
-        <div class="fwf-log__top"><dt>A-01</dt><dd>Stands</dd></div>
-        <div><dt>Finding</dt><dd>The version about to go live is a dead page.</dd></div>
-        <div><dt>Decision</dt><dd>Accepted. A new check opens that exact version and pastes in a grid.</dd></div>
-        <div><dt>To overturn</dt><dd>Nothing to overturn. It is a check.</dd></div>
-      </dl>
       <dl class="fwf-log__e">
         <div class="fwf-log__top"><dt>D-04</dt><dd class="fwf-log__out">Overturned</dd></div>
         <div><dt>Decision</dt><dd><s>Today’s saved reading reopens only from one special link.</s></dd></div>

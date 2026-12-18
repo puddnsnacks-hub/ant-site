@@ -55,6 +55,7 @@
           <a class="pds-cta qa-go" href="#ending">Repoint a lost cat flyer<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
           <a class="pds-textlink qa-link" href="https://qr.puddnsnacks.com" target="_blank" rel="noopener">Visit QR Manager<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span class="pds-vh"> (opens in a new tab)</span></a>
         </div>
+        <p class="qa-private">The app is private for now, and accounts are coming soon.</p>
         <p class="pds-hero__meta">Personal project · 2026 · Live at qr.puddnsnacks.com</p>
       </div>
     </div>
@@ -69,7 +70,7 @@
     <p class="qa-sub">One change, and every flyer on every pole opens the new page.</p>
     <div class="qa-play" data-stepper data-day="0">
       <div class="qa-play__top">
-        <p class="qa-play__k" id="day-k">Point code 004 at</p>
+        <p class="qa-play__k" id="day-k">Pick a day for code 004</p>
         <div class="qa-steps" role="group" aria-labelledby="day-k">
           <button type="button" class="qa-step" aria-pressed="true" data-step="0"><span>Day 1</span><span class="qa-step__dot"> · </span><span>Lost</span></button>
           <button type="button" class="qa-step" aria-pressed="false" data-step="1"><span>Day 11</span><span class="qa-step__dot"> · </span><span>Home</span></button>
@@ -89,17 +90,18 @@
         </div>
         <div class="qa-hist">
           <p class="qa-hist__h" id="hist-h">Destination history <span class="qa-hist__tag">sample</span></p>
+          <p class="qa-hist__status">Status: <b data-status>Active</b></p>
           <ul class="qa-hist__list" aria-labelledby="hist-h" data-history>
             <li><span class="qa-hist__url">example.com/biscuit/lost</span><span class="qa-hist__when">Day 1 to now</span><span class="qa-hist__now">Current</span></li>
           </ul>
-          <p class="qa-hist__cap">The old page waits in the code’s history, one tap from Restore.</p>
+          <p class="qa-hist__cap" data-hist-cap>Change the destination and this page stays here, one tap from Restore.</p>
         </div>
       </div>
       <figure class="qa-play__flyer"><img src="work/qr-manager/assets/scene-flyer.webp" width="688" height="1024" alt="Illustration: a LOST CAT flyer for Biscuit, an orange tabby, stapled to a weathered utility pole, with a photo, a QR code and tear-off tabs. It fades in the sun by Day 60."><figcaption><span class="qa-stamp">Printed once</span><span class="qa-disclose">Biscuit and his flyer are illustrations. Every app screen is the real app on sample data, and the history card is a sample.</span></figcaption></figure>
       <div class="qa-phone qa-phone--dest" role="img" aria-label="What a scan of the flyer opens on the chosen day">
         <div class="qa-phone__screen">
-          <div class="qa-dest" data-panel="0"><p class="qa-dest__bar">example.com/biscuit/lost</p><div class="qa-dest__body"><p class="qa-dest__h">Have you seen Biscuit?</p><img src="work/qr-manager/assets/biscuit.webp" width="424" height="606" alt=""><p>Orange tabby, white chest and paws. Last seen near Maple Ave and 7th St.</p><p class="qa-dest__call">Call or text (555) 248-7631</p></div></div>
-          <div class="qa-dest" data-panel="1" hidden><p class="qa-dest__bar">example.com/biscuit/home</p><div class="qa-dest__body"><p class="qa-dest__h">Biscuit is home.</p><img src="work/qr-manager/assets/biscuit-held.webp" width="640" height="800" alt=""><p>Thank you to everyone on Maple and 7th who looked.</p></div></div>
+          <div class="qa-dest" data-panel="0"><p class="qa-dest__bar">example.com/<wbr>biscuit/lost</p><div class="qa-dest__body"><p class="qa-dest__h">Have you seen Biscuit?</p><img src="work/qr-manager/assets/biscuit.webp" width="424" height="606" alt=""><p>Orange tabby, white chest and paws. Last seen near Maple Ave and 7th St.</p><p class="qa-dest__call">Call or text <span>(555) 248-7631</span></p></div></div>
+          <div class="qa-dest" data-panel="1" hidden><p class="qa-dest__bar">example.com/<wbr>biscuit/home</p><div class="qa-dest__body"><p class="qa-dest__h">Biscuit is home.</p><img src="work/qr-manager/assets/biscuit-held.webp" width="640" height="800" alt=""><p>Thank you to everyone on Maple and 7th who looked.</p></div></div>
           <img class="qa-dest" data-panel="2" hidden src="work/qr-manager/assets/app-phone-retired.webp" width="780" height="1688" alt="">
         </div>
       </div>
@@ -110,44 +112,60 @@
 
 <section class="pds-band pds-band--slant pds-band--r" aria-labelledby="sticker-h" id="sticker">
   <div class="pds-edge" aria-hidden="true"></div>
-  <div class="pds-wrap">
-    <div class="qa-sticker">
-      <figure class="qa-sticker__fig"><img src="work/qr-manager/assets/sticker-photo.webp" width="1000" height="1250" loading="lazy" alt="Photo of the printed glitter sticker on a green wall: a halftone portrait of me in a blue helmet, the QR code shining across the helmet."></figure>
-      <div class="qa-sticker__text">
-        <p class="pds-eyebrow qa-k">Code 002</p>
-        <h2 id="sticker-h" class="qa-beat">My sticker keeps up with my releases.</h2>
-        <p class="qa-sub">When a new song comes out, the same glitter sticker points straight at it for release week, then goes back to my Spotify page.</p>
-      </div>
+  <div class="pds-wrap qa-sticker">
+    <div class="qa-sticker__text">
+      <p class="pds-eyebrow qa-k">Code 002</p>
+      <h2 id="sticker-h" class="qa-beat">My sticker can keep up with my releases.</h2>
+      <p class="qa-sub">I kept seeing QR codes on stickers, on ads and in restaurants that went 404 when I scanned them.</p>
+      <p class="qa-sub">So my glitter sticker only holds a short address, and I can point that address at a new song.</p>
+      <p class="qa-sub">The redirect runs separately from the app, so a bug in the app can’t take a printed code offline.</p>
     </div>
+    <figure class="qa-addr" data-sticker>
+      <div class="qa-addr__ink">
+        <img src="work/qr-manager/assets/sticker-code.webp" width="420" height="430" loading="lazy" alt="Close-up of the QR code printed across the helmet on my glitter sticker.">
+        <div class="qa-addr__plate">
+          <p class="qa-addr__k">Printed on the sticker</p>
+          <p class="qa-addr__url">qr.puddnsnacks.com<wbr><b>/002</b></p>
+          <p class="qa-addr__re"><span class="qa-count__n">0</span><span class="qa-count__k">Reprints</span></p>
+        </div>
+      </div>
+      <p class="qa-addr__pick" id="week-k">Pick a week to repoint it</p>
+      <div class="pds-choices qa-drops" role="radiogroup" aria-labelledby="week-k">
+        <button type="button" class="pds-choice qa-drop" role="radio" aria-checked="true" data-say="Most weeks, a scan opens my Spotify artist page."><span class="qa-drop__when">Most weeks</span><span class="qa-drop__to">Artist page</span></button>
+        <button type="button" class="pds-choice qa-drop" role="radio" aria-checked="false" tabindex="-1" data-say="In release week, the same sticker opens the new song."><span class="qa-drop__when">Release week</span><span class="qa-drop__to">New song</span></button>
+        <button type="button" class="pds-choice qa-drop" role="radio" aria-checked="false" tabindex="-1" data-say="The week after, it opens my Spotify artist page again."><span class="qa-drop__when">The week after</span><span class="qa-drop__to">Artist page</span></button>
+      </div>
+      <figcaption class="qa-addr__say" aria-live="polite" data-say-out>Most weeks, a scan opens my Spotify artist page.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="pds-band pds-band--slant" data-ground="alt" aria-labelledby="map-h" id="scans">
+<section class="pds-band pds-band--slant" data-ground="warm" aria-labelledby="boh-h" id="back-of-house">
   <div class="pds-edge" aria-hidden="true"></div>
   <div class="pds-wrap">
-    <div class="qa-scans">
-      <div class="qa-scans__text">
-        <p class="pds-eyebrow qa-k">Analytics</p>
-        <h2 id="map-h" class="qa-beat">It knows the city, never the person.</h2>
-        <p class="qa-sub">One circle per city, sized by scans. The city comes from the scanner’s network, never from where the scanner stands.</p>
+    <p class="pds-eyebrow qa-k">Back of house</p>
+    <h2 id="boh-h" class="qa-beat">The whole back of house fits on a phone.</h2>
+    <p class="qa-sub">You can repoint a code from a phone and make its print files on a laptop, and both get the same&nbsp;screens.</p>
+    <div class="qa-boh" data-boh>
+      <div class="pds-tabs qa-tabs" role="tablist" aria-label="Pick a screen for both devices"><button type="button" class="pds-tab" role="tab" id="t-map" aria-controls="p-map" aria-selected="true" tabindex="0">Scan map</button><button type="button" class="pds-tab" role="tab" id="t-week" aria-controls="p-week" aria-selected="false" tabindex="-1">This week vs. last</button><button type="button" class="pds-tab" role="tab" id="t-studio" aria-controls="p-studio" aria-selected="false" tabindex="-1">Style studio</button></div>
+      <div class="qa-boh__says">
+      <div class="qa-boh__say" role="tabpanel" id="p-map" aria-labelledby="t-map" tabindex="0"><h3 class="qa-boh__h">It knows the city, never the position.</h3><p>Each circle is one city, sized by scans. The city comes from the scanner’s network, so the map can’t show where anyone stood.</p></div>
+      <div class="qa-boh__say" role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0" hidden><h3 class="qa-boh__h">Tuesday gets measured against last Tuesday.</h3><p>The last seven days sit beside the seven before them, so I can see which days moved.</p></div>
+      <div class="qa-boh__say" role="tabpanel" id="p-studio" aria-labelledby="t-studio" tabindex="0" hidden><h3 class="qa-boh__h">The studio scans a code before I print it.</h3><p>It checks contrast, inverted colors and a real decode on every change. The verdict is advice, and it never blocks an export.</p></div>
       </div>
-      <div class="qa-scans__map">
-        <figure class="qa-phone qa-phone--map"><div class="qa-phone__screen"><img src="work/qr-manager/assets/shot-p-analytics-map-crop.webp" width="780" height="1528" loading="lazy" alt="Analytics in the real app on a phone: 258 scans in the last 30 days, a map of the United States with one circle per city sized by scans, and a ranked city list led by Houston."></div><figcaption>Scans by city, last 30 days, on sample data</figcaption></figure>
+      <div class="qa-rig">
+        <div class="qa-lap"><div class="qa-lap__lid">
+          <img data-shot="0" src="work/qr-manager/assets/lap-map.webp" width="1600" height="1000" loading="lazy" alt="Analytics on a laptop: a map of the United States with one circle per city, sized by scans, above a ranked city list led by Houston.">
+          <img data-shot="1" hidden src="work/qr-manager/assets/lap-week.webp" width="1600" height="1000" loading="lazy" alt="Analytics on a laptop: the last 7 days beside the 7 days before, as paired bars for each day.">
+          <img data-shot="2" hidden src="work/qr-manager/assets/lap-studio.webp" width="1000" height="985" loading="lazy" alt="The style studio on a laptop: ink and background colors, the verdict Scannable, export buttons, and one code shown at four sizes and on light, dark and transparent.">
+        </div><div class="qa-lap__base" aria-hidden="true"></div></div>
+        <div class="qa-phone qa-phone--rig"><div class="qa-phone__screen">
+          <img data-shot="0" src="work/qr-manager/assets/phone-map.webp" width="640" height="1385" loading="lazy" alt="The same scan map on a phone, with the city list below it.">
+          <img data-shot="1" hidden src="work/qr-manager/assets/phone-week.webp" width="640" height="1385" loading="lazy" alt="The same two weeks compared on a phone.">
+          <img data-shot="2" hidden src="work/qr-manager/assets/phone-studio.webp" width="640" height="1385" loading="lazy" alt="The style studio on a phone, with the verdict Scannable, contrast 8.4 to 1, above the export buttons.">
+        </div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="pds-band pds-band--slant pds-band--r" data-ground="warm" aria-labelledby="studio-h" id="studio">
-  <div class="pds-edge" aria-hidden="true"></div>
-  <div class="pds-wrap">
-    <div class="qa-studio">
-      <div>
-        <p class="pds-eyebrow qa-k">Style studio</p>
-        <h2 id="studio-h" class="qa-beat">Every code is checked for contrast before you print it.</h2>
-        <p class="qa-sub">Contrast is the accessibility check, and the style studio runs it on every change.</p>
-      </div>
-      <figure class="qa-studio__fig"><img src="work/qr-manager/assets/app-studio-verdict.webp" width="820" height="663" loading="lazy" alt="The real style studio: the encoded address, the verdict Scannable with contrast 8.4 to 1, and PNG, SVG and PDF export buttons."><figcaption>A real decode runs too, then the code exports as PNG, SVG or vector PDF.</figcaption></figure>
+      <p class="qa-boh__note">These are real app screens on sample data.</p>
     </div>
   </div>
 </section>
@@ -155,35 +173,38 @@
 <section class="pds-band pds-band--slant qa-party-band" data-ground="dark" aria-labelledby="party-h" id="party">
   <div class="pds-edge" aria-hidden="true"></div>
   <div class="pds-wrap">
+    <div class="qa-party">
+    <div class="qa-party__text">
     <p class="pds-eyebrow qa-k">Schedule, pause, retire</p>
     <h2 id="party-h" class="qa-beat">Set the reveal for 9&nbsp;sharp.</h2>
-    <p class="qa-sub">The poster says NO ADDRESS, and it means it.</p>
+    <p class="qa-sub">The poster says NO ADDRESS, and the code opens a teaser until a scheduled change swaps in the map.</p>
     <ol class="qa-night">
       <li><span class="qa-night__k">All week</span>A teaser</li>
-      <li><span class="qa-night__k">9 sharp</span>The map</li>
-      <li><span class="qa-night__k">Room full</span>Paused</li>
-      <li><span class="qa-night__k">Sunrise</span>Retired</li>
+      <li><span class="qa-night__k">9 sharp</span>The map<span class="qa-night__how">Scheduled</span></li>
+      <li><span class="qa-night__k">Room full</span>Paused<span class="qa-night__how">By hand</span></li>
+      <li><span class="qa-night__k">Sunrise</span>Retired<span class="qa-night__how">By hand</span></li>
     </ol>
+    </div>
     <div class="qa-poster">
-      <figure class="qa-poster__fig"><picture><source media="(max-width:767px)" srcset="work/qr-manager/assets/scene-party-phone.webp" width="680" height="1000"><img src="work/qr-manager/assets/scene-party.webp" width="896" height="1120" loading="lazy" alt="Illustration: a black poster wheatpasted on a brick wall in a dark alley under an orange streetlight. Green ink reads NO ADDRESS, SAT 10 PM, LOCATION DROPS AT 9, around a large QR code."></picture><figcaption>A made-up party. The code doesn’t scan.</figcaption></figure>
+      <figure class="qa-poster__fig"><picture><source media="(max-width:767px)" srcset="work/qr-manager/assets/scene-party-phone.webp" width="680" height="1000"><img src="work/qr-manager/assets/scene-party.webp" width="896" height="1120" loading="lazy" alt="Illustration: a black poster wheatpasted on a brick wall in a dark alley under an orange streetlight. Green ink reads NO ADDRESS, SAT 10 PM, LOCATION DROPS AT 9, around a large QR code."></picture><figcaption>A made-up party, and the poster’s code doesn’t scan. The phones show the real app with a different sample&nbsp;code.</figcaption></figure>
       <figure class="qa-phone qa-phone--in qa-phone--l"><div class="qa-phone__screen"><img src="work/qr-manager/assets/app-phone-schedule-crop.webp" width="780" height="1300" loading="lazy" alt="The real app's Schedule a change sheet: a switch time, a new destination, and a scheduled change that can be canceled."></div></figure>
       <figure class="qa-phone qa-phone--in qa-phone--r"><div class="qa-phone__screen"><img src="work/qr-manager/assets/app-phone-paused-crop.webp" width="780" height="1000" loading="lazy" alt="The app's real paused page: the pudding hat and the words This code is taking a break. It will point somewhere again soon."></div></figure>
+    </div>
     </div>
   </div>
 </section>
 
-<section class="pds-band pds-band--slant pds-band--r qa-ai" data-ground="alt" aria-labelledby="ai-h" id="ai">
+<section class="pds-band pds-band--slant pds-band--r" data-ground="alt" aria-labelledby="ai-h" id="ai">
   <div class="pds-edge" aria-hidden="true"></div>
-  <div class="pds-wrap">
-    <p class="pds-eyebrow qa-k">How I used AI</p>
-    <h2 id="ai-h" class="qa-beat">Three briefs, and each one says what not to&nbsp;do.</h2>
-    <p class="qa-ai__p">I kept seeing QR codes at restaurants, on ads and on stickers that went 404. I wrote one brief for the features, one for the design and one for the&nbsp;build.</p>
-    <ul class="qa-briefs" aria-label="One line from each brief">
-      <li class="qa-brief"><h3 class="qa-brief__k">The feature list</h3><p class="qa-brief__q">“It does not describe how anything is built.”</p></li>
-      <li class="qa-brief"><h3 class="qa-brief__k">The design brief</h3><p class="qa-brief__q">“Do not make technical or architecture decisions.”</p></li>
-      <li class="qa-brief"><h3 class="qa-brief__k">The build brief</h3><p class="qa-brief__q">“Do not start building yet.”</p></li>
-    </ul>
-    <p class="qa-ai__p">I left the architecture open on purpose. The build brief told the agent to propose a plan and wait for my approval, then stop for my review at the end of each&nbsp;phase.</p>
+  <div class="pds-wrap qa-ai">
+    <div>
+      <p class="pds-eyebrow qa-k">How I used AI</p>
+      <h2 id="ai-h" class="qa-beat">Three briefs, and each one says what not to&nbsp;do.</h2>
+    </div>
+    <div>
+      <p class="qa-sub">I wrote one brief for the features, one for the design and one for the build, and each stayed out of the others’ work.</p>
+      <p class="qa-sub">I left the architecture open on purpose. The build brief told the agent to propose a plan, flag every conflict and wait for my approval.</p>
+    </div>
   </div>
 </section>
 

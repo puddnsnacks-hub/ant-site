@@ -122,12 +122,13 @@
 
 .rb-sw{margin:var(--pds-s-space-40) 0 0}
 .rb-sw__rows{display:grid;gap:var(--pds-s-space-20);padding-top:var(--pds-s-space-32);padding-bottom:var(--pds-s-space-32);background:var(--page-bone);box-shadow:0 0 0 100vmax var(--page-bone);clip-path:inset(0 -100vmax)}
-.rb-sw__row{display:grid;grid-template-columns:var(--pds-s-space-96) minmax(0,1fr);gap:var(--pds-s-space-16);align-items:center}
-.rb-sw__k{margin:0;font-family:var(--page-ui-font);font-weight:var(--pds-s-weight-strong);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-24);color:var(--page-ink)}
+.rb-sw__pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pds-s-space-12) var(--pds-s-space-20);margin-bottom:var(--pds-s-space-24)}
+.rb-sw__pick .pds-label{margin:0;color:var(--page-on-dark-dim)}
 .rb-sw__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pds-s-space-12)}
 .rb-sw__list img{display:block;width:100%;height:auto}
-.rb-sw__row--pro .rb-sw__list{filter:url(#rb-v-pro)}
-.rb-sw__row--off .rb-sw__list{filter:url(#rb-v-off)}
+.rb-sw[data-view="pro"] .rb-sw__list{filter:url(#rb-v-pro)}
+.rb-sw[data-view="deu"] .rb-sw__list{filter:url(#rb-v-deu)}
+.rb-sw[data-view="off"] .rb-sw__list{filter:url(#rb-v-off)}
 .rb-sw figcaption{margin-top:var(--pds-s-space-20);font-size:var(--pds-s-type-18-size);line-height:var(--pds-s-line-28);color:var(--page-on-dark-dim)}
 
 .rb-ai__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pds-s-space-64);align-items:center}
@@ -187,7 +188,6 @@
   .rb-apart__parts dd:not(.rb-apart__pic){min-height:calc(var(--pds-s-line-28) * 3)}
   .rb-apart__parts>div{grid-template-columns:var(--pds-s-space-80) minmax(0,1fr);column-gap:var(--pds-s-space-20)}
   .rb-dot{grid-template-columns:minmax(0,1fr);gap:var(--pds-s-space-20)}
-  .rb-sw__row{grid-template-columns:minmax(0,1fr);gap:var(--pds-s-space-8)}
   .rb-sw__list{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--pds-s-space-10)}
   .rb-ai__fig,.rb-edit{padding:var(--pds-s-space-20)}
   .rb-edit .rb-btns{grid-template-columns:repeat(2,minmax(0,1fr))}

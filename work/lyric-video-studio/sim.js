@@ -10,7 +10,12 @@ var LVS_LINES = [
 "use strict";
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* one simulation per root; parts are found by data-k */
+/* the last few actions, for the ladybug demo */
+var acts=window.LVS_ACTS=[];
+function act(a){acts.push({a:a,t:Date.now()});if(acts.length>5)acts.shift()}
+window.LVS_ACT=act;
+
+/* the simulation; parts are found by data-k */
 function LVS_SIM(root,opts){
 var $=function(k){return root.querySelector('[data-k="'+k+'"]')};
 var LINES=(opts.lines||[]).filter(function(s){return String(s).trim()}).map(String);
@@ -48,15 +53,15 @@ function showWaiting(){win.classList.remove("lvs-lit","lvs-play");win.textConten
 function clearRows(){rowBtns.forEach(function(b){b.parentNode.className="";b.children[0].textContent="-";b.children[2].textContent=""})}
 function start(){st="run";line=0;holds=[];segs=[];down=false;tMe.textContent="";stopB.disabled=false;stopB.textContent="Stop";clearRows();rowsClickable(false);
   label("Press / hold / release","press when the lyric starts");showWaiting();
-  hint.textContent="Hold the button while each gray block passes the marker.";startClock(0)}
+  hint.textContent="Hold the button while each gray block passes the marker.";act("Tapped Start Sync");startClock(0)}
 function press(){if((st!=="run"&&st!=="redo")||down||line>=N)return;now=(performance.now()-t0)/1000;down=true;holds[line]={in:now,out:now};
   if(segs[line])segs[line].remove();var seg=document.createElement("b");seg.style.left=(now/END*100)+"%";seg.style.width="0%";tMe.appendChild(seg);segs[line]=seg;
-  win.classList.add("lvs-lit");big.classList.add("lvs-down");label("Pressed","release when the line ends");}
+  win.classList.add("lvs-lit");big.classList.add("lvs-down");label("Pressed","release when the line ends");act("Pressed line "+(line+1))}
 function markRow(i){var h=holds[i],b=rowBtns[i];b.parentNode.className="lvs-timed";b.children[0].textContent=pos(h.in);b.children[2].textContent="held "+(h.out-h.in).toFixed(1)+" s"}
 function release(){if(!down)return;now=Math.min(END,(performance.now()-t0)/1000);down=false;var h=holds[line];h.out=now;
   if(segs[line])segs[line].style.width=((h.out-h.in)/END*100)+"%";markRow(line);
   live.textContent="Line "+(line+1)+" starts at "+pos(h.in)+", held "+(h.out-h.in).toFixed(1)+" seconds.";
-  big.classList.remove("lvs-down");
+  act("Let go of line "+(line+1)+" after "+(h.out-h.in).toFixed(1)+" s");big.classList.remove("lvs-down");
   if(st==="redo"){endRedo(true);return}
   line++;
   if(line>=N){finish(true)}else{label("Press / hold / release","press when the lyric starts");showWaiting()}}
@@ -75,7 +80,7 @@ function redo(i){if(st==="run"||st==="redo"||!holds[i])return;stopClock();st="re
   rowBtns.forEach(function(b){b.parentNode.classList.remove("lvs-on")});rowBtns[i].parentNode.classList.add("lvs-on");
   var from=i>0?GUIDE[i-1][0]*BEAT:0;stopB.disabled=false;stopB.textContent="Stop";
   label("Press / hold / release","press when the lyric starts");showWaiting();
-  hint.textContent="The song starts one line early for a run-up. Press when line "+(i+1)+" starts.";startClock(from);big.focus()}
+  hint.textContent="The song starts one line early for a run-up. Press when line "+(i+1)+" starts.";act("Tapped line "+(i+1)+" to mark it again");startClock(from);big.focus()}
 function endRedo(ok){stopClock();var i=redoing;redoing=-1;line=N;rowBtns[i].parentNode.classList.remove("lvs-on");
   if(!ok&&holds[i]&&!(holds[i].out>holds[i].in))holds[i]=null;
   doneState(ok?"Line "+(i+1)+" marked again at "+pos(holds[i].in)+". Play review to watch it land.":"No new mark. Tap a row to try again.");
@@ -94,20 +99,17 @@ big.addEventListener("pointerup",function(){if(down&&!keyHeld)release()});
 big.addEventListener("pointercancel",function(){if(down&&!keyHeld)release()});
 big.addEventListener("contextmenu",function(e){e.preventDefault()});
 big.addEventListener("click",function(){if(swallow){swallow=false;return}
-  if(st==="idle")start();else if(st==="done")review();else if(st==="review"){endReview()}});
+  if(st==="idle")start();else if(st==="done"){act("Tapped Play review");review()}else if(st==="review"){act("Tapped Stop review");endReview()}});
 big.addEventListener("keydown",function(e){if(e.key!==" "&&e.key!=="Enter")return;
   if(st==="run"||st==="redo"){e.preventDefault();if(!e.repeat&&!down){keyHeld=true;press()}}});
 big.addEventListener("keyup",function(e){if(e.key!==" "&&e.key!=="Enter")return;if(keyHeld){e.preventDefault();keyHeld=false;release()}});
 big.addEventListener("blur",function(){if(down){keyHeld=false;release()}});
-stopB.addEventListener("click",function(){if(st==="run"){if(down)release();if(st==="run"){finish(false)}}
-  else if(st==="redo"){if(down)release();if(st==="redo"){endRedo(false)}}
-  else if(st==="done")reset()});
+stopB.addEventListener("click",function(){if(st==="run"){if(down)release();if(st==="run"){act("Tapped Stop");finish(false)}}
+  else if(st==="redo"){if(down)release();if(st==="redo"){act("Tapped Stop");endRedo(false)}}
+  else if(st==="done"){act("Tapped Re-sync");reset()}});
 window.addEventListener("resize",function(){setHead(st==="idle"?0:now)});
 showWaiting();setHead(0);
-if(opts.preset){opts.preset.forEach(function(p,i){holds[i]={in:p[0]*BEAT,out:p[1]*BEAT};var seg=document.createElement("b");seg.style.left=(holds[i].in/END*100)+"%";seg.style.width=((holds[i].out-holds[i].in)/END*100)+"%";tMe.appendChild(seg);segs[i]=seg;markRow(i)});
-  line=N;now=END;setHead(END);doneState(opts.presetHint||"");}
-if(opts.main){window.LVS_TIMING=function(){return st==="done"&&timedCount()===N?holds.map(function(h,i){return {text:LINES[i],in:h.in,out:h.out}}):null}}
+window.LVS_TIMING=function(){return (st==="done"||st==="review")&&timedCount()===N?holds.map(function(h,i){return {text:LINES[i],in:h.in,out:h.out}}):null};
 }
-var mainRoot=document.getElementById("lvs-sim");if(mainRoot)LVS_SIM(mainRoot,{lines:LVS_LINES,main:true});
-var redoRoot=document.getElementById("lvs-sim2");if(redoRoot)LVS_SIM(redoRoot,{lines:LVS_LINES.slice(0,2),preset:[[2.25,4.75],[7.5,9.75]],presetHint:"Sample timing. Tap the second line to mark it again."});
+var mainRoot=document.getElementById("lvs-sim");if(mainRoot)LVS_SIM(mainRoot,{lines:LVS_LINES});
 })();

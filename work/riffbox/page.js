@@ -601,3 +601,18 @@ RB.frets = function(svg, root, name, on, rest){
   document.getElementById('rb-edit-reset').addEventListener('click', function(){ stop(); on = BASE.slice(); draw(); });
   draw();
 })();
+
+/* ---------- the twelve markers, seen four ways ---------- */
+(function(){
+  var fig = document.getElementById('rb-sw'), say = document.getElementById('rb-sw-say');
+  var SAY = {
+    color: 'Warm is major and cool is minor.',
+    pro: 'A simulation of red-blind vision. D flat and D turn almost the same color, and the wedge still tells them apart.',
+    deu: 'A simulation of green-blind vision. D flat and D turn almost the same color, and the wedge still tells them apart.',
+    off: 'The color is gone. Every marker still has its shape and its letter.'
+  };
+  fig.addEventListener('pds:choice', function(e){
+    var v = e.detail.choice.getAttribute('data-view');
+    fig.setAttribute('data-view', v); say.textContent = SAY[v];
+  });
+})();
