@@ -196,3 +196,6 @@
 @media (max-width:359px){
   [data-subject="riffbox"]{--page-hook-size:var(--pds-s-type-h2-size)}
 }
+
+.rb-tut{margin-top:var(--pds-s-space-12)}
+.rb-tutlink{display:inline-flex;align-items:center;min-height:var(--pds-s-touch)}

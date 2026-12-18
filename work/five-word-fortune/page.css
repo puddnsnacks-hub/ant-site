@@ -158,3 +158,6 @@
   .fwf-slip--close .fwf-slip__in{padding:var(--pds-s-space-48) var(--pds-s-space-24)}
 }
 @media (prefers-reduced-motion:reduce){.fwf-key__sq,.fwf-grid polygon{transition:none}.fwf-open{animation:none}}
+
+.fwf-tut{margin-top:var(--pds-s-space-12)}
+.fwf-tutlink{display:inline-flex;align-items:center;min-height:var(--pds-s-touch)}
