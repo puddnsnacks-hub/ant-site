@@ -34,7 +34,7 @@
   });
 
   /* ---------- the set ---------- */
-  var sheet = $('cs-sheet'), roles = all('.cs-role'), tiles = all('.cs-tile'), size = $('cs-size'), lh = $('cs-lh'), role = 'heading';
+  var build = $('cs-build'), roles = all('.cs-role'), tiles = all('.cs-tile'), size = $('cs-size'), lh = $('cs-lh'), role = 'heading';
   var small = window.innerWidth < 768;
   var set = {
     heading: {face: 3, size: small ? 40 : 64, lh: 1.05, min: 28, max: small ? 48 : 88},
@@ -51,7 +51,8 @@
     Object.keys(set).forEach(function(r){
       var s = set[r]; s.size = Math.min(s.size, limit(s)); s.lh = Math.max(s.lh, floor(s));
       var p = '--type-' + r + '-';
-      all('[data-for="' + r + '"]', sheet).forEach(function(el){
+      all('[data-for="' + r + '"]', build).forEach(function(el){
+        if (el.parentNode.id === 'cs-try') el.hidden = r !== role;
         el.className = el.className.replace(/cs-face--\d/, 'cs-face--' + s.face);
         el.classList.toggle('is-on', r === role);
         el.style.setProperty('--size', s.size); el.style.setProperty('--lh', s.lh);
