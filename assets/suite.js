@@ -24,7 +24,8 @@
     opener = from || doc.activeElement;
     if (typeof d.showModal === "function") { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
     root.classList.add("s-noscroll");
-    try { history.pushState({sheet: d.id}, ""); d.dataset.pushed = "1"; } catch (e) {}
+    // after a trip to another page and Back, the history entry for this sheet is already there: use it, don't add another
+    try { if (!history.state || history.state.sheet !== d.id) history.pushState({sheet: d.id}, ""); d.dataset.pushed = "1"; } catch (e) {}
   }
   function closeDialog(d, viaPop) {
     if (!d || !d.open) return;
@@ -43,6 +44,15 @@
       var c = e.target.closest("[data-close]"); if (c && d.contains(c)) { e.preventDefault(); closeDialog(d); }
     });
   });
+  // the Back button can bring a page back exactly as it was left: shut any open sheet on the way out and again on return
+  function resetSheets(e) {
+    if (!e.persisted) return;
+    opener = null;
+    $$("dialog[open]").forEach(function (d) { d.removeAttribute("data-pushed"); d.close ? d.close() : d.removeAttribute("open"); });
+    $$(".s-msheet__acc[open]").forEach(function (a) { a.open = false; });
+    root.classList.remove("s-noscroll");
+  }
+  window.addEventListener("pagehide", resetSheets); window.addEventListener("pageshow", resetSheets);
   // keep Tab inside an open sheet or the viewer (the browser would otherwise step out to the document once per cycle)
   doc.addEventListener("keydown", function (e) {
     if (e.key !== "Tab") return;

@@ -19,6 +19,9 @@
       var b = btns.filter(function (x) { return x.getAttribute('aria-expanded') === 'true'; })[0]; closeAll(); if (b) b.focus();
       if (tog && gh.classList.contains('is-open')) { gh.classList.remove('is-open'); tog.setAttribute('aria-expanded', 'false'); tog.focus(); }
     });
+    /* the Back button can bring a page back exactly as it was left, so the menus close on the way out and again on return */
+    function reset(e) { if (!e.persisted) return; closeAll(); gh.classList.remove('is-open'); if (tog) tog.setAttribute('aria-expanded', 'false'); }
+    window.addEventListener('pagehide', reset); window.addEventListener('pageshow', reset);
   });
 
   /* ---- folder tabs: roving tabindex; arrows, Home and End move and select; the panel shows where the reader is ---- */
