@@ -99,10 +99,4 @@
   addEventListener("hashchange", function () { reveal(location.hash); });
   if (location.hash) reveal(location.hash);
 
-  /* View template: a new tab that keeps a way back here */
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("a[data-tpl-open]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    var w = window.open(a.href, "_blank");      /* keeps window.opener, so the template's Close button can return */
-    if (w) { e.preventDefault(); try { w.focus(); } catch (err) {} }
-  });
 })();
